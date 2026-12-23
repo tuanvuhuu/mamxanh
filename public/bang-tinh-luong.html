@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bảng Tính Lương Tự Động Mầm Non</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="File Excel tính lương tự động cho trường mầm non theo thang bảng lương, phụ cấp bán trú, thưởng, phiếu lương. Mang logo trường.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html" aria-current="page">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple">
+    <div class="stack">
+      <p class="eyebrow"><a href="index.html#bang-gia" style="text-decoration:none;color:inherit">Bộ công cụ</a> · Nhân sự</p>
+      <h1>Bảng tính lương tự động</h1>
+      <p class="lead">Nhập ngày công và điểm thi đua, bảng tự tính lương, bảo hiểm, phụ cấp bán trú, thưởng và in phiếu lương cho từng người.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/bang-tinh-luong">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section xv">
+    <div class="xv-head"><p class="eyebrow">Xem thử file</p><h2>4 trang tính, mở ra là dùng được</h2><p class="note">Số liệu minh hoạ của trường mẫu. File tải về mang tên và logo trường anh chị.</p></div>
+    <div class="xv-tabs" role="tablist"><button type="button" class="xv-tab on" data-i="0"><b>1</b>Cài đặt</button><button type="button" class="xv-tab" data-i="1"><b>2</b>Nhân sự</button><button type="button" class="xv-tab" data-i="2"><b>3</b>Lương tháng</button><button type="button" class="xv-tab" data-i="3"><b>4</b>Phiếu lương</button></div>
+    <figure class="xv-pic on"><figcaption>Lương tối thiểu vùng, mức đóng bảo hiểm, thưởng thi đua và chuyên cần, nhập một lần.</figcaption><div class="xv-frame"><img src="img/xem-thu/luong-1.webp" class="tall" alt="Xem thử sheet Cài đặt" loading="eager"><span class="xv-stamp">BẢN XEM THỬ</span></div></figure><figure class="xv-pic"><figcaption>Danh sách nhân sự, chức vụ, lương thoả thuận, phụ cấp. Tự cảnh báo nếu thấp hơn lương tối thiểu.</figcaption><div class="xv-frame"><img src="img/xem-thu/luong-2.webp" alt="Xem thử sheet Nhân sự" loading="lazy"><span class="xv-stamp">BẢN XEM THỬ</span></div></figure><figure class="xv-pic"><figcaption>Nhập ngày công và xếp loại, bảng tự tính thực lĩnh, kèm khối kiểm soát quỹ lương và báo lỗi.</figcaption><div class="xv-frame"><img src="img/xem-thu/luong-3.webp" alt="Xem thử sheet Lương tháng" loading="lazy"><span class="xv-stamp">BẢN XEM THỬ</span></div></figure><figure class="xv-pic"><figcaption>Chọn tên, phiếu lương từng người tự điền, có logo trường, sẵn để gửi.</figcaption><div class="xv-frame"><img src="img/xem-thu/luong-4.webp" class="tall" alt="Xem thử sheet Phiếu lương" loading="lazy"><span class="xv-stamp">BẢN XEM THỬ</span></div></figure>
+  </section>
+  <section class="tool-section">
+    <div class="tool" id="mau-tool">
+      <div class="xl-intro"><div><p class="eyebrow">File Excel · 680.000đ</p><ul class="xl-feats"><li>Cài đặt thang bậc lương, vùng lương tối thiểu, mức thưởng</li><li>Nhân sự và thu nhập thoả thuận, kiểm tra lương tối thiểu</li><li>Bảng lương tháng tự tính theo ngày công, thi đua, chuyên cần</li><li>Phiếu lương từng người, sẵn để gửi</li><li>Kiểm soát quỹ lương và báo lỗi trước khi chi</li></ul></div>
+        <div class="xl-lock"><b>Mang thương hiệu trường anh chị</b><span>Logo và tên trường có sẵn trên từng trang, in ra là thành tài liệu chuyên nghiệp gửi phụ huynh, đội ngũ. Công thức được giữ an toàn, không lo xoá nhầm khi nhập liệu.</span><small>Thiết kế bởi Mầm Xanh Preschool</small></div></div>
+      <div id="mau-profile"></div>
+      <div id="bl-app"></div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/bang-luong-app.js"></script>
+<script>
+(function(){
+  var M = window.MAU, $ = function(i){ return document.getElementById(i); };
+  M.profileForm($('mau-profile'), ['name', 'logo']);
+  if (window.initBangLuongApp) window.initBangLuongApp($('bl-app'));
+})();
+document.querySelectorAll('.xv-tab').forEach(function(b){ b.addEventListener('click', function(){
+  var i = +b.dataset.i;
+  document.querySelectorAll('.xv-tab').forEach(function(x){ x.classList.toggle('on', x === b); });
+  document.querySelectorAll('.xv-pic').forEach(function(p, n){ p.classList.toggle('on', n === i); });
+}); });
+
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phiếu Học Tập Theo Chủ Đề</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Phiếu học tập A4 cho bé mầm non theo chủ đề (Gia đình…), theo mùa (Mùa thu…) và theo sự kiện (Giáng sinh): đếm số, nối hình với bóng, mê cung, tìm điểm khác, quy luật, tô màu theo số, tô nét. Bản in màu và bản tô màu, mang logo trường.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>@font-face{font-family:'Baloo 2';font-weight:800;font-display:block;src:url(fonts/Baloo2-ExtraBold.woff) format('woff')}@font-face{font-family:'Baloo 2';font-weight:700;font-display:block;src:url(fonts/Baloo2-Bold.woff) format('woff')}@font-face{font-family:'Nunito';font-weight:800;font-display:block;src:url(fonts/Nunito-ExtraBold.woff) format('woff')}@font-face{font-family:'Nunito';font-weight:400 700;font-display:block;src:url(fonts/Nunito-Bold.woff) format('woff')}</style>
+<style>
+.th-ev{display:flex;flex-wrap:wrap;gap:8px}
+.th-ev button small{font-weight:500;opacity:.75;margin-left:4px}
+.th-ev button:disabled{cursor:default;opacity:1;color:var(--muted);background:var(--surface);border-style:dashed;font-weight:500}
+.th-ev button:disabled small{opacity:1;font-size:.68rem;font-weight:700;color:var(--orange);margin-left:5px}
+.psk-tabs{display:flex;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:4px;background:var(--surface)}
+.psk-tabs button{flex:1;font:700 .9rem var(--body);border:0;background:none;color:var(--ink);border-radius:9px;padding:8px 6px;cursor:pointer}
+.psk-tabs button small{font-weight:600;opacity:.7;margin-left:4px;font-size:.74rem}
+.psk-tabs button[aria-pressed="true"]{background:var(--mint);color:#fff}
+.psk-soon{display:none;align-self:center;font-size:.76rem;font-weight:600;color:var(--muted)}
+@media (max-width:560px){.th-ev{gap:6px}.th-ev button{font-size:.82rem;padding:6px 10px}.th-ev button:disabled{display:none}.psk-soon{display:inline}}
+.th-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.th-card{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.th-card:hover{border-color:var(--mint)}
+.th-card[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
+.th-card .th-im{aspect-ratio:190/260;background:#fff;border-radius:8px;overflow:hidden;display:block}
+.th-card .th-im svg{display:block;width:100%;height:auto}
+.th-card b{font-size:.88rem;line-height:1.3}
+.th2-logo img.sch-lg{height:44px;width:auto;max-width:120px;object-fit:contain}
+.th2-logo .sch-nm{font:800 20px var(--body);color:#391f14;margin-left:6px}
+.th-card span.tg{font-size:.72rem;color:var(--muted);font-weight:600}
+.th-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.th-sw{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.th-sw button{font:600 .86rem var(--body);border:0;background:none;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.th-sw button[aria-pressed="true"]{background:var(--orange);color:#fff}
+.th-pg{display:flex;flex-wrap:wrap;gap:6px}
+.th-sel{font:600 .84rem var(--body);border:1.5px solid var(--mint);border-radius:8px;padding:5px 8px;background:var(--surface);color:var(--ink);max-width:100%}
+.th-pg button{font:600 .8rem var(--body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+.th-pg button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint-ink)}
+.th-wrap{max-width:620px;width:100%;margin:0 auto}
+.poster.th{width:1240px;height:1754px;padding:0;display:block;color:#1d1d1d}
+.poster.th::before,.poster.th::after{display:none}
+.th-head{position:absolute;left:59px;right:59px;top:40px;height:236px;display:flex;flex-direction:column;gap:14px}
+.th-r1{display:flex;align-items:center;gap:22px;height:112px}
+.th-logo{width:104px;height:104px;border-radius:20px;border:2px solid #e4ecec;display:grid;place-items:center;flex:none;overflow:hidden;background:#fff}
+.th-logo img{max-width:88px;max-height:88px;object-fit:contain}
+.th-tt{flex:1;min-width:0}
+.th-tt p{margin:0;font-size:19px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b85f17}
+.th-tt h3{margin:2px 0 0;font-family:var(--display);font-size:50px;line-height:1.1;font-weight:800;color:#391f14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-tt h3 small{font-size:28px;color:#2a7f88;font-weight:700;margin-left:12px}
+.th-badge{flex:none;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:18px;padding:0 6px;line-height:1.1;color:#fff;background:#e5802f;transform:rotate(-8deg)}
+.th-badge small{display:block;font-size:14px;font-weight:700;opacity:.9}
+.th-r2{display:flex;gap:18px;align-items:stretch;height:96px}
+.th-name{flex:0 0 400px;border:2px solid #391f14;border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 20px;font-size:24px;font-weight:700;color:#391f14}
+.th-name span{display:flex;gap:8px;align-items:baseline}
+.th-name i{flex:1;border-bottom:2px dotted #8a7a70;height:1px}
+.th-steps{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.th-st{display:flex;align-items:center;gap:12px;border-radius:18px;background:#f1f8f9;padding:0 14px;font-size:21px;font-weight:700;line-height:1.25;color:#10292e}
+.th-st b{flex:none;width:44px;height:44px;border-radius:50%;background:#4ab1bb;color:#fff;display:grid;place-items:center;font-size:24px;font-family:var(--display)}
+.th-st:nth-child(2) b{background:#e5802f}.th-st:nth-child(3) b{background:#391f14}
+.poster.th.line .th-badge{background:#fff;color:#391f14;border:3px solid #391f14}
+.poster.th.line .th-st{background:#fff;border:2px solid #d4d4d4}
+.th-art{position:absolute;left:59px;top:290px;width:1122px;height:1388px}
+.th-art svg{display:block;width:1122px;height:1388px}
+.th-foot{position:absolute;left:59px;right:59px;bottom:34px;display:flex;justify-content:space-between;font-size:16px;color:#8a8a8a;font-weight:600}
+@media (max-width:560px){
+  .th-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .th-card{padding:5px;gap:3px;border-radius:10px}
+  .th-card b{font-size:.74rem}
+  .th-card span.tg{display:none}
+  .th-bar .toolbar .btn{flex:1 1 100%}
+}
+.th-ed{grid-template-columns:minmax(300px,1fr) minmax(0,500px)}
+.th-ed .th-grid{grid-template-columns:repeat(4,1fr);gap:8px}
+.th-ed .th-card{padding:5px;gap:3px;border-radius:10px}
+.th-ed .th-card b{font-size:.74rem;line-height:1.25}
+.th-ed .th-card span.tg{font-size:.64rem}
+.th-ed .th-wrap{max-width:min(100%,calc((100vh - var(--nav-h) - 190px) * .707))}
+.th-ed .ed-main{gap:8px}
+@media (max-width:1100px){.th-ed .th-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.th-ed{grid-template-columns:1fr}.th-ed .th-grid{grid-template-columns:repeat(4,1fr)}.th-ed .ed-main{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;align-items:center}.th-ed .th-bar{grid-column:2;grid-row:1}.th-ed .th-wrap{grid-column:1;grid-row:1 / span 3;max-width:150px}.th-ed .ly-bar{grid-column:2;flex-direction:column;align-items:stretch}.th-ed .th-sw button{padding:5px 10px;font-size:.78rem}.th-ed .ed-main .note:last-child{display:none}.th-ed .ly-bar .btn{flex:1;padding:7px 8px;font-size:.78rem}}
+.poster.th2{background:#fff}
+.th2-top{position:absolute;left:40px;right:40px;top:22px;height:46px;display:flex;align-items:center;justify-content:space-between}
+.th2-logo{display:flex;align-items:center;gap:8px;opacity:.85}
+.th2-logo img{height:40px;width:auto}
+.th2-logo b{font:600 15px var(--mono);color:#fff;background:#391f14;border-radius:5px;padding:2px 7px}
+.th2-name{display:flex;align-items:flex-end;gap:8px;width:420px;font:700 22px var(--body);color:#391f14}
+.th2-name i{flex:1;border-bottom:2px dotted #8a7a70;height:22px}
+.th2-art{position:absolute;left:40px;top:76px;width:1160px;height:1435px}
+.th2-art>svg{display:block;width:1160px;height:1435px}
+.th2-guide{position:absolute;left:40px;right:40px;top:1530px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;border-top:2px solid #eee;padding-top:18px;font:600 21px var(--body);color:#444}
+.th2-guide b{width:100%;font-size:22px;color:#391f14}
+.th2-guide span{display:flex;align-items:center;gap:8px}
+.th2-guide i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#4ab1bb;color:#fff;font-size:17px;font-weight:800}
+.th2-guide span:nth-of-type(2) i{background:#e5802f}.th2-guide span:nth-of-type(3) i{background:#391f14}
+.psk-art{height:1588px!important}.psk-art>svg{height:1588px!important}
+.th2-foot{position:absolute;left:40px;right:40px;bottom:26px;text-align:right;font:600 15px var(--body);color:#aaa}
+</style>
+
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+    <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · 99K</p>
+      <h1>Phiếu học tập theo chủ đề, mùa và sự kiện</h1>
+      <p class="lead">Phiếu A4 cho bé 3–6 tuổi: đếm số, nối hình với bóng, mê cung, tìm điểm khác, quy luật, tô màu theo số. Mỗi phiếu một trang, có gợi ý cho cô, mang logo trường.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/phieu-su-kien">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool editor th-ed" id="mau-tool">
+      <div class="ed-side">
+      <div class="psk-tabs" id="psk-tabs" role="group" aria-label="Chọn nhóm phiếu"></div>
+      <div class="mau-pick th-ev" id="th-ev" role="group" aria-label="Chọn chủ đề"></div>
+      <div class="th-grid" id="th-grid"></div>
+      <div class="stack" style="gap:12px"><div id="lic"></div><div id="mau-profile"></div></div>
+      </div>
+      <div class="ed-main">
+      <div class="th-bar">
+        <div class="th-sw" role="group" aria-label="Kiểu in"><button type="button" data-m="line" aria-pressed="true">Bé tô màu</button><button type="button" data-m="color" aria-pressed="false">In màu sẵn</button></div>
+        <div class="th-pg" id="th-pg"></div>
+      </div>
+      <div class="th-wrap"><div class="ly-wrap" id="ly-wrap"><div class="poster th" id="poster"></div></div></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="b-one">Tải PDF mẫu này</button>
+        <button class="btn ghost" type="button" id="b-all">Tải cả bộ</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+      <p class="note">In A4 dọc, tỉ lệ 100%. Bản "Bé tô màu" in trắng đen cho cả lớp.</p>
+      </div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/phieu-su-kien.js"></script>
+<script src="js/phieu-su-kien-giang-sinh.js"></script>
+<script src="js/phieu-su-kien-giang-sinh-2.js"></script>
+<script src="js/phieu-su-kien-hinh.js"></script>
+<script src="js/phieu-su-kien-ve.js"></script>
+<script src="js/phieu-chu-de-gia-dinh.js"></script>
+<script src="js/phieu-mua-thu.js"></script>
+<script src="js/phieu-chu-de-nuoc-hien-tuong.js"></script>
+<script src="js/phieu-chu-de-que-huong.js"></script>
+<script src="js/phieu-mua-xuan.js"></script>
+<script src="js/phieu-mua-ha.js"></script>
+<script src="js/phieu-mua-dong.js"></script>
+<script src="js/phieu-chu-de-dong-vat.js"></script>
+<script src="js/phieu-chu-de-thuc-vat.js"></script>
+<script src="js/phieu-chu-de-giao-thong.js"></script>
+<script src="js/phieu-chu-de-truong-mam-non.js"></script>
+<script src="js/phieu-chu-de-ban-than.js"></script>
+<script src="js/phieu-chu-de-nghe-nghiep.js"></script>
+<script src="js/phieu-su-kien-khai-giang.js"></script>
+<script src="js/phieu-su-kien-trung-thu.js"></script>
+<script src="js/phieu-su-kien-20-10.js"></script>
+<script src="js/phieu-su-kien-halloween.js"></script>
+<script src="js/phieu-su-kien-tet-duong-lich.js"></script>
+<script src="js/phieu-su-kien-tet-nguyen-dan.js"></script>
+<script src="js/phieu-su-kien-8-3.js"></script>
+<script src="js/phieu-su-kien-1-6.js"></script>
+<script src="js/phieu-su-kien-moi-truong.js"></script>
+<script src="js/phieu-su-kien-thu-tu.js"></script>
+<script>
+(function(){
+  var M = window.MAU, P = M.P, D = window.PSK, $ = function(i){ return document.getElementById(i); }, po = $('poster');
+  var KS = 'rmonos-phieu-hoc-tap', SPK = 'phieu-su-kien';
+  var S = Object.assign({ g: 'chu-de', e: 'gia-dinh', t: 0, m: 'line', pg: 0 }, M.get(KS) || {});
+  function grp(id){ return D.groups.filter(function(x){ return x.id === id; })[0]; }
+  function ready(g){ return g.items.filter(function(x){ return x.tpls.length; }); }
+  if (!grp(S.g) || !ready(grp(S.g)).length) S.g = 'chu-de';
+  if (!ready(grp(S.g)).some(function(x){ return x.id === S.e; })) S.e = ready(grp(S.g))[0].id;
+  function save(){ M.put(KS, S); }
+  function ev(){ return grp(S.g).items.filter(function(x){ return x.id === S.e; })[0]; }
+  function tpl(){ return ev().tpls[S.t]; }
+  if (!tpl()) S.t = 0;
+
+  var tabs = $('psk-tabs'), evb = $('th-ev');
+  tabs.innerHTML = D.groups.map(function(g){ var n = ready(g).reduce(function(a, x){ return a + x.tpls.length; }, 0); return '<button type="button" data-g="' + g.id + '" aria-pressed="' + (g.id === S.g) + '">' + g.name + '<small>' + n + '</small></button>'; }).join('');
+  tabs.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || b.dataset.g === S.g) return; S.g = b.dataset.g; S.e = ready(grp(S.g))[0].id; S.t = 0; S.pg = 0; save(); marks(tabs, b); topics(); grid(); draw(); });
+  function topics(){
+    evb.innerHTML = grp(S.g).items.map(function(e){
+      return e.tpls.length ? '<button type="button" data-e="' + e.id + '" aria-pressed="' + (e.id === S.e) + '">' + e.name + (e.date !== e.name ? '<small>' + e.date + '</small>' : '<small>' + e.tpls.length + '</small>') + '</button>'
+        : '<button type="button" disabled aria-pressed="false">' + e.name + '<small>Sắp có</small></button>';
+    }).join('') + (function(n){ return n ? '<span class="psk-soon">+' + n + ' ' + grp(S.g).name.toLowerCase() + ' sắp có</span>' : ''; })(grp(S.g).items.length - ready(grp(S.g)).length);
+  }
+  evb.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || b.disabled) return; S.e = b.dataset.e; S.t = 0; S.pg = 0; save(); marks(evb, b); grid(); draw(); });
+  function marks(box, b){ [].forEach.call(box.querySelectorAll('button'), function(x){ if (!x.disabled) x.setAttribute('aria-pressed', x === b); }); }
+  topics();
+
+  var TH = {};
+  function grid(){
+    var g = $('th-grid');
+    g.innerHTML = ev().tpls.map(function(t, i){
+      var im = TH[t.id] || (TH[t.id] = D.thumb(t));
+      return '<button type="button" class="th-card" data-i="' + i + '" aria-pressed="' + (i === S.t) + '"><span class="th-im">' + im + '</span><b>' + t.name + '</b><span class="tg">' + t.tag + '</span></button>';
+    }).join('');
+    $('b-all').textContent = 'Tải cả bộ ' + ev().full + ' (PDF)';
+  }
+  $('th-grid').addEventListener('click', function(e){
+    var b = e.target.closest('.th-card'); if (!b) return; S.t = +b.dataset.i; S.pg = 0; save(); marks(this, b); draw();
+    if (window.innerWidth < 760) $('ly-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  var sw = document.querySelector('.th-sw');
+  sw.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.m = b.dataset.m; save(); marks(sw, b); draw(); });
+  marks(sw, sw.querySelector('[data-m="' + S.m + '"]'));
+  $('th-pg').addEventListener('change', function(e){ if (e.target.tagName === 'SELECT') { S.pg = +e.target.value; save(); draw(); } });
+  $('th-pg').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.pg = +b.dataset.i; save(); draw(); });
+
+  function page(t, p, m){
+    var svg = D.svg(t, p, m).replace('width="100%" height="100%"', 'width="1160" height="1588"');
+    po.className = 'poster th th2 psk ' + m;
+    po.innerHTML = (M.owns(SPK) ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') +
+      '<div class="th2-top"><span class="th2-logo">' + M.logo('sch-lg') + '<span class="sch-nm">' + M.esc(P.name || 'Mầm non Sư Tử Bé') + '</span></span></div>' +
+      '<div class="th2-art psk-art">' + svg + '</div>' +
+      '<div class="th2-foot os-row"><span>' + M.brand('left') + ' · In A4, tỉ lệ 100%</span>' + M.brand('right') + '</div>';
+  }
+  function draw(){
+    var t = tpl(); if (S.pg >= t.pages.length) S.pg = 0;
+    var nm = function(i){ return t.sub ? t.sub[i] : 'Trang ' + (i + 1); };
+    $('th-pg').innerHTML = t.pages.length > 5 ? '<select class="th-sel" aria-label="Chọn trang">' + t.pages.map(function(x, i){ return '<option value="' + i + '"' + (i === S.pg ? ' selected' : '') + '>' + (i + 1) + '/' + t.pages.length + ' · ' + nm(i) + '</option>'; }).join('') + '</select>'
+      : t.pages.length > 1 ? t.pages.map(function(x, i){ return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.pg) + '">' + nm(i) + '</button>'; }).join('') : '';
+    page(t, S.pg, S.m);
+    $('b-one').textContent = t.series ? 'Tải trọn bộ dây (PDF ' + t.pages.length + ' trang)' : t.pages.length > 1 ? 'Tải PDF mẫu này (' + t.pages.length + ' trang)' : 'Tải PDF mẫu này';
+  }
+  M.on(function(){ draw(); gate(); });
+  M.fit(po, $('ly-wrap'), 1240, 1754);
+  function msg(t){ $('ly-msg').textContent = t; }
+  function gate(){ $('mau-tool').classList.add('ly-ok'); }
+  function kieu(){ return S.m === 'line' ? 'to-mau' : 'in-mau'; }
+  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản xem thử. Cô mua gói Phiếu học tập 99K và nhập mã để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function run(list, file, ok){
+    if (!paid() || M.need(msg)) return;
+    (function(cb){ cb(); })(function(){
+      msg('Đang tạo PDF ' + list.length + ' trang…');
+      var keep = { t: S.t, pg: S.pg };
+      M.pdf(po, file, 'portrait', list.map(function(x){ return function(){ page(x[0], x[1], S.m); }; }))
+        .then(function(){ msg(ok); }, function(){ msg('Chưa tạo được PDF, cô thử lại nhé.'); })
+        .finally(function(){ S.t = keep.t; S.pg = keep.pg; draw(); });
+    });
+  }
+  $('b-one').onclick = function(){
+    var t = tpl();
+    run(t.pages.map(function(x, i){ return [t, i]; }), t.id + '-' + kieu(), 'Đã tải. Nhớ in A4 tỉ lệ 100% cô nhé.');
+  };
+  $('b-all').onclick = function(){
+    var l = [];
+    ev().tpls.forEach(function(t){ t.pages.forEach(function(x, i){ l.push([t, i]); }); });
+    run(l, 'phieu-' + ev().id + '-' + kieu(), 'Đã tải cả bộ ' + ev().full + ', ' + l.length + ' trang.');
+  };
+  M.profileForm($('mau-profile'), ['name', 'logo']);
+  M.licenseBox($('lic'), SPK, function(){ draw(); });
+  grid(); draw(); gate();
+})();
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bảng Tính Học Phí Tự Động Mầm Non</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="File Excel bảng tính học phí tự động cho trường mầm non: ai đã đóng, ai còn nợ, tổng hợp theo lớp, thông báo học phí gửi phụ huynh. Mang logo trường.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html" aria-current="page">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple">
+    <div class="stack">
+      <p class="eyebrow"><a href="index.html#bang-gia" style="text-decoration:none;color:inherit">Bộ công cụ</a> · Tài chính</p>
+      <h1>Bảng tính học phí tự động</h1>
+      <p class="lead">Biết ngay bé nào đã đóng, bé nào còn nợ, mỗi lớp thu được bao nhiêu. In thông báo học phí gửi phụ huynh chỉ với một cú chọn.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/theo-doi-hoc-phi">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section xv">
+    <div class="xv-head"><p class="eyebrow">Xem thử file</p><h2>Cả trường trong một file, bấm là gửi phụ huynh</h2><p class="note">Số liệu minh hoạ của trường mẫu. File tải về mang tên, logo, tài khoản nhận tiền và bộ màu của trường anh chị.</p></div>
+    <div class="xv-tabs" role="tablist"><button type="button" class="xv-tab on" data-i="0"><b>1</b>Tổng quan</button><button type="button" class="xv-tab" data-i="1"><b>2</b>Học phí tháng</button><button type="button" class="xv-tab" data-i="2"><b>3</b>Thông báo học phí</button><button type="button" class="xv-tab" data-i="3"><b>4</b>Sổ thu tiền</button></div>
+    <figure class="xv-pic on"><figcaption>Bảng điều khiển cả trường: đã thu, còn phải thu, tỷ lệ thu, theo từng lớp và danh sách bé cần nhắc kèm nút mở Zalo.</figcaption><div class="xv-frame"><img src="img/xem-thu/hoc-phi-1.webp?v=6" alt="Xem thử Tổng quan" loading="eager"><span class="xv-stamp">BẢN XEM THỬ</span></div></figure><figure class="xv-pic"><figcaption>Mỗi bé một dòng, mọi khoản tự tính: học phí theo lớp, tiền ăn theo ngày, khoản đăng ký, giảm trừ, hoàn ăn. Có sẵn nút đóng kỳ, mở kỳ mới.</figcaption><div class="xv-frame"><img src="img/xem-thu/hoc-phi-2.webp?v=6" alt="Xem thử Học phí tháng" loading="lazy"><span class="xv-stamp">BẢN XEM THỬ</span></div></figure><figure class="xv-pic"><figcaption>Chọn bé là có thông báo riêng chuẩn khổ A4, số tiền bằng chữ, mã QR chuyển khoản của trường. Bấm COPY để dán thẳng vào Zalo phụ huynh.</figcaption><div class="xv-frame"><img class="tall" src="img/xem-thu/hoc-phi-3.webp?v=6" alt="Xem thử Thông báo học phí" loading="lazy"><span class="xv-stamp">BẢN XEM THỬ</span></div></figure><figure class="xv-pic"><figcaption>Mỗi lần phụ huynh nộp ghi một dòng: tự đánh số phiếu thu, tách tiền mặt và chuyển khoản, có sẵn tin xác nhận gửi phụ huynh.</figcaption><div class="xv-frame"><img src="img/xem-thu/hoc-phi-4.webp?v=6" alt="Xem thử Sổ thu tiền" loading="lazy"><span class="xv-stamp">BẢN XEM THỬ</span></div></figure>
+  </section>
+  <section class="tool-section">
+    <div class="tool" id="mau-tool">
+      <div class="xl-intro"><div><p class="eyebrow">File Excel · 999.000đ</p><ul class="xl-feats"><li>Cả trường theo từng lớp: học phí theo lớp, tiền ăn theo ngày học, khoản đăng ký, giảm con thứ 2</li><li>Bé vào hoặc nghỉ giữa tháng, khoản thu thêm riêng, hoàn tiền ăn ngày nghỉ: tự tính</li><li>Thông báo học phí A4 có mã QR của trường, số tiền bằng chữ, nút mở Zalo và COPY gửi phụ huynh</li><li>Sổ thu tiền: số phiếu thu tự đánh, tách tiền mặt và chuyển khoản, tin xác nhận đã nhận tiền</li><li>Đóng kỳ, mở kỳ mới: số còn thiếu tự chuyển sang tháng sau, giữ nguyên lịch sử thu</li><li>Bảng điều khiển: đã thu, còn thiếu, bé cần nhắc; 6 bộ màu để chọn</li></ul></div>
+        <div class="xl-lock"><b>Mang thương hiệu trường anh chị</b><span>Logo và tên trường có sẵn trên từng trang, in ra là thành tài liệu chuyên nghiệp gửi phụ huynh, đội ngũ. Công thức được giữ an toàn, không lo xoá nhầm khi nhập liệu.</span><small>Thiết kế bởi Mầm Xanh Preschool</small></div></div>
+      <div id="mau-profile"></div>
+      <div class="hp-info" id="hp-info">
+        <p class="eyebrow">Thông tin trường &amp; tài khoản nhận học phí</p>
+        <div class="hp-grid">
+          <div class="field"><label for="hp-diachi">Địa chỉ trường <b class="req">*</b></label><input id="hp-diachi" maxlength="120" placeholder="Số nhà, đường, phường, tỉnh"></div>
+          <div class="field"><label for="hp-hotline">Hotline <b class="req">*</b></label><input id="hp-hotline" maxlength="30" inputmode="tel" placeholder="09xx xxx xxx"></div>
+          <div class="field"><label for="hp-nganhang">Ngân hàng nhận tiền <b class="req">*</b></label><select id="hp-nganhang"></select></div>
+          <div class="field"><label for="hp-stk">Số tài khoản <b class="req">*</b></label><input id="hp-stk" maxlength="20" inputmode="numeric" placeholder="Chỉ gồm chữ số"></div>
+          <div class="field hp-wide"><label for="hp-chutk">Chủ tài khoản <b class="req">*</b></label><input id="hp-chutk" maxlength="60" placeholder="VIẾT HOA KHÔNG DẤU, đúng như trên ngân hàng"><small>Mã QR chuyển khoản trên thông báo học phí tạo từ tài khoản này.</small></div>
+        </div>
+        <span class="lbl" style="display:none">Bộ màu của file</span>
+        <div class="hp-mau" id="hp-mau" style="display:none" role="radiogroup" aria-label="Bộ màu"></div>
+      </div>
+      <div id="hp-app"></div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/tai-hoc-phi.js?v=9"></script>
+<script src="js/hoc-phi-app.js"></script>
+<script>
+(function(){
+  var M = window.MAU, P = M.P, $ = function(i){ return document.getElementById(i); };
+  M.profileForm($('mau-profile'), ['name', 'logo']);
+  /* thông tin in trên file: lưu trên máy để lần sau tải lại không phải gõ */
+  var HK = 'rmonos-hocphi', H = Object.assign({ diachi: P.addr || '', hotline: P.phone || '', nganhang: '', stk: '', chutk: '', mau: 1 }, M.get(HK) || {});
+  var sel = $('hp-nganhang'); sel.innerHTML = '<option value="">Chọn ngân hàng</option>' + RMONHP.BANKS.map(function(b){ return '<option>' + b[0] + '</option>'; }).join('');
+  ['diachi', 'hotline', 'nganhang', 'stk', 'chutk'].forEach(function(k){
+    var el = $('hp-' + k); el.value = H[k] || '';
+    el.addEventListener(k === 'nganhang' ? 'change' : 'input', function(){
+      if (k === 'stk') this.value = this.value.replace(/\D/g, '');
+      if (k === 'chutk') this.value = RMONHP.khongDau(this.value).toUpperCase();
+      H[k] = this.value.trim(); M.put(HK, H);
+    });
+  });
+  if (window.initHocPhiApp) window.initHocPhiApp($('hp-app'), function(){ return H; });
+})();
+document.querySelectorAll('.xv-tab').forEach(function(b){ b.addEventListener('click', function(){
+  var i = +b.dataset.i;
+  document.querySelectorAll('.xv-tab').forEach(function(x){ x.classList.toggle('on', x === b); });
+  document.querySelectorAll('.xv-pic').forEach(function(p, n){ p.classList.toggle('on', n === i); });
+}); });
+
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

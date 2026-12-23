@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bộ Thẻ Học Theo Chủ Đề Năm Học Mầm Non</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Hơn 100 thẻ hình vẽ đẹp cho 9 chủ đề năm học mẫu giáo: in A4 có đường cắt, mặt sau logo trường, trình chiếu lật thẻ trên tivi lớp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.th-row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-start}
+.th-row .stack{gap:6px}
+.th-lbl{font-weight:600;font-size:.9rem}
+.th-pick button{white-space:nowrap}
+.th-tg{display:flex;flex-wrap:wrap;gap:8px}
+.th-nav{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:.92rem}
+.th-nav .btn{min-width:44px}
+.poster.th{width:1240px;height:1754px;padding:0;display:block;gap:0;color:#2b2b2b}
+.poster.th::before,.poster.th::after{display:none}
+.th-head{position:absolute;left:46px;right:46px;top:26px;height:66px;display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--tc)}
+.th-head .ps-logo{height:56px;display:flex;align-items:center}
+.th-head .ps-logo img{height:56px;width:auto;max-width:170px;object-fit:contain}
+.th-head b{font:800 26px var(--body);color:#10292e}
+.th-head span{margin-left:auto;font:700 21px var(--body);color:var(--tc)}
+.th-foot{position:absolute;left:46px;right:46px;bottom:18px;display:flex;justify-content:space-between;font:500 15px var(--body);color:#7a8a8e}
+.th-grid{position:absolute;left:46px;right:46px;top:110px;bottom:52px;display:grid}
+.th-cell{position:relative;box-sizing:border-box;padding:16px;min-height:0;min-width:0}
+.th-cut .th-grid{border-top:2px dashed #aab6ba;border-left:2px dashed #aab6ba}
+.th-cut .th-cell{border-right:2px dashed #aab6ba;border-bottom:2px dashed #aab6ba}
+.th-card{height:100%;box-sizing:border-box;border-radius:30px;border:3px solid #e1e6e8;background:#fff;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.th-bd .th-card{border:14px solid var(--tc)}
+.th-card .th-im{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:6% 8% 2%;box-sizing:border-box}
+.th-card .th-im svg{width:100%;height:100%}
+.th-w{font-family:Lexend,"Be Vietnam Pro",sans-serif;font-weight:600;text-align:center;line-height:1.15;padding:0 12px 4%;color:#2b2b2b}
+.th-up .th-w{text-transform:uppercase;letter-spacing:.02em}
+.th-s8 .th-w{font-size:44px}.th-s4 .th-w{font-size:66px}.th-s2 .th-w{font-size:92px}
+.th-s8.th-up .th-w{font-size:38px}.th-s4.th-up .th-w{font-size:58px}.th-s2.th-up .th-w{font-size:84px}
+.th-back{height:100%;box-sizing:border-box;border-radius:30px;background:var(--tc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;position:relative;overflow:hidden}
+.th-back::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 3px,transparent 3.5px);background-size:30px 30px}
+.th-back .th-bl{position:relative;width:46%;aspect-ratio:1;max-height:58%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,255,255,.35)}
+.th-back .th-bl img{width:72%;height:72%;object-fit:contain}
+.th-back b{position:relative;font:800 30px var(--body)}
+.th-back small{position:relative;font:600 20px var(--body);opacity:.92}
+.th-s2 .th-back b{font-size:44px}.th-s2 .th-back small{font-size:28px}.th-s4 .th-back b{font-size:36px}
+.th-show{position:fixed;inset:0;z-index:200;background:#17262a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;box-sizing:border-box}
+.th-show[hidden]{display:none}
+.th-sc{width:min(92vw,calc((100vh - 120px) * 1.25));height:min(73.6vw,calc(100vh - 120px));overflow:hidden;background:#fff;border-radius:28px;border:14px solid var(--tc);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .35s;user-select:none}
+.th-sc.flip{transform:rotateY(90deg)}
+.th-sc .th-im{flex:1;min-height:0;width:100%;padding:4% 10% 1%;box-sizing:border-box;display:flex;justify-content:center}
+.th-sc .th-im svg{height:100%;width:100%}
+.th-sc .th-w{font-size:clamp(28px,7vmin,84px);min-height:1.3em;padding-bottom:3%}
+.th-sc .th-w.hid{color:transparent;text-shadow:none}
+.th-sc .th-w.hid::after{content:"Bấm để xem chữ";color:#9aa5ad;font:600 clamp(14px,2.6vmin,24px) var(--body);text-transform:none;letter-spacing:0;display:block;margin-top:-1.2em}
+.th-lock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:6%;text-align:center;font:600 clamp(16px,3vmin,26px) var(--body);color:#10292e}
+.th-sbar{display:flex;align-items:center;gap:10px;color:#fff;font:600 1rem var(--body)}
+.th-sbar .btn{background:#ffffff1f;color:#fff;border-color:#ffffff40}
+.th-tip{margin:0;font-size:.86rem;color:var(--muted)}
+@media (max-width:640px){.th-pick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.th-row{gap:10px}.th-row .mau-pick{gap:6px}.th-row .mau-pick button{font-size:.8rem;padding:6px 10px}}
+</style>
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple">
+    <div class="stack">
+      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · 99.000đ</p>
+      <h1>Bộ thẻ học theo chủ đề năm học</h1>
+      <p class="lead">Hơn 100 thẻ hình vẽ đẹp cho 9 chủ đề, in A4 có đường cắt, mặt sau logo trường, trình chiếu lật thẻ trên tivi lớp.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/the-hoc">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool" id="mau-tool">
+      <div id="lic"></div>
+      <div id="mau-profile"></div>
+      <div class="stack" style="gap:8px"><span class="th-lbl">Chủ đề</span><div class="mau-pick th-pick" id="th-cd"></div></div>
+      <div class="th-row">
+        <div class="stack"><span class="th-lbl">Số thẻ mỗi tờ A4</span><div class="mau-pick" id="th-size"><button type="button" data-v="8">8 thẻ nhỏ</button><button type="button" data-v="4">4 thẻ vừa</button><button type="button" data-v="2">2 thẻ to</button></div></div>
+        <div class="stack"><span class="th-lbl">Chữ trên thẻ</span><div class="mau-pick" id="th-txt"><button type="button" data-v="thuong">chữ thường</button><button type="button" data-v="hoa">CHỮ IN HOA</button><button type="button" data-v="khong">Không chữ</button></div></div>
+        <div class="stack"><span class="th-lbl">Tuỳ chọn in</span><div class="mau-pick" id="th-tg"><button type="button" data-k="bd">Viền màu chủ đề</button><button type="button" data-k="cut">Đường cắt</button><button type="button" data-k="back">Mặt sau logo trường</button></div></div>
+      </div>
+      <div class="th-nav"><button class="btn light small" type="button" id="th-prev" aria-label="Trang trước">‹</button><span id="th-pgl">Trang 1</span><button class="btn light small" type="button" id="th-next" aria-label="Trang sau">›</button></div>
+      <div class="ly-wrap" id="ly-wrap"><div class="poster th" id="poster"></div></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="b-pdf">Tải PDF chủ đề này</button>
+        <button class="btn ghost" type="button" id="b-all">Tải PDF cả 9 chủ đề</button>
+        <button class="btn light" type="button" id="b-show">▶ Trình chiếu</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+      <p class="th-tip">In 2 mặt: chọn “Mặt sau logo trường”, in PDF hai mặt lật theo cạnh dài, thẻ trước và sau tự khớp. Gợi ý dùng: gọi tên, phân loại, tìm thẻ giống nhau (YCCĐ NN 2.2, NT 4.2).</p>
+    </div>
+  </section>
+  <div class="th-show" id="th-show" hidden>
+    <div class="th-sc" id="th-sc"></div>
+    <div class="th-sbar"><button class="btn small" type="button" id="s-prev" aria-label="Thẻ trước">‹</button><span id="s-n">1/12</span><button class="btn small" type="button" id="s-next" aria-label="Thẻ sau">›</button><button class="btn small" type="button" id="s-w">Ẩn chữ</button><button class="btn small" type="button" id="s-x">Đóng ✕</button></div>
+  </div>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn giáo viên dạy Montessori bài bản hơn?</h2>
+      <p>Mầm Xanh Preschool đào tạo giáo viên Montessori và đồng hành cùng lớp học: soạn học liệu, dự giờ, góp ý từng bài.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/the-hinh-art.js"></script>
+<script src="js/the-hoc-data.js"></script>
+<script>
+(function(){
+  var M = window.MAU, P = M.P, D = window.THEHOC, $ = function(i){ return document.getElementById(i); }, e = M.esc, po = $('poster');
+  var SPK = 'the-hoc', KS = 'rmonos-the-hoc', mNow = new Date().getMonth() + 1;
+  var MS = D.THEMES.map(function(t){ return t.m; });
+  var S = Object.assign({ m: MS.indexOf(mNow) > -1 ? mNow : 9, size: 8, txt: 'thuong', bd: true, cut: true, back: false, pg: 0 }, M.get(KS) || {});
+  function save(){ M.put(KS, S); }
+  M.profileForm($('mau-profile'), ['name', 'logo']);
+  M.licenseBox($('lic'), SPK, function(){ draw(); gate(); });
+  function th(){ return D.THEMES.filter(function(t){ return t.m === S.m; })[0]; }
+  function word(w){ return S.txt === 'khong' ? '' : '<div class="th-w">' + e(w) + '</div>'; }
+
+  /* chọn */
+  $('th-cd').innerHTML = D.THEMES.map(function(t){ return '<button type="button" data-m="' + t.m + '">T' + t.m + ' · ' + e(t.ngan) + '</button>'; }).join('');
+  function press(){
+    [].forEach.call($('th-cd').children, function(b){ b.setAttribute('aria-pressed', +b.dataset.m === S.m); });
+    [].forEach.call($('th-size').children, function(b){ b.setAttribute('aria-pressed', +b.dataset.v === S.size); });
+    [].forEach.call($('th-txt').children, function(b){ b.setAttribute('aria-pressed', b.dataset.v === S.txt); });
+    [].forEach.call($('th-tg').children, function(b){ b.setAttribute('aria-pressed', !!S[b.dataset.k]); });
+  }
+  function on(id, f){ $(id).addEventListener('click', function(ev){ var b = ev.target.closest('button'); if (!b) return; f(b); S.pg = 0; save(); press(); draw(); }); }
+  on('th-cd', function(b){ S.m = +b.dataset.m; });
+  on('th-size', function(b){ S.size = +b.dataset.v; });
+  on('th-txt', function(b){ S.txt = b.dataset.v; });
+  on('th-tg', function(b){ S[b.dataset.k] = !S[b.dataset.k]; });
+
+  /* trang: mỗi tờ có mặt trước, thêm mặt sau nếu chọn in 2 mặt */
+  function pages(t){
+    t = t || th(); var out = [], n = S.size;
+    for (var i = 0; i < t.items.length; i += n) { out.push({ t: t, it: t.items.slice(i, i + n), back: false }); if (S.back) out.push({ t: t, it: t.items.slice(i, i + n), back: true }); }
+    return out;
+  }
+  function render(pg, idx, total){
+    var t = pg.t, own = M.owns(SPK), cr = D.SIZES[S.size], cols = cr[0], rows = cr[1], cells = [];
+    for (var k = 0; k < cols * rows; k++) cells.push('');
+    pg.it.forEach(function(it, i){
+      var r = Math.floor(i / cols), c = i % cols;
+      if (pg.back) c = cols - 1 - c; /* lật theo cạnh dài: đảo cột */
+      cells[r * cols + c] = pg.back
+        ? '<div class="th-back"><div class="th-bl">' + M.logo() + '</div><b>' + e(P.name || 'Mầm non Sư Tử Bé') + '</b><small>' + e(t.cd) + '</small></div>'
+        : '<div class="th-card"><div class="th-im">' + THA.svg(it[0]) + '</div>' + word(it[1]) + '</div>';
+    });
+    po.style.setProperty('--tc', t.c);
+    po.className = 'poster th th-s' + S.size + (S.txt === 'hoa' ? ' th-up' : '') + (S.bd ? ' th-bd' : '') + (S.cut ? ' th-cut' : '');
+    po.innerHTML = (own ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') +
+      '<div class="th-head"><div class="ps-logo">' + M.logo() + '</div><b>' + e(P.name || 'Mầm non Sư Tử Bé') + '</b><span>Thẻ học · ' + e(t.cd) + (pg.back ? ' · mặt sau' : '') + '</span></div>' +
+      '<div class="th-grid" style="grid-template-columns:repeat(' + cols + ',1fr);grid-template-rows:repeat(' + rows + ',1fr)">' + cells.map(function(x){ return '<div class="th-cell">' + x + '</div>'; }).join('') + '</div>' +
+      '<div class="th-foot"><span>' + M.brand('left-short') + '</span><span>Tờ ' + (idx + 1) + '/' + total + (own ? ' · Dành riêng cho ' + e(P.name) : '') + '</span></div>';
+  }
+  function draw(){
+    var ps = pages(); if (S.pg >= ps.length) S.pg = 0;
+    render(ps[S.pg], S.pg, ps.length);
+    var p = ps[S.pg], sheet = S.back ? Math.floor(S.pg / 2) + 1 : S.pg + 1, sheets = S.back ? ps.length / 2 : ps.length;
+    $('th-pgl').textContent = 'Tờ ' + sheet + '/' + sheets + (S.back ? (p.back ? ' · mặt sau' : ' · mặt trước') : '') + ' · ' + th().items.length + ' thẻ';
+  }
+  $('th-prev').onclick = function(){ var n = pages().length; S.pg = (S.pg - 1 + n) % n; draw(); };
+  $('th-next').onclick = function(){ var n = pages().length; S.pg = (S.pg + 1) % n; draw(); };
+  M.on(function(){ draw(); gate(); });
+  M.fit(po, $('ly-wrap'), 1240, 1754);
+
+  function msg(t){ $('ly-msg').textContent = t; }
+  function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && M.owns(SPK))); }
+  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản xem thử. Cô mua gói Bộ thẻ học 99.000đ và nhập mã để tải đủ bộ thẻ mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function pdf(list, name){
+    var keep = S.pg;
+    msg('Đang tạo PDF ' + list.length + ' trang…');
+    return M.pdf(po, name, 'portrait', list.map(function(p, i){ return function(){ render(p, i, list.length); }; }))
+      .then(function(){ msg('Đã tải PDF ' + list.length + ' trang.'); }, function(){ msg('Chưa tạo được PDF, cô thử lại nhé.'); })
+      .then(function(){ S.pg = keep; draw(); });
+  }
+  $('b-pdf').onclick = function(){ if (!paid() || M.need(msg)) return; pdf(pages(), 'the-hoc-' + M.slug(th().cd)); };
+  $('b-all').onclick = function(){ if (!paid() || M.need(msg)) return; var all = []; D.THEMES.forEach(function(t){ all = all.concat(pages(t)); }); pdf(all, 'the-hoc-ca-nam'); };
+
+  /* Trình chiếu: lật từng thẻ toàn màn hình */
+  var sh = $('th-show'), sc = $('th-sc'), V = { i: 0, w: true, hide: false }, FREE = 3;
+  function slide(){
+    var t = th(), n = t.items.length, own = M.owns(SPK);
+    sc.style.setProperty('--tc', t.c);
+    sc.parentNode.classList.toggle('th-up', S.txt === 'hoa');
+    if (!own && V.i >= FREE) {
+      sc.innerHTML = '<div class="th-lock"><span>Bản xem thử chỉ chiếu ' + FREE + ' thẻ đầu.</span><span style="font-weight:500;font-size:.8em">Mua gói Bộ thẻ học 99.000đ để chiếu đủ ' + n + ' thẻ và in cả 9 chủ đề.</span><a class="btn cta" href="thanh-toan.html#the-hoc">Mua gói 99.000đ</a></div>';
+    } else {
+      var it = t.items[V.i];
+      sc.innerHTML = '<div class="th-im">' + THA.svg(it[0]) + '</div><div class="th-w' + (V.hide && !V.w ? ' hid' : '') + '">' + e(it[1]) + '</div>';
+    }
+    $('s-n').textContent = (V.i + 1) + '/' + n;
+    $('s-w').textContent = V.hide ? 'Luôn hiện chữ' : 'Ẩn chữ';
+  }
+  function go(d){ var n = th().items.length; V.i = (V.i + d + n) % n; V.w = false; sc.classList.add('flip'); setTimeout(function(){ slide(); sc.classList.remove('flip'); }, 180); }
+  $('b-show').onclick = function(){ V.i = 0; V.w = false; sh.hidden = false; slide(); try { if (sh.requestFullscreen) sh.requestFullscreen().catch(function(){}); } catch(x){} };
+  function close(){ sh.hidden = true; try { if (document.fullscreenElement) document.exitFullscreen(); } catch(x){} }
+  $('s-x').onclick = close;
+  $('s-prev').onclick = function(){ go(-1); };
+  $('s-next').onclick = function(){ go(1); };
+  $('s-w').onclick = function(){ V.hide = !V.hide; V.w = false; slide(); };
+  sc.onclick = function(){ if (V.hide && !V.w) { V.w = true; slide(); } else go(1); };
+  document.addEventListener('keydown', function(ev){
+    if (sh.hidden) return;
+    if (ev.key === 'ArrowRight') go(1); else if (ev.key === 'ArrowLeft') go(-1);
+    else if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); sc.onclick(); } else if (ev.key === 'Escape') close();
+  });
+  document.addEventListener('fullscreenchange', function(){ if (!document.fullscreenElement && !sh.hidden) sh.hidden = true; });
+
+  press(); draw(); gate();
+})();
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

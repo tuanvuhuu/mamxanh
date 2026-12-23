@@ -1,0 +1,97 @@
+/* Phiếu học tập – Chủ đề "Nghề nghiệp". Dữ liệu cho bộ sinh phiếu phieu-su-kien-ve.js; xem cách thêm chủ đề ở đầu file đó. */
+(function(){
+  var V = PSK.ve;
+  function tron(x, y, r){ return 'M' + (x - r) + ',' + y + ' a' + r + ',' + r + ' 0 1,0 ' + (2 * r) + ',0 a' + r + ',' + r + ' 0 1,0 ' + (-2 * r) + ',0Z'; }
+  var bac = '';
+  for (var x = 32; x <= 104; x += 9) bac += 'M' + x + ',92 L' + x + ',102 ';
+  V.pics.nn_xeCuuHoaTo = [
+    { d: 'M22,72 C17,72 15,65 21,63 C21,56 30,54 33,59 C36,52 47,53 47,61 C54,60 55,72 48,72Z' },
+    { d: tron(156, 62, 10), n: 2, at: [[156, 62]] },
+    { l: 'M156,47 L156,44 M156,77 L156,80 M141,62 L138,62 M171,62 L174,62 M145.5,51.5 L143.5,49.5 M166.5,51.5 L168.5,49.5 M145.5,72.5 L143.5,74.5 M166.5,72.5 L168.5,74.5' },
+    { d: 'M36,102 L42,102 L42,110 L36,110Z' }, { d: 'M94,102 L100,102 L100,110 L94,110Z' },
+    { d: 'M24,92 L112,92 L112,102 L24,102Z', n: 3, at: [[27.5, 97.5, 3.4], [108.5, 97.5, 3.4]] },
+    { l: bac },
+    { d: 'M128,100 L140,100 L140,110 L128,110Z', n: 4, at: [[134, 105.5, 3.6]] },
+    { d: 'M20,110 L122,110 L122,172 L20,172Z', n: 1, at: [[30, 166], [58, 114], [116, 166]] },
+    { d: 'M122,110 L148,110 L170,142 L170,172 L122,172Z', n: 1, at: [[160, 146]] },
+    { d: 'M128,116 L145,116 L161,140 L128,140Z', n: 4, at: [[141, 130]] },
+    { d: tron(44, 132, 12), n: 2, at: [[36.4, 132, 3.6]] },
+    { d: tron(44, 132, 5) },
+    { d: 'M64,118 L112,118 L112,142 L64,142Z', n: 5, at: [[76, 131], [100, 131]] },
+    { l: 'M88,118 L88,142' },
+    { d: 'M20,150 L170,150 L170,158 L20,158Z', n: 2, at: [[100, 155.5, 3.8]] },
+    { l: 'M128,146 L136,146' },
+    { d: tron(52, 174, 14), n: 3, at: [[52, 165, 3.6]] }, { d: tron(52, 174, 6) },
+    { d: tron(146, 174, 14), n: 3, at: [[146, 165, 3.6]] }, { d: tron(146, 174, 6) },
+    { d: 'M15,206 L15,188 L175,188 L175,206Z', n: 3, at: [[100, 194]] },
+    { l: 'M22,199 L38,199 M58,199 L74,199 M94,199 L110,199 M130,199 L146,199 M160,199 L172,199' }
+  ];
+
+  V.add({
+    id: 'nghe-nghiep', group: 'chu-de', name: 'Nghề nghiệp',
+    color: { main: '#8C6FDA', soft: '#F4F0FF', accent: '#4CC38A', title: '#6A4CC4', wall: '#7F62D2' },
+    corner: ['nn_bacSi', 'nn_xeCuuHoa'],
+    /* Thứ tự phiếu: dễ đến khó (đầu bộ cho bé 3–4 tuổi, cuối bộ cho bé 5–6 tuổi). */
+    sheets: [
+      { type: 'tonet', id: 'do-nghe-cua-chu', name: 'Đồ nghề của ai?', tag: 'Tô nét',
+        title: 'Đồ nghề của ai?', sub: 'Bé tô theo nét chấm để đưa đồ nghề cho đúng người',
+        rows: [['nn_bacSi', 'thang', 'nn_ongNghe'], ['nn_daubep', 'song', 'nn_noi'], ['nn_thoXay', 'rang', 'nn_bua'], ['nn_nongDan', 'cau', 'nn_lua'], ['tm_coGiao', 'vong', 'tm_sach']],
+        guide: 'Bé đặt bút ở chấm đỏ, tô theo nét chấm từ trái sang phải, không nhấc bút. Tô xong, bé kể tên nghề và đồ nghề ở mỗi hàng.',
+        steps: ['Đặt bút ở chấm đỏ', 'Tô từ trái sang phải', 'Kể tên nghề'] },
+      { type: 'bong', id: 'hinh-va-bong', name: 'Hình và bóng', tag: 'Nối hình với bóng',
+        title: 'Hình và bóng', sub: 'Bé nối mỗi hình với chiếc bóng giống hệt nó',
+        items: ['nn_xeCuuHoa', 'nn_noi', 'nn_bua', 'nn_nongDan', 'nn_xeng'],
+        guide: 'Cô gợi ý bé nhìn đặc điểm nổi bật của bóng như chiếc thang trên xe cứu hoả, chiếc nón lá, quai nồi, rồi kẻ đường nối hai chấm. Mỗi bóng chỉ nối với một hình.',
+        steps: ['Quan sát hình', 'Tìm bóng giống hình', 'Nối hai chấm'] },
+      { type: 'phanloai', id: 'do-dung-cua-ai', name: 'Đồ dùng của ai?', tag: 'Phân loại',
+        title: 'Đồ dùng của ai?', sub: 'Bé nối mỗi đồ dùng với bác sĩ hoặc đầu bếp',
+        items: [['nn_ongNghe', 0], ['nn_hopThuoc', 0], ['nn_vienThuoc', 0], ['nn_noi', 1], ['nn_chao', 1], ['nn_muoi', 1]],
+        targets: [{ ic: 'nn_bacSi', size: 52, label: 'Bác sĩ' }, { ic: 'nn_daubep', size: 52, label: 'Đầu bếp' }],
+        guide: 'Cô hỏi bé: “Bác sĩ dùng gì để khám bệnh? Đầu bếp dùng gì để nấu ăn?” Bé gọi tên từng đồ dùng rồi nối với nghề phù hợp. Bé chỉ uống thuốc khi người lớn đưa.',
+        steps: ['Gọi tên đồ dùng', 'Nghĩ xem ai dùng', 'Nối với nghề'] },
+      { type: 'dem', id: 'dem-dung-cu', name: 'Đếm dụng cụ', tag: 'Đếm số 1–6',
+        title: 'Đếm dụng cụ', sub: 'Bé đếm số dụng cụ trong mỗi hàng rồi khoanh tròn số đúng',
+        rows: [['nn_noi', 3], ['nn_bua', 4], ['nn_xeng', 5], ['nn_hopThuoc', 6]],
+        guide: 'Cô cho bé gọi tên từng dụng cụ và hỏi đó là đồ dùng của nghề nào (nồi của đầu bếp, búa của thợ xây…), rồi chỉ tay đếm và khoanh số đúng. Bé 3 tuổi làm 2 hàng đầu.',
+        steps: ['Gọi tên dụng cụ', 'Chỉ tay đếm', 'Khoanh tròn số đúng'] },
+      { type: 'ghepnua', id: 'ghep-nua-hinh', name: 'Ghép nửa hình', tag: 'Ghép nửa hình',
+        title: 'Ghép nửa hình', sub: 'Bé nối nửa trái với nửa phải để được hình đúng',
+        items: ['nn_bacSi', 'nn_daubep', 'nn_linhCuuHoa', 'nn_nongDan', 'nn_thoXay'],
+        guide: 'Cô cho bé chú ý chiếc mũ, chiếc áo để tìm hai nửa khớp nhau, rồi nối hai chấm và gọi tên nghề. Cô nhấn mạnh: bạn trai, bạn gái lớn lên đều có thể làm các nghề này.',
+        steps: ['Quan sát nửa bên trái', 'Tìm nửa còn lại', 'Nối hai chấm'] },
+      { type: 'tomau', id: 'to-mau-xe-cuu-hoa', name: 'Tô màu xe cứu hoả', tag: 'Tô màu theo số',
+        title: 'Tô màu xe cứu hoả', sub: 'Bé tô màu theo số, mỗi số là một màu ở bảng phía dưới',
+        pic: 'nn_xeCuuHoaTo',
+        legend: [[1, '#F25C54', 'đỏ'], [2, '#FFD23F', 'vàng'], [3, '#9AA5B1', 'xám'], [4, '#4FA8E8', 'xanh dương'], [5, '#FF9F1C', 'cam']],
+        guide: 'Cô cho bé đọc số trong từng phần, tìm màu ở bảng rồi tô kín, không lem. Cả chiếc thang tô màu xám, đám mây và tâm bánh xe bé tô màu tuỳ thích.',
+        steps: ['Đọc số trong hình', 'Tìm màu ở bảng', 'Tô kín, không lem'] },
+      { type: 'me', id: 'chu-linh-cuu-hoa', name: 'Chú lính cứu hoả', tag: 'Mê cung',
+        title: 'Chú lính cứu hoả', sub: 'Bé giúp chú lính cứu hoả tìm đường đến dập đám cháy',
+        from: 'nn_linhCuuHoa', to: 'nn_ngonLua', cols: 8, rows: 10,
+        guide: 'Cô cho bé dùng ngón tay dò đường trước, sau đó mới vẽ bằng bút chì theo lối trắng. Cô nhắc bé không nghịch lửa, khi thấy cháy phải báo ngay cho người lớn.',
+        steps: ['Dò đường bằng ngón tay', 'Vẽ bằng bút chì', 'Tô màu chú lính cứu hoả'] },
+      { type: 'nhieuit', id: 'nhieu-hon-it-hon', name: 'Bên nào nhiều hơn?', tag: 'Nhiều – ít',
+        title: 'Bên nào nhiều hơn?', sub: 'Bé đếm hai nhóm rồi đánh dấu vào ô dưới nhóm nhiều hơn',
+        rows: [['nn_hopThuoc', 2, 4], ['nn_noi', 3, 1], ['nn_bua', 5, 3], ['nn_xeCuuHoa', 2, 3]],
+        guide: 'Cô cho bé đếm từng nhóm hoặc nối mỗi hình bên trái với một hình bên phải. Nhóm còn thừa hình là nhóm nhiều hơn, bé đánh dấu vào ô bên dưới nhóm đó.',
+        steps: ['Đếm hai nhóm', 'So sánh nhiều – ít', 'Đánh dấu nhóm nhiều hơn'] },
+      { type: 'quyluat', id: 'quy-luat', name: 'Hình nào tiếp theo?', tag: 'Quy luật',
+        title: 'Hình nào tiếp theo?', sub: 'Bé tìm quy luật rồi khoanh tròn hình đúng ở bên phải',
+        rows: [
+          { seq: ['nn_bacSi', 'nn_daubep', 'nn_bacSi', 'nn_daubep', 'nn_bacSi'], ans: 'nn_daubep', alt: 'nn_nongDan' },
+          { seq: ['nn_xeCuuHoa', 'nn_ngonLua', 'nn_xeCuuHoa', 'nn_ngonLua', 'nn_xeCuuHoa'], ans: 'nn_ngonLua', alt: 'nn_hopThuoc' },
+          { seq: ['nn_bua', 'nn_bua', 'nn_xeng', 'nn_bua', 'nn_bua'], ans: 'nn_xeng', alt: 'nn_bua' },
+          { seq: ['nn_noi', 'nn_chao', 'nn_muoi', 'nn_noi', 'nn_chao'], ans: 'nn_muoi', alt: 'nn_noi' },
+          { seq: ['nn_thoXay', 'nn_nongDan', 'nn_nongDan', 'nn_thoXay', 'nn_nongDan'], ans: 'nn_nongDan', alt: 'nn_thoXay' }],
+        guide: 'Cô cùng bé đọc to tên các hình theo hàng (bác sĩ, đầu bếp, bác sĩ…) để nghe ra quy luật, rồi khoanh hình đúng. Bé đọc lại cả hàng để tự kiểm tra.',
+        steps: ['Đọc to tên hình', 'Tìm quy luật', 'Khoanh hình đúng'] },
+      { type: 'khac', id: 'tim-diem-khac', name: 'Tìm điểm khác nhau', tag: 'Quan sát',
+        title: 'Tìm điểm khác nhau', sub: 'Hai bức tranh cánh đồng của bác nông dân có 5 điểm khác nhau',
+        bg: 'rung',
+        items: [['cay', 24, 38, 40], ['nn_nongDan', 66, 54, 30], ['nn_lua', 100, 62, 22], ['bt_carot', 124, 70, 12], ['bt_carot', 137, 70, 12], ['nn_xeng', 158, 56, 24], ['laVang', 42, 72, 8]],
+        diffs: [{ i: 4, op: 'bo' }, { i: 5, op: 'doi', ic: 'nn_bua' }, { i: 6, op: 'doi', ic: 'nam' }, { i: 2, op: 'co', s: 15 }, { op: 'them', it: ['bt_tao', 28, 28, 9] }],
+        guide: 'Cô cho bé so sánh từng góc hai bức tranh, tìm được điểm nào thì khoanh ở tranh dưới và tô một ô tròn. Cô hỏi thêm: “Bác nông dân trồng ra những gì?”',
+        steps: ['So sánh từng góc tranh', 'Khoanh điểm khác', 'Tô ô tròn'] }
+    ]
+  });
+})();

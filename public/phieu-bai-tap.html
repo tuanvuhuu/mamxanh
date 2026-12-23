@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phiếu Bé Làm Quen Chữ Cái Và Toán</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Phiếu bé làm quen chữ cái (29 phiếu) và phiếu bé làm quen với toán: hình màu sinh động, tên bé, logo trường, tải PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px}
+.pc-card{display:flex;align-items:center;gap:16px;padding:18px;border-radius:24px;text-decoration:none;color:#2a1c15;background:var(--pc-b);border:3px solid var(--pc-l);transition:transform .15s,box-shadow .15s}
+.pc-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.pc-ic{flex:none;width:96px;height:96px;border-radius:22px;background:#fff;display:grid;place-items:center}
+.pc-ic svg{width:80px;height:80px}
+.pc-tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pc-tx b{font:700 1.2rem/1.25 "Lexend",var(--body)}
+.pc-tx span{font-size:.92rem;color:#5b4a42}
+.pc-tx em{font-style:normal;align-self:flex-start;margin-top:4px;background:var(--pc-c);color:#fff;font:600 .82rem "Lexend",var(--body);border-radius:999px;padding:4px 12px}
+@media (max-width:700px){.pc-two{grid-template-columns:minmax(0,1fr);padding:10px}.pc-ic{width:76px;height:76px}.pc-ic svg{width:64px;height:64px}}
+</style>
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · mỗi bộ 99.000đ</p>
+      <h1>Phiếu bé làm quen chữ cái và toán</h1>
+      <p class="lead">Bộ phiếu đã tách thành 2 công cụ riêng. Cô chọn bộ cần dùng.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/phieu-bai-tap">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool pc-two" id="mau-tool">
+      <a class="pc-card" href="phieu-chu-cai.html" style="--pc-c:#ff4d8d;--pc-b:#fff0f6;--pc-l:#ffc2da"><span class="pc-ic" id="pc-i1"></span><span class="pc-tx"><b>Phiếu bé làm quen chữ cái</b><span>29 phiếu: tô chữ in thường, tìm chữ, nối hình, tô màu.</span><em>Mở bộ chữ cái</em></span></a>
+      <a class="pc-card" href="phieu-toan.html" style="--pc-c:#2f8cf0;--pc-b:#eef6ff;--pc-l:#b9d9ff"><span class="pc-ic" id="pc-i2"></span><span class="pc-tx"><b>Phiếu bé làm quen với toán</b><span>Đếm, so sánh, hình học, quy luật, vị trí.</span><em>Mở bộ toán</em></span></a>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Cần bộ phiếu riêng theo chương trình của trường?</h2>
+      <p>Nhắn Zalo cho Mầm Xanh Preschool: làm phiếu theo chủ đề tháng, bộ âm ghép, hoặc sách bài tập in sẵn mang logo trường.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/the-hinh-art.js"></script>
+<script src="js/phieu-bai-tap-art.js"></script>
+<script>
+(function(){ if (!window.THA) return;
+  document.getElementById('pc-i1').innerHTML = THA.svg('pb_ao').replace('<svg ', '<svg aria-hidden="true" ');
+  document.getElementById('pc-i2').innerHTML = THA.svg('con_ong').replace('<svg ', '<svg aria-hidden="true" ');
+})();
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

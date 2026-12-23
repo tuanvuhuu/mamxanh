@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giấy Khen Cho Bé</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tạo giấy khen đẹp mang logo trường cho các bé mầm non, 10 phong cách (có mẫu truyền thống), in nhiều bé một lần, tải ảnh hoặc PDF A4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Patrick+Hand&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+/* ===== Giấy khen nền vẽ sẵn ===== */
+.gk2-bg{position:absolute;left:0;top:0;width:1400px;height:990px;display:block}
+.gk-frame.gk2{padding:78px 360px 62px 360px}
+.gk2 .gk-logo{height:80px}.gk2 .gk-logo img{max-height:80px}
+.gk2 .gk-title{font-family:"Baloo 2",var(--display);font-size:104px;letter-spacing:.04em;line-height:1.05;margin-top:4px;white-space:nowrap}
+.gk2 .gk-title span:nth-child(8n+1){color:#f07a35}.gk2 .gk-title span:nth-child(8n+2){color:#f5b82e}.gk2 .gk-title span:nth-child(8n+3){color:#f5b82e}.gk2 .gk-title span:nth-child(8n+4){color:#6cbf6a}
+.gk2 .gk-title span:nth-child(8n+6){color:#4fa8dc}.gk2 .gk-title span:nth-child(8n+7){color:#a57bd1}.gk2 .gk-title span:nth-child(8n+8){color:#ef6f8f}.gk2 .gk-title span:nth-child(8n+9){color:#f39a3a}
+.s-gkkl{--t:#f07a35;--n:#2f9aa5;--a:#ee7a3e;--k:#4a3326;--line:#5fb3bb}
+.gk2 .gk-name{font-size:88px}
+.s-gkcv{--t:#f07a35;--n:#3fa7b0;--a:#f08aa0;--k:#4a3326;--line:#9fd6dc}
+.gk-frame.gk2.s-gkcv{padding:92px 380px 62px 370px}
+.s-gkcv .gk-title{font-size:96px}
+.s-gkbv{--t:#f07a35;--n:#3f8fd6;--a:#3f8fd6;--k:#4a3326;--line:#9fc9ec}
+.gk-frame.gk2.s-gkbv{padding:62px 440px 70px 420px}.s-gkbv .gk-foot p{white-space:nowrap}.s-gkbv .gk-foot{padding:0;font-size:18px}.s-gkbv .gk-loi{font-size:22px}
+.s-gktr{--t:#f07a35;--n:#4f9a45;--a:#5aae4f;--k:#3f3a2a;--line:#a9d88f}
+.gk-frame.gk2.s-gktr{padding:56px 410px 176px 400px}.s-gktr .gk-title{font-size:92px}.s-gktr .gk-name{font-size:80px}.s-gktr .gk-loi{font-size:22px}.s-gktr .gk-foot{padding:0;font-size:18px}.s-gktr .gk-foot p{white-space:nowrap}.s-gktr .gk-sign{min-width:200px;gap:48px}.s-gktn{--t:#f07a35;--n:#2a8f99;--a:#2a8f99;--k:#3a3226;--line:#f2b07a}
+.gk-frame.gk2.s-gktn{padding:96px 380px 96px 370px}.s-gktn .gk-title{font-size:92px}.s-gktn .gk-name{font-size:80px}.s-gktn .gk-loi{font-size:22px}.s-gktn .gk-foot{padding:0;font-size:18px}.s-gktn .gk-foot p{white-space:nowrap}.s-gktn .gk-sign{min-width:200px;gap:48px}
+.s-gkvn,.s-gkvv,.s-gkvh{--t:#b8862b;--n:#2a8a86;--a:#2a8a86;--k:#3a3226;--line:#d4a94a}
+.s-gkvv{--n:#22305e;--a:#22305e}.s-gkvh{--n:#a35470;--a:#a35470}
+.gk-frame.gk2.s-gkvn,.gk-frame.gk2.s-gkvv,.gk-frame.gk2.s-gkvh{padding:84px 300px 124px 300px}
+.poster.gk:has(.s-gkvn) .os-sign,.poster.gk:has(.s-gkvv) .os-sign,.poster.gk:has(.s-gkvh) .os-sign{bottom:8.6%}
+.s-gkvn .gk-title,.s-gkvv .gk-title,.s-gkvh .gk-title{font-family:"Playfair Display",serif;font-size:96px;letter-spacing:.14em}
+.s-gkvn .gk-title span,.s-gkvv .gk-title span,.s-gkvh .gk-title span{color:var(--t)!important}
+.s-gkvn .gk-dh,.s-gkvv .gk-dh,.s-gkvh .gk-dh{color:#f6e2a8}
+.s-gkvn .gk-foot,.s-gkvv .gk-foot,.s-gkvh .gk-foot{padding:0 20px;font-size:19px}
+.s-gknk{--t:#f07a35;--n:#2f86d6;--a:#2f86d6;--k:#3a3226;--line:#9fc9ec}
+.gk-frame.gk2.s-gknk{padding:70px 380px 120px 380px}.s-gknk .gk-title{font-size:92px}.s-gknk .gk-name{font-size:80px}.s-gknk .gk-loi{font-size:22px}.s-gknk .gk-foot{padding:0;font-size:18px}.s-gknk .gk-foot p{white-space:nowrap}.s-gknk .gk-sign{min-width:200px;gap:48px}
+.poster.gk:has(.s-gknk) .os-sign,.poster.gk:has(.s-gktr) .os-sign,.poster.gk:has(.s-gktn) .os-sign{background:rgba(255,255,255,.85);border-radius:99px;opacity:1}
+.s-gkbv .gk-title{font-size:92px}.s-gkbv .gk-name{font-size:80px}.s-gkbv .gk-sign{min-width:200px}
+.gk2 .gk-loi{font-size:26px;max-width:700px}
+.gk2 .gk-foot{padding:0 30px}
+</style>
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Giáo viên</p>
+      <h1>Giấy khen cho bé mang logo trường</h1>
+      <p class="lead">10 phong cách miễn phí: mầm non truyền thống, muông thú, vũ trụ, đại dương, cầu vồng…. Chọn danh hiệu, điền tên bé, in cả lớp một lần bằng PDF nhiều trang.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/giay-khen">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool editor" id="mau-tool">
+      <div class="ed-side">
+      <div class="stack" style="gap:8px"><span class="lbl" style="font-weight:600;font-size:.92rem">Phong cách</span><div class="mau-pick gk-styles" id="gk-style"></div></div>
+      <div class="stack" style="gap:8px"><span class="lbl" style="font-weight:600;font-size:.92rem">Danh hiệu</span><div class="mau-pick" id="gk-pick"></div></div>
+      <div class="mau-two">
+        <div class="field"><label for="gk-ten">Tên bé</label><input id="gk-ten" type="text" placeholder="Nguyễn Minh An" maxlength="40"></div>
+        <div class="field"><label for="gk-lop">Lớp</label><input id="gk-lop" type="text" placeholder="Lớp Mầm 1" maxlength="40"></div>
+        <div class="field"><label for="gk-ds">In nhiều bé cùng lúc <small>(mỗi dòng một tên, tải PDF nhiều trang)</small></label><textarea id="gk-ds" rows="3" placeholder="Nguyễn Minh An&#10;Trần Bảo Ngọc&#10;Lê Gia Huy"></textarea></div>
+      </div>
+      <a class="upsell" href="chung-nhan.html"><span class="ic-up">📷</span><span><b>Muốn có ảnh của bé trên giấy?</b> Chứng nhận có ảnh: hoàn thành năm học, tốt nghiệp, sinh nhật… 99.000đ</span><span class="go-up">Xem thử →</span></a>
+      <p class="ed-sep">Thông tin trường (in trên giấy)</p>
+      <div id="mau-profile"></div>
+      </div>
+      <div class="ed-main">
+      <p class="ly-tip">✎ Bấm vào lời khen, ngày tháng, tên hiệu trưởng trên giấy khen để sửa.</p>
+      <div class="ly-wrap" id="ly-wrap"><div class="poster gk" id="poster"></div></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="b-png">Tải ảnh</button>
+        <button class="btn ghost" type="button" id="b-pdf">Tải PDF A4 để in</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+      </div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/gk-art.js"></script>
+<script>
+(function(){
+  var M = window.MAU, P = M.P, $ = function(i){ return document.getElementById(i); }, po = $('poster');
+  var DH = [
+    ['Bé chăm ngoan', 'Vì con luôn ngoan ngoãn, lễ phép và chăm chỉ tham gia các hoạt động của lớp.'],
+    ['Bé tự lập', 'Vì con đã tự làm những việc của mình: tự ăn, tự cất đồ, tự chăm sóc bản thân thật giỏi.'],
+    ['Bé chăm học', 'Vì con say mê khám phá, tập trung và hoàn thành tốt các hoạt động học tập.'],
+    ['Bé dũng cảm', 'Vì con đã mạnh dạn thử điều mới và tự tin thể hiện bản thân trước các bạn.'],
+    ['Bé lễ phép', 'Vì con luôn biết chào hỏi, cảm ơn, xin lỗi và yêu thương mọi người.'],
+    ['Bé yêu thương', 'Vì con luôn quan tâm, chia sẻ và giúp đỡ các bạn trong lớp.'],
+    ['Bé ăn giỏi', 'Vì con ăn hết suất, ăn đa dạng các món và biết quý trọng bữa ăn.'],
+    ['Bé sáng tạo', 'Vì con có nhiều ý tưởng hay trong giờ học và giờ chơi.']
+  ];
+  var A = window.GKART;
+  /* Mẫu nền vẽ sẵn (chị Hằng tạo, 29/10/2026): web chỉ điền chữ lên vùng trống */
+  var NEN = { gkkl: { bg: 'gk-01-khung-long' }, gkcv: { bg: 'gk-02-cau-vong' }, gkbv: { bg: 'gk-03-be-vui-cau-vong' }, gktr: { bg: 'gk-04-thu-rung' }, gktn: { bg: 'gk-05-be-tot-nghiep' }, gkvn: { bg: 'gk-06-ngoc' }, gkvv: { bg: 'gk-06-navy' }, gkvh: { bg: 'gk-06-hong' }, gknk: { bg: 'gk-07-be-nang-khieu' } };
+  var ST = [['gkkl', 'Khủng long nhí', '#f29a3a'], ['gkcv', 'Cầu vồng nắng', '#f7a8b8'], ['gkbv', 'Các bé vui chơi', '#5aa8e0'], ['gktr', 'Thú rừng đáng yêu', '#7cc26a'], ['gktn', 'Bé tốt nghiệp', '#2a2f3a'], ['gknk', 'Bé năng khiếu', '#4fa8dc'], ['gkvn', 'Viền vàng – xanh ngọc', '#3f9f9a'], ['gkvv', 'Viền vàng – navy', '#22305e'], ['gkvh', 'Viền vàng – hồng', '#b06a80']].concat(A.FREE.filter(function(x){ return ['thiennhien', 'pastel', 'codien'].indexOf(x[0]) < 0; }));
+  var KS = 'rmonos-giay-khen', d = new Date();
+  var S = Object.assign({ st: 'gkkl', i: 0, ten: '', lop: '', ds: '', loi: '', ngay: 'Ngày ' + d.getDate() + ' tháng ' + (d.getMonth() + 1) + ' năm ' + d.getFullYear(), ky: 'Hiệu trưởng', ten_ky: '' }, M.get(KS) || {});
+  function save(){ M.put(KS, S); }
+  M.profileForm($('mau-profile'), ['name', 'logo']);
+  var sp = $('gk-style');
+  sp.innerHTML = ST.map(function(x){ return '<button type="button" data-s="' + x[0] + '" aria-pressed="' + (x[0] === S.st) + '"><i style="background:' + x[2] + '"></i>' + x[1] + '</button>'; }).join('') + '<a class="gk-more" href="chung-nhan.html">＋ Hơn 15 mẫu cao cấp có ảnh bé (tốt nghiệp, phi công, khủng long…) trong Chứng nhận có ảnh →</a>';
+  sp.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.st = b.dataset.s; save(); [].forEach.call(sp.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x === b); }); draw(); });
+  var pick = $('gk-pick');
+  pick.innerHTML = DH.map(function(x, i){ return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.i) + '">' + x[0] + '</button>'; }).join('');
+  pick.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.i = +b.dataset.i; S.loi = ''; save(); [].forEach.call(pick.children, function(x){ x.setAttribute('aria-pressed', x === b); }); draw(); });
+  ['ten', 'lop', 'ds'].forEach(function(k){ var el = $('gk-' + k); el.value = S[k]; el.addEventListener('input', function(){ S[k] = el.value; save(); if (k !== 'ds') draw(); }); });
+  function draw(name){
+    var e = M.esc, dh = DH[S.i];
+    var nen = NEN[S.st];
+    var title = (S.st === 'vuitoi' || S.st === 'cauvong' || nen) ? 'Giấy khen'.split('').map(function(c){ return c === ' ' ? ' ' : '<span>' + c + '</span>'; }).join('') : 'Giấy khen';
+    po.innerHTML = '<div class="gk-frame s-' + S.st + (nen ? ' gk2' : '') + '"><div class="gk-deco">' + (nen ? '<img class="gk2-bg" src="img/cn/' + nen.bg + '.webp" alt="">' : A.deco(S.st)) + '</div>' +
+      A.top(S.st, M.logo(), e(P.name || 'Mầm non Sư Tử Bé')) +
+      '<h2 class="gk-title">' + title + '</h2><p class="gk-to">' + A.to(S.st) + '</p>' +
+      '<p class="gk-name">' + e(name || S.ten || 'Tên của bé') + '</p>' +
+      '<p class="gk-lop">' + e(S.lop || 'Lớp') + '</p>' +
+      '<p class="gk-dh">' + e(dh[0]) + '</p>' +
+      '<p class="gk-loi" contenteditable="true" data-k="loi">' + e(S.loi || dh[1]) + '</p>' +
+      '<div class="gk-foot"><p contenteditable="true" data-k="ngay">' + e(S.ngay) + '</p><div class="gk-sign"><p class="gk-ky" contenteditable="true" data-k="ky">' + e(S.ky) + '</p><p class="gk-tk" contenteditable="true" data-k="ten_ky">' + e(S.ten_ky || 'Họ và tên') + '</p></div></div></div>';
+  }
+  po.addEventListener('input', function(e){ var k = e.target.dataset && e.target.dataset.k; if (!k) return; S[k] = e.target.innerText.trim(); save(); });
+  po.addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.dataset && e.target.dataset.k) e.preventDefault(); });
+  M.on(function(){ draw(); gate(); });
+  var refit = M.fit(po, $('ly-wrap'), 1400, 990);
+  if (!ST.some(function(x){ return x[0] === S.st; })) S.st = 'gkkl';
+  function msg(t){ $('ly-msg').textContent = t; }
+  function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo)); }
+  function names(){ return S.ds.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); }
+  function file(n){ return 'giay-khen-' + M.slug(n || S.ten || DH[S.i][0]); }
+  $('b-png').onclick = function(){
+    if (M.need(msg)) return;
+    M.gate('giay-khen', function(){ msg('Đang tạo ảnh…'); draw(); M.png(po, file()).then(function(){ msg('Đã tải giấy khen. Gửi phụ huynh qua Zalo hoặc in A4 ngang.'); }, function(){ msg('Chưa tạo được ảnh, anh chị thử lại nhé.'); }); });
+  };
+  $('b-pdf').onclick = function(){
+    if (M.need(msg)) return;
+    var ds = names(); if (!ds.length) ds = [S.ten || ''];
+    M.gate('giay-khen', function(){
+      msg('Đang tạo PDF ' + ds.length + ' trang…');
+      M.pdf(po, ds.length > 1 ? 'giay-khen-' + M.slug(DH[S.i][0]) + '-' + ds.length + '-be' : file(ds[0]), 'landscape', ds.map(function(n){ return function(){ draw(n); }; }))
+        .then(function(){ draw(); msg('Đã tải PDF ' + ds.length + ' trang, sẵn sàng in A4 ngang.'); }, function(){ draw(); msg('Chưa tạo được PDF, anh chị thử lại nhé.'); });
+    });
+  };
+  draw(); gate(); refit();
+})();
+
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

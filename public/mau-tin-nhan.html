@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mẫu Tin Nhắn Phụ Huynh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="10 mẫu tin nhắn gửi phụ huynh mầm non: nhắc học phí, con sốt, nghỉ lễ, đón muộn... điền tên trường và chép ngay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Quản lý</p>
+      <h1>10 mẫu tin nhắn phụ huynh, điền tên trường là gửi được</h1>
+      <p class="lead">Chọn tình huống, điền tên trường và tên bé. Tin nhắn hiện sẵn để anh chị chép sang Zalo.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/mau-tin-nhan">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="tool-section">
+    <form class="tool" id="tp" onsubmit="return false">
+      <div class="fields">
+        <div class="field"><label for="truong">Tên trường</label><input id="truong" type="text" value="Mầm non Sư Tử Bé"></div>
+        <div class="field"><label for="be">Tên bé</label><input id="be" type="text" value="bé An"></div>
+        <div class="field"><label for="hotline">Hotline trường</label><input id="hotline" type="text" value="0900 000 000"></div>
+      </div>
+      <fieldset><legend style="font-weight:600;margin-bottom:10px">Chọn tình huống</legend><div class="tpl-list"><label class="opt"><input type="radio" name="tpl" value="0" checked><span>Nhắc học phí</span></label><label class="opt"><input type="radio" name="tpl" value="1"><span>Con sốt ở lớp</span></label><label class="opt"><input type="radio" name="tpl" value="2"><span>Thông báo nghỉ lễ</span></label><label class="opt"><input type="radio" name="tpl" value="3"><span>Đón muộn</span></label><label class="opt"><input type="radio" name="tpl" value="4"><span>Dặn thuốc</span></label><label class="opt"><input type="radio" name="tpl" value="5"><span>Con nghỉ học</span></label><label class="opt"><input type="radio" name="tpl" value="6"><span>Mời họp phụ huynh</span></label><label class="opt"><input type="radio" name="tpl" value="7"><span>Chuẩn bị đồ cho con</span></label><label class="opt"><input type="radio" name="tpl" value="8"><span>Con bị ngã nhẹ</span></label><label class="opt"><input type="radio" name="tpl" value="9"><span>Chào mừng trẻ mới</span></label></div></fieldset>
+      <div class="tpl-out" id="tpl-out" aria-live="polite"></div>
+      <div class="toolbar"><button class="btn" type="button" id="tpl-copy">Chép tin nhắn</button><span id="tpl-msg" class="note" aria-live="polite"></span></div>
+      <p class="disclaimer">Phần trong ngoặc vuông [ ] anh chị điền theo tình huống thực tế trước khi gửi.</p>
+    </form>
+  </section>
+<script>
+(function(){
+  var tpl = ["Thân gửi ba mẹ {be},\n{truong} cảm ơn ba mẹ đã luôn đồng hành cùng nhà trường trong hành trình lớn lên của con.\nNhà trường đã gửi thông báo học phí tháng này tại [kênh thông báo]. Ba mẹ vui lòng hoàn tất trước ngày 05 để nhà trường chủ động chuẩn bị bữa ăn, học liệu và các hoạt động tốt nhất cho các con.\nNếu ba mẹ đã chuyển khoản, xin vui lòng bỏ qua tin nhắn này. Có điều gì cần trao đổi thêm, ba mẹ cứ nhắn cô hoặc gọi {hotline} nhé.\nTrân trọng cảm ơn ba mẹ!", "Kính gửi ba mẹ {be},\nCô xin thông tin để ba mẹ được biết: lúc [giờ], cô đo nhiệt độ của con là [nhiệt độ]. Cô đã cho con nghỉ ngơi ở phòng y tế, cho con uống nước và luôn có cô ở bên theo dõi.\nĐể con được nghỉ ngơi thoải mái và chăm sóc chu đáo nhất, cũng như đảm bảo an toàn với sự theo dõi kịp thời từ bác sĩ chuyên khoa, nhà trường mong ba mẹ sắp xếp đón con sớm để theo dõi và đưa con đi khám. Trong lúc chờ ba mẹ, cô sẽ cập nhật tình hình của con thường xuyên.\nBa mẹ cần trao đổi thêm, vui lòng gọi hotline {hotline}. Cô mong con mau khỏe ạ.", "Kính gửi quý ba mẹ,\n{truong} xin thông báo lịch nghỉ lễ [tên dịp lễ] từ ngày [ngày] đến hết ngày [ngày]. Các con đi học trở lại vào ngày [ngày].\nTrong những ngày nghỉ, ba mẹ giúp các cô giữ giờ ngủ, giờ ăn quen thuộc của con để con quay lại với nhịp điệu lớp học mà không bị mệt và thật vui ạ.\nCác cô mến chúc gia đình mình có kỳ nghỉ vui vẻ, thật nhiều kỷ niệm đáng nhớ bên nhau ạ!", "Ba mẹ ơi!\nĐã đến giờ đón con nhưng nhà trường chưa thấy ba mẹ. Ba mẹ yên tâm, con đang chơi cùng cô tại lớp vui vẻ ạ.\nBa mẹ báo giúp cô thời gian dự kiến đến đón để cô sắp xếp và chuẩn bị cho con nhé. Nếu ba mẹ nhờ người thân đón thay, ba mẹ nhắn cô họ tên và số điện thoại người đón để cô bàn giao con an toàn.\nCô cảm ơn ba mẹ ạ!", "Kính gửi ba mẹ {be},\nĐể đảm bảo an toàn cho con, nhà trường chỉ cho con dùng thuốc khi có đơn dặn thuốc của ba mẹ, ghi rõ tên thuốc, liều lượng, giờ uống, kèm thuốc đựng trong túi có ghi tên con.\nQuy định này giúp cô cho con uống đúng thuốc, đúng liều, đúng giờ và tránh mọi nhầm lẫn giữa các bạn trong lớp.\nBa mẹ vui lòng gửi đơn qua kênh liên lạc chính thức của trường. Cô cảm ơn ba mẹ đã luôn phối hợp cùng nhà trường chăm sóc con!", "Kính gửi ba mẹ {be},\nHôm nay em bé không đến lớp, cô và các bạn đều rất nhớ con lắm ba mẹ ạ, hiện tình hình sức khỏe của con thế nào rồi ba mẹ?\nBa mẹ cập nhật tình hình con cho cô để các cô yên tâm ba mẹ nhé, nếu con khỏe ba mẹ báo ngày con đi học lại để cô chuẩn bị đón con, đồng thời báo bếp điều chỉnh suất ăn cho đúng. Nếu con mệt, cô mong con được nghỉ ngơi thật tốt.\nCả lớp đang chờ con quay lại. Chúc con mau khỏe ạ!", "Kính gửi quý ba mẹ,\n{truong} trân trọng kính mời ba mẹ tham dự buổi họp phụ huynh vào lúc [giờ], ngày [ngày], tại [địa điểm].\nNội dung: kế hoạch học tập và các hoạt động sắp tới của lớp. Đây cũng là dịp để nhà trường lắng nghe những chia sẻ, góp ý của ba mẹ về các con.\nSự có mặt của ba mẹ là niềm vui và là động lực để nhà trường chăm sóc các con ngày một tốt hơn. Ba mẹ xác nhận tham dự giúp cô trước ngày [ngày] nhé.", "Kính gửi ba mẹ {be},\nTuần tới lớp mình có hoạt động [tên hoạt động]. Để con tham gia trọn vẹn, ba mẹ giúp cô chuẩn bị cho con: [đồ dùng cần mang].\nBa mẹ ghi tên con lên đồ dùng giúp cô nhé, như vậy con tự nhận ra đồ của mình và không bị lẫn với các bạn.\nCô cảm ơn ba mẹ, hẹn ba mẹ xem ảnh con tham gia hoạt động ạ!", "Kính gửi ba mẹ {be},\nCô xin báo ngay để ba mẹ nắm: trong giờ chơi lúc [giờ], con bị ngã nhẹ và trầy ở [vị trí]. Cô đã sơ cứu, vệ sinh vết thương cho con ngay. Con đã bình tĩnh lại và chơi tiếp bình thường.\nCô thật lòng xin lỗi ba mẹ vì đã để con bị đau. Nhà trường sẽ tiếp tục theo dõi con trong ngày, trao đổi kỹ hơn với ba mẹ khi đón con và rà soát lại khu vực chơi để các con an toàn hơn.\nBa mẹ cần trao đổi thêm, vui lòng gọi {hotline}.", "Kính gửi ba mẹ {be},\n{truong} rất vui được chào đón con và gia đình mình. Cảm ơn ba mẹ đã tin tưởng gửi gắm con.\nTuần đầu là thời gian con làm quen với cô, với bạn và lớp học mới, nên con có thể còn bỡ ngỡ hay khóc lúc chia tay ba mẹ. Đó là điều rất bình thường, cô sẽ luôn ở bên giúp con thích nghi từng ngày và sẽ cập nhật cho ba mẹ thông tin chi tiết về con để ba mẹ yên tâm ạ.\nBa mẹ chia sẻ thật chi tiết về thói quen, sở thích của con, để các cô hiểu con và hỗ trợ con tốt nhất nhé ạ.\nCác cô cảm ơn ba mẹ!"];
+  var f = document.getElementById('tp'), out = document.getElementById('tpl-out');
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function render(){
+    var i = +(f.querySelector('input[name=tpl]:checked') || {value:0}).value;
+    out.textContent = tpl[i].replace(/\{truong\}/g, val('truong') || '[Tên trường]').replace(/\{be\}/g, val('be') || '[tên bé]').replace(/\{hotline\}/g, val('hotline') || '[hotline]');
+  }
+  f.addEventListener('input', render); f.addEventListener('change', render); render();
+  document.getElementById('tpl-copy').addEventListener('click', function(){
+    var m = document.getElementById('tpl-msg');
+    try { navigator.clipboard.writeText(out.textContent).then(function(){ m.textContent = 'Đã chép. Dán vào Zalo để gửi.'; }).catch(function(){ m.textContent = 'Chưa chép được, anh chị bôi đen đoạn tin nhắn để chép.'; }); }
+    catch (e) { m.textContent = 'Chưa chép được, anh chị bôi đen đoạn tin nhắn để chép.'; }
+  });
+})();
+</script>
+
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn tự xây bộ thông báo cho cả năm học?</h2>
+      <p>Bộ khung thông báo và tin nhắn phụ huynh của Mầm Xanh Preschool có sẵn cấu trúc từng loại tin, ví dụ và hướng dẫn viết theo giọng của trường anh chị. Miễn phí, nhắn Zalo để nhận.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+
+<script src="js/auto-save.js"></script>
+</body>
+</html>

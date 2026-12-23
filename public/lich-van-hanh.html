@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lịch Vận Hành Trường Mầm Non</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lịch 12 tháng các việc chính của một trường mầm non: tuyển sinh, khai giảng, Tết, hè, đội ngũ, tài chính.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Vận hành</p>
+      <h1>Lịch vận hành 12 tháng của một trường mầm non</h1>
+      <p class="lead">Chọn tháng để xem những việc lớn cần chuẩn bị. Tháng hiện tại được mở sẵn.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/lich-van-hanh">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="tool-section">
+    <div class="tool">
+      <div class="months" role="group" aria-label="Chọn tháng"><button type="button" data-m="1" aria-pressed="false">Th1</button><button type="button" data-m="2" aria-pressed="false">Th2</button><button type="button" data-m="3" aria-pressed="false">Th3</button><button type="button" data-m="4" aria-pressed="false">Th4</button><button type="button" data-m="5" aria-pressed="false">Th5</button><button type="button" data-m="6" aria-pressed="false">Th6</button><button type="button" data-m="7" aria-pressed="false">Th7</button><button type="button" data-m="8" aria-pressed="false">Th8</button><button type="button" data-m="9" aria-pressed="false">Th9</button><button type="button" data-m="10" aria-pressed="false">Th10</button><button type="button" data-m="11" aria-pressed="false">Th11</button><button type="button" data-m="12" aria-pressed="false">Th12</button></div>
+      <div id="mout" class="result" aria-live="polite"></div>
+      <a class="btn cta" href="#lich-ca-nam">Tạo lịch cả năm mang logo trường ↓</a>
+      <p class="disclaimer">Lịch theo năm học bắt đầu tháng 9, đúc kết từ cách Mầm Xanh Preschool vận hành. Anh chị điều chỉnh theo lịch riêng của trường.</p>
+    </div>
+  </section>
+<script>
+(function(){
+  var data = window.LICH = {"1": ["Chuẩn bị chương trình Tết, thông báo lịch nghỉ Tết cho phụ huynh", "Chi thưởng Tết đúng hẹn, phân lịch trực Tết", "Rà soát học phí còn nợ trước Tết"], "2": ["Đón trẻ sau Tết, theo dõi sức khỏe và thời gian làm quen lại", "Mở đợt tuyển sinh sớm cho năm học mới", "Họp đội ngũ: mục tiêu học kỳ 2"], "3": ["Tổ chức ngày hội hoặc ngày trải nghiệm cho phụ huynh mới", "Đánh giá giữa kỳ, gửi báo cáo tiến bộ của trẻ", "Rà lại quỹ dự phòng và dòng tiền quý 1"], "4": ["Đẩy mạnh tuyển sinh năm học mới", "Lên kế hoạch hè: lớp hè, lịch nghỉ phép của giáo viên", "Kiểm tra cơ sở vật chất, lên danh sách sửa chữa hè"], "5": ["Tổng kết năm học, gửi báo cáo cuối năm cho phụ huynh", "Đánh giá giáo viên, xét tăng bậc lương", "Chốt danh sách trẻ ở lại và trẻ ra trường"], "6": ["Khai giảng chương trình hè", "Sửa chữa, bảo dưỡng phòng học, thay giáo cụ hỏng", "Tuyển giáo viên bổ sung cho năm học mới"], "7": ["Đào tạo giáo viên mới và tập huấn đầu năm", "Cập nhật sổ tay phụ huynh, quy định học phí năm học mới", "Chuẩn bị hồ sơ đầu năm theo yêu cầu của cơ quan quản lý"], "8": ["Đón trẻ mới, tổ chức thời gian làm quen", "Họp phụ huynh đầu năm", "Chốt học phí và tách tiền đóng trước vào hũ giữ hộ"], "9": ["Khai giảng năm học mới", "Ổn định nề nếp lớp, theo dõi trẻ mới thích nghi", "Tổ chức Trung thu cho các con", "Lập quỹ thưởng Tết, trích đều hằng tháng ngay từ đầu năm học"], "10": ["Kiểm tra sức khỏe định kỳ cho trẻ", "Quan sát lớp, góp ý chuyên môn cho giáo viên", "Rà soát quỹ thưởng Tết, bổ sung nếu thiếu"], "11": ["Hoạt động chào mừng 20/11, tri ân thầy cô", "Đánh giá giữa học kỳ 1", "Rà dòng tiền: tiền giữ hộ so với tiền đang có"], "12": ["Gửi báo cáo tiến bộ học kỳ 1 cho phụ huynh", "Thông báo học phí và lịch học học kỳ 2", "Chốt mức thưởng Tết từng người, tổng kết năm tài chính"]};
+  var btns = [].slice.call(document.querySelectorAll('.months button')), out = document.getElementById('mout');
+  var now = new Date().getMonth() + 1;
+  function show(m){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.m == m ? 'true' : 'false'); });
+    out.innerHTML = '<p class="eyebrow">Tháng ' + m + (m == now ? ' · tháng này' : '') + '</p><ul>' + data[m].map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>';
+  }
+  btns.forEach(function(b){ if (b.dataset.m == now) b.classList.add('now'); b.addEventListener('click', function(){ show(+b.dataset.m); }); });
+  show(now);
+})();
+</script>
+
+
+  <section class="tool-section" id="lich-ca-nam">
+    <div class="tool">
+      <div class="stack">
+        <p class="eyebrow">Lịch cả năm của trường</p>
+        <h2>Tạo lịch vận hành năm học mang logo trường</h2>
+        <p class="lead">Điền tên trường, tải logo lên, sửa việc từng tháng ngay trên lịch rồi tải về. Trường có một bản lịch đẹp để in treo phòng họp hoặc gửi đội ngũ.</p>
+      </div>
+      <div class="ly-form">
+        <div class="field"><label for="ly-name">Tên trường <b class="req">*</b></label><input id="ly-name" type="text" placeholder="Mầm non Sư Tử Bé" maxlength="60"></div>
+        <div class="field"><label for="ly-year">Năm học</label><select id="ly-year"></select></div>
+        <div class="field"><span class="lbl">Logo trường <b class="req">*</b></span>
+          <label class="ly-up" for="ly-logo"><span id="ly-logo-txt">Chọn ảnh logo</span><small>PNG, JPG · nền trắng hoặc trong suốt</small></label>
+          <input id="ly-logo" type="file" accept="image/*" hidden></div>
+      </div>
+      <p class="ly-tip">✎ Bấm vào từng dòng việc trên lịch để sửa. Nhấn Enter để thêm việc mới, xóa hết chữ để bỏ dòng. Sửa trên máy tính là dễ nhất.</p>
+      <div class="ly-wrap" id="ly-wrap"><div class="poster" id="poster"></div></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="ly-png">Tải lịch (ảnh nét cao)</button>
+        <button class="btn ghost" type="button" id="ly-pdf">Tải lịch (PDF A4)</button>
+        <button class="btn light small" type="button" id="ly-reset">Khôi phục lịch gốc</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/save.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/lich-ca-nam.js"></script>
+
+
+<script src="js/auto-save.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thư mời mầm non · Mầm Xanh Preschool</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Thư mời phụ huynh tranh màu nước mang logo trường: họp phụ huynh, khai giảng, Trung thu, 20/11, Giáng sinh, 8/3, 1/6, tốt nghiệp. Tải ảnh gửi Zalo hoặc PDF A4 để in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Baloo+2:wght@700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ===== Trình soạn 2 cột ===== */
+.ln-ed{grid-template-columns:minmax(300px,1fr) auto}
+.ln-mode{margin:0}
+.ln-list{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.ln-it{display:flex;align-items:center;gap:8px;text-align:left;font:inherit;padding:6px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-width:0}
+.ln-it i{width:36px;height:36px;flex:none;display:block}.ln-it i svg{width:100%;height:100%;display:block}
+.ln-it-t{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.ln-it b{font-size:.84rem}.ln-it-t>span{font-size:.76rem;font-variant-numeric:tabular-nums}.ln-it small{font-size:.68rem;color:var(--muted)}
+.ln-it[aria-pressed="true"]{border-color:var(--mint);background:var(--mint-soft);box-shadow:0 0 0 2px var(--mint-soft)}
+.ln-it.qua{opacity:.55}
+.ln-edit{display:flex;flex-direction:column;gap:8px}
+.ln-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ln-note{margin:0;font-size:.8rem;color:var(--muted)}
+.ln-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ln-edit textarea{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ln-src{margin:4px 0 0;font-size:.72rem;color:var(--muted)}
+.ln-stage{--pw:min(500px,calc((100vh - var(--nav-h) - 120px) * .707),calc(100vw - 560px));display:grid;grid-template-columns:92px var(--pw);gap:12px;align-items:start}
+.ln-stage .ly-wrap{width:var(--pw)}
+.ln-mau{display:flex;flex-direction:column;gap:8px}
+.ln-mau-l{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:center}
+.ln-th{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:5px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font:700 .72rem var(--body);color:var(--ink);text-align:center}
+.ln-th:hover{border-color:var(--mint)}
+.ln-th[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-soft);color:var(--mint-ink)}
+.ln-thv{display:block;position:relative;width:100%;aspect-ratio:1240/1754;overflow:hidden;border-radius:5px;pointer-events:none;box-shadow:0 1px 4px rgba(16,41,46,.18)}
+.ln-thv .poster{position:absolute;left:0;top:0;transform-origin:0 0}
+@media (max-width:900px){
+  .ln-ed{grid-template-columns:1fr}
+  .ln-ed .ly-bar{justify-content:center}
+  .ln-stage{--pw:min(calc(100vw - 120px),calc(32vh * .707));grid-template-columns:var(--pw) 60px;justify-content:center;gap:10px}
+  .ln-mau{order:2;gap:5px}
+  .ln-mau-l{font-size:.6rem}
+  .ln-th{padding:3px;font-size:.56rem;gap:2px;white-space:nowrap;letter-spacing:-.01em}
+  .ln-it{padding:6px;gap:6px}
+  .ln-it i{width:28px;height:28px}
+}
+/* ===== Poster A4 1240×1754 ===== */
+.poster.ln-po{width:1240px;height:1754px;padding:0;gap:0;display:block;background:var(--s,#fff);color:var(--ink,#1f2a2c);font-family:var(--body);box-sizing:border-box;position:relative;overflow:hidden;border:0}
+.ln-po::before,.ln-po::after{display:none}
+.tm-occ{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tm-occ .ln-it{padding:8px 10px}
+.tm-occ .ln-it b{font-size:.86rem}
+.ln-edit input[type=text]{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+#mau-tool .ln-stage{grid-template-columns:var(--pw)}
+@media (max-width:900px){#mau-tool .ln-stage{--pw:min(calc(100vw - 48px),calc(62vh * .707))}}
+/* ===== Thư mời nền vẽ sẵn (30/10/2026) ===== */
+.tm-l{margin:6px 0 0;font-weight:700;font-size:.92rem}
+.tm-nen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tm-nen button{display:flex;flex-direction:column;gap:4px;padding:5px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font:700 .72rem var(--body);color:var(--ink);text-align:center;line-height:1.25}
+.tm-nen button[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-soft);color:var(--mint-ink)}
+.tm-nen span{display:block;height:120px;border-radius:6px;background-size:cover;background-position:center bottom;box-shadow:0 1px 4px rgba(16,41,46,.18)}
+.tm-nen small{font-weight:600;color:var(--muted);font-size:.64rem}
+.poster.ln-po.tmn-po{background:#fff}
+.tmn-bg{position:absolute;left:0;top:0;display:block;max-width:none;pointer-events:none}
+.tmn{position:absolute;z-index:2;display:flex;flex-direction:column;justify-content:center}
+.tmn-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.36em;font-family:"Nunito","Be Vietnam Pro",sans-serif;color:var(--ink);line-height:1.38}
+.tmn-in p,.tmn-in h2{margin:0}
+.tmn-head{display:flex;flex-direction:column;align-items:center;gap:.25em;margin-bottom:.05em}
+.tmn-logo img{height:2.3em;width:auto;max-width:7em;object-fit:contain;display:block}
+.tmn-sch{font:800 .56em "Nunito",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k)}
+.tmn-tm{font-family:"Pacifico",cursive;font-size:2.75em;line-height:1.15;color:var(--acc);margin-top:-.05em!important}
+.tmn-ti{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.32em;line-height:1.1;color:var(--k);letter-spacing:.01em;max-width:16em}
+.tmn-kg{display:flex;align-items:flex-end;gap:.3em;width:84%;font-weight:700;font-size:.74em;margin-top:.35em!important}
+.tmn-kg span{white-space:nowrap}
+.tmn-kg i{flex:1;border-bottom:.08em dotted currentColor;opacity:.5;margin-bottom:.28em}
+.tmn-loi{font-weight:600;font-size:.74em;max-width:24em}
+.tmn-card{display:flex;flex-direction:column;align-items:center;gap:.12em;margin:.25em 0;padding:.5em 1.4em .55em;border-radius:.7em;background:rgba(255,255,255,.86);border:.07em solid var(--ln);box-shadow:0 .25em .7em rgba(0,0,0,.07)}
+.tmn-gio{white-space:nowrap;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.12em;line-height:1.15;color:var(--acc)}
+.tmn-dd{font-weight:800;font-size:.74em;color:#33302c}
+.tmn-ghi{font-weight:600;font-size:.6em;color:#6a6560}
+.tmn-ket{font-weight:700;font-style:italic;font-size:.72em;color:var(--acc)}
+.tmn-ky{font-weight:800;font-size:.74em;color:var(--k)}
+.tmn-ft{font-weight:700;font-size:.5em;opacity:.8;margin-top:.2em!important}
+.tmn.gl .tmn-tm,.tmn.gl .tmn-ti,.tmn.gl .tmn-loi,.tmn.gl .tmn-kg,.tmn.gl .tmn-ket,.tmn.gl .tmn-ky,.tmn.gl .tmn-ft,.tmn.gl .tmn-sch{text-shadow:0 0 .3em rgba(255,255,255,.95),0 0 .1em rgba(255,255,255,.95)}
+.tmn.dk .tmn-gio{color:#c8211a}.tmn.dk .tmn-card{background:rgba(255,253,246,.95)}
+.tmn.dk .tmn-tm{text-shadow:0 .06em .3em rgba(60,0,0,.35)}
+.tmn.dk .tmn-logo img{background:#fff;border-radius:.4em;padding:.15em .35em}
+@media (max-width:900px){#mau-tool .ln-stage,#mau-tool.ngang .ln-stage{--pw:calc(100vw - 48px)}#mau-tool .ed-main .ly-wrap{box-shadow:none}#mau-tool .ly-bar .btn{padding:7px 14px;font-size:.84rem}#mau-tool .ly-bar .note:empty{display:none}}
+</style>
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Quản lý</p>
+      <h1>Thư mời phụ huynh</h1>
+      <p class="lead">Chọn dịp, sửa vài dòng, có ngay thư mời tranh màu nước mang logo trường.</p>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool editor ln-ed" id="mau-tool">
+      <div class="ed-side">
+        <div class="tm-occ" id="tm-list"></div>
+        <p class="tm-l">Chọn mẫu nền</p>
+        <div class="tm-nen" id="tm-nen"></div>
+        <div id="tm-chu"></div>
+        <div class="ln-edit">
+          <div class="field"><label for="tm-tieu">Tên sự kiện</label><input id="tm-tieu" type="text"></div>
+          <div class="field"><label for="tm-kg">Kính gửi</label><input id="tm-kg" type="text"></div>
+          <div class="field"><label for="tm-loi">Lời mời</label><textarea id="tm-loi" rows="3"></textarea></div>
+          <div class="field"><label for="tm-gio">Thời gian</label><input id="tm-gio" type="text"></div>
+          <div class="field"><label for="tm-dd">Địa điểm</label><input id="tm-dd" type="text"></div>
+          <div class="field"><label for="tm-ghi">Ghi chú (để trống nếu không cần)</label><input id="tm-ghi" type="text"></div>
+          <div class="field"><label for="tm-ket">Lời kết</label><input id="tm-ket" type="text"></div>
+          <div class="field"><label for="tm-ky">Người mời</label><input id="tm-ky" type="text"></div>
+          <div class="ln-row"><span class="ln-note">Chữ sửa được lưu trong máy này.</span><button class="btn light small" type="button" id="tm-goc">Về mẫu gợi ý</button></div>
+        </div>
+        <p class="ed-sep">Thông tin trường (in trên thư mời)</p>
+        <div id="mau-profile"></div>
+      </div>
+      <div class="ed-main">
+        <div class="ln-stage">
+          <div class="ly-wrap" id="ly-wrap"><div class="poster ln-po" id="poster"></div></div>
+        </div>
+        <div class="toolbar ly-bar">
+          <button class="btn" type="button" id="b-png">Tải ảnh gửi Zalo</button>
+          <button class="btn ghost" type="button" id="b-pdf">Tải PDF A4</button>
+          <span class="note" id="ly-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Cần thêm mẫu cho sự kiện riêng của trường?</h2>
+      <p>Nhắn Zalo cho Mầm Xanh Preschool, có mẫu mới là Mầm Xanh Preschool gửi vào nhóm Đồng hành chủ trường mầm non.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/chu.js"></script>
+<script src="js/thu-moi-nen.js"></script>
+<script src="js/thu-moi.js"></script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

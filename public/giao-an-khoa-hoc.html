@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 Giáo Án Khám Phá Khoa Học</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="10 giáo án khám phá khoa học cho mẫu giáo lớn 5 – 6 tuổi theo chương trình GDMN thí điểm 2026 – 2027 (QĐ 388). Thí nghiệm an toàn, đồ có sẵn, tải PDF, Word mang logo trường.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.gk-list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.gk-card{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.gk-card:hover{border-color:var(--mint)}
+.gk-card[aria-pressed="true"]{border-color:var(--mint);background:var(--mint-soft);box-shadow:0 0 0 2px var(--mint)}
+.gk-card i{flex:none;width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.gk-card i svg{width:32px;height:32px}
+.gk-card span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.gk-card small{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-deep)}
+.gk-card b{font-size:.84rem}
+.gk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gk-row input{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.gk-pager{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.gk-pager h3{margin:0;font-size:1.05rem;color:var(--ink)}
+.gk-pager .pg{display:flex;align-items:center;gap:6px;font-size:.88rem;font-weight:700;color:var(--muted)}
+.gk-pager .pg button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 1rem var(--body);cursor:pointer}
+.gk-pager .pg button:disabled{opacity:.35;cursor:default}
+.gk-prev{max-width:620px;width:100%;margin:0 auto}
+.gk-hold{position:fixed;left:-20000px;top:0}
+
+/* ---- Trang giáo án A4 ---- */
+.poster.ga{width:1240px;height:1754px;padding:76px 104px 54px;gap:0;font-size:23px;line-height:1.5;color:#1b2a2d;display:flex;flex-direction:column}
+.poster.ga::before,.poster.ga::after{display:none}
+.ga-hd{display:flex;align-items:center;gap:22px;padding-bottom:18px;border-bottom:3px solid #4ab1bb;position:relative}
+.ga-hd::after{content:"";position:absolute;left:0;bottom:-3px;width:180px;height:3px;background:#e5802f}
+.ga-lg{width:96px;height:96px;flex:none;display:grid;place-items:center}
+.ga-lg img{max-width:96px;max-height:96px;object-fit:contain}
+.ga-sc{flex:1;min-width:0}
+.ga-sc b{display:block;font-size:30px;font-weight:800;color:#2a7f88;line-height:1.2;text-transform:uppercase}
+.ga-sc span{font-size:19px;font-weight:600;color:#6b5a50;letter-spacing:.04em}
+.ga-hd.sm{gap:16px;padding-bottom:12px}
+.ga-hd.sm .ga-lg{width:56px;height:56px}.ga-hd.sm .ga-lg img{max-width:56px;max-height:56px}
+.ga-hd.sm .ga-sc b{font-size:21px}
+.ga-hd.sm em{font-style:normal;font-size:18px;font-weight:700;color:#b85f17;text-align:right;max-width:46%}
+.ga-body{flex:1;min-height:0;overflow:hidden;padding-top:26px}
+.ga-body>*{margin:0 0 8px}
+.ga-ft{display:flex;justify-content:space-between;gap:20px;font-size:16px;color:#5b6d6e;font-weight:600;border-top:1px solid #dfe8e8;padding-top:12px}
+.ga-top{text-align:center;margin-bottom:18px}
+.ga-top p{margin:0;font-size:19px;font-weight:800;letter-spacing:.18em;color:#b85f17}
+.ga-top h2{margin:8px 0 0;font-size:40px;line-height:1.22;font-weight:800;color:#1b2a2d}
+.ga-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;background:#f3fafb;border:1.5px solid #d5ecef;border-radius:16px;padding:16px 24px;margin-bottom:6px!important}
+.ga-meta div{font-size:21px}
+.ga-meta b{color:#2a7f88}
+.ga-gv{display:flex;gap:30px;border:1.5px dashed #e5802f;border-radius:14px;padding:12px 22px;font-size:21px;margin-bottom:14px!important}
+.ga-gv span{flex:1;white-space:nowrap;overflow:hidden}
+.ga-h{font-size:26px;font-weight:800;color:#fff;background:#2a7f88;border-radius:10px;padding:6px 18px;margin:18px 0 10px!important;display:inline-block}
+.ga-s{font-size:23px;font-weight:800;color:#2a7f88;margin:10px 0 4px!important}
+.ga-s small{font-weight:600;color:#b85f17;font-size:20px;margin-left:8px}
+.ga-st{font-size:22px;font-weight:800;color:#391f14;margin:14px 0 4px!important;padding-left:14px;border-left:5px solid #e5802f}
+.ga-li{position:relative;padding-left:26px}
+.ga-li::before{content:"";position:absolute;left:6px;top:.62em;width:8px;height:8px;border-radius:50%;background:#4ab1bb}
+.ga-p{padding-left:26px}
+.ga-q{padding-left:26px;font-style:italic;color:#1d5e66}
+.ga-q b{font-style:normal;color:#2a7f88}
+.ga-a{padding-left:26px;color:#5e4334}
+.ga-a b{color:#b85f17}
+.ga-k{background:#fdf1e6;border-radius:12px;padding:12px 18px;margin:8px 0 10px!important}
+.ga-k b{color:#b85f17}
+.ga-yc{display:flex;gap:12px;font-size:20px;padding-left:4px}
+.ga-yc b{flex:none;background:#e4f4f6;color:#1d5e66;border-radius:8px;padding:0 10px;height:fit-content;font-size:18px;white-space:nowrap}
+.ga-cd{font-weight:700;color:#2a7f88}
+.ga-lv{background:#f7f3ef;border-left:6px solid #391f14;border-radius:0 12px 12px 0;padding:12px 18px;margin-top:14px!important}
+.ga-lv b{color:#391f14}
+.ga-dot{border-bottom:1.5px dotted #9aa9ab;height:40px;margin:0!important}
+.ga-at{padding-left:26px;position:relative}
+.ga-at::before{content:"!";position:absolute;left:2px;top:.2em;width:18px;height:18px;border-radius:50%;background:#e5802f;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;line-height:1}
+
+@media (max-width:860px){.gk-list{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){
+  .gk-list{grid-template-columns:repeat(2,1fr);gap:6px}
+  .gk-card{padding:6px 8px;gap:8px}
+  .gk-card i{width:34px;height:34px}.gk-card i svg{width:28px;height:28px}
+  .gk-card b{font-size:.78rem}
+  .gk-card small{font-size:.62rem}
+  .gk-row{gap:8px}
+  .gk-pager h3{font-size:.95rem;width:100%}
+}
+</style>
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · Miễn phí</p>
+      <h1>10 giáo án khám phá khoa học</h1>
+      <p class="lead">Mẫu giáo lớn 5 – 6 tuổi, theo chương trình mới (QĐ 388). Thí nghiệm an toàn, đồ có sẵn, cô cầm vào dạy được ngay.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/giao-an-khoa-hoc">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool" id="mau-tool">
+      <div id="mau-profile"></div>
+      <div class="gk-row">
+        <div class="field"><label for="gk-gv">Giáo viên</label><input id="gk-gv" type="text" maxlength="40" placeholder="Để trống để viết tay"></div>
+        <div class="field"><label for="gk-lop">Lớp</label><input id="gk-lop" type="text" maxlength="30" placeholder="Lá 1"></div>
+      </div>
+      <div class="gk-list" id="gk-list" role="group" aria-label="Chọn tiết"></div>
+      <div class="gk-pager"><h3 id="gk-ten"></h3><div class="pg"><button type="button" id="gk-pv" aria-label="Trang trước">‹</button><span id="gk-pn">1/1</span><button type="button" id="gk-nx" aria-label="Trang sau">›</button></div></div>
+      <div class="gk-prev"><div class="ly-wrap" id="ly-wrap"><div class="poster ga" id="poster"></div></div></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="b-pdf">Tải PDF tiết này</button>
+        <button class="btn ghost" type="button" id="b-all">Tải cả 10 tiết (PDF)</button>
+        <button class="btn ghost" type="button" id="b-doc">Tải file Word</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+      <p class="disclaimer">Yêu cầu cần đạt ghi đúng mã của Chương trình giáo dục mầm non thí điểm từ năm học 2026 – 2027 (Quyết định 388/QĐ-BGDĐT). Mỗi tiết có ghi chú giảm độ khó cho lớp 4 – 5 tuổi. Tải file Word để sửa theo lớp mình.</p>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<div class="gk-hold" aria-hidden="true"><div class="poster ga" id="gk-work"></div></div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/ke-hoach-nam-data.js"></script>
+<script src="js/giao-an-khoa-hoc-data.js"></script>
+<script>
+(function(){
+  var M = window.MAU, P = M.P, G = window.GAKH, YC = window.KHN.YC.mg, e = M.esc, $ = function(i){ return document.getElementById(i); };
+  var po = $('poster'), work = $('gk-work'), W = 1240, H = 1754;
+  var DOI = 'Mẫu giáo lớn 5 – 6 tuổi', TG = '25 – 30 phút', LV = 'Nhận thức (khám phá khoa học)', CT = 'Chương trình GDMN thí điểm 2026 – 2027 (QĐ 388/QĐ-BGDĐT)';
+  var KS = 'rmonos-giao-an-khoa-hoc';
+  var S = Object.assign({ i: 0, gv: '', lop: '' }, M.get(KS) || {}), pg = 0;
+  function save(){ M.put(KS, S); }
+  M.profileForm($('mau-profile'), ['name', 'logo']);
+
+  /* ---------- Danh sách 10 tiết ---------- */
+  var list = $('gk-list');
+  list.innerHTML = G.L.map(function(l, i){ return '<button type="button" class="gk-card" data-i="' + i + '" aria-pressed="' + (i === S.i) + '"><i>' + G.IC[l.ic] + '</i><span><small>Tiết ' + (i + 1) + '</small><b>' + e(l.ngan) + '</b></span></button>'; }).join('');
+  list.addEventListener('click', function(ev){ var b = ev.target.closest('button'); if (!b) return; S.i = +b.dataset.i; pg = 0; save(); [].forEach.call(list.children, function(x){ x.setAttribute('aria-pressed', x === b); }); draw(); });
+  $('gk-gv').value = S.gv; $('gk-lop').value = S.lop;
+  $('gk-gv').oninput = function(){ S.gv = this.value.trim(); save(); draw(); };
+  $('gk-lop').oninput = function(){ S.lop = this.value.trim(); save(); draw(); };
+
+  /* ---------- Nội dung một tiết thành các khối nhỏ (không cắt ngang khi chia trang) ---------- */
+  function codes(t){ return e(t).replace(/\((?:(?:NT|NN|TX) \d\.\d(?:, )?)+\)/g, function(m){ return '<span class="ga-cd">' + m + '</span>'; }); }
+  function sch(){ return P.name || 'Mầm non Sư Tử Bé'; }
+  function line(t){
+    if (t.indexOf('## ') === 0) return '<p class="ga-st" data-h>' + e(t.slice(3)) + '</p>';
+    if (t.indexOf('? ') === 0) return '<p class="ga-q"><b>Cô hỏi:</b> ' + e(t.slice(2)) + '</p>';
+    if (t.indexOf('> ') === 0) return '<p class="ga-a"><b>Trẻ:</b> ' + e(t.slice(2)) + '</p>';
+    if (t.indexOf('! ') === 0) return '<p class="ga-k"><b>Cô chốt:</b> ' + e(t.slice(2)) + '</p>';
+    if (t.indexOf('= ') === 0) return '<p class="ga-p">' + e(t.slice(2)) + '</p>';
+    return '<p class="ga-li">' + codes(t) + '</p>';
+  }
+  function li(a){ return a.map(function(t){ return '<p class="ga-li">' + codes(t) + '</p>'; }); }
+  function blocks(i){
+    var l = G.L[i], b = [];
+    function h(t){ b.push('<p class="ga-h" data-h>' + t + '</p>'); }
+    function s(t, n){ b.push('<p class="ga-s" data-h>' + t + (n ? '<small>' + n + '</small>' : '') + '</p>'); }
+    b.push('<div class="ga-top"><p>GIÁO ÁN HOẠT ĐỘNG HỌC · TIẾT ' + (i + 1) + '/10</p><h2>' + e(l.ten) + '</h2></div>');
+    b.push('<div class="ga-meta"><div><b>Đối tượng:</b> ' + DOI + '</div><div><b>Thời gian:</b> ' + TG + '</div><div><b>Lĩnh vực:</b> ' + LV + '</div><div><b>Hình thức:</b> cả lớp, nhóm nhỏ</div></div>');
+    b.push('<div class="ga-gv"><span><b>Giáo viên:</b> ' + (S.gv ? e(S.gv) : '………………………………') + '</span><span><b>Lớp:</b> ' + (S.lop ? e(S.lop) : '…………………') + '</span><span><b>Ngày dạy:</b> ……/……/………</span></div>');
+    h('I. MỤC TIÊU');
+    s('1. Kiến thức'); b = b.concat(li(l.kt));
+    s('2. Kỹ năng'); b = b.concat(li(l.kn));
+    s('3. Thái độ'); b = b.concat(li(l.td));
+    s('Yêu cầu cần đạt', 'theo QĐ 388');
+    l.yc.forEach(function(c){ b.push('<p class="ga-yc"><b>' + c + '</b><span>' + e(YC[c]) + '</span></p>'); });
+    h('II. CHUẨN BỊ');
+    s('1. Đồ dùng của cô'); b = b.concat(li(l.co));
+    s('2. Đồ dùng của trẻ'); b = b.concat(li(l.tre));
+    s('3. Không gian'); b = b.concat(li(l.kg));
+    h('III. TIẾN HÀNH');
+    [['1. Gây hứng thú', l.b1], ['2. Khám phá', l.b2], ['3. Luyện tập, củng cố', l.b3], ['4. Kết thúc', l.b4]].forEach(function(p){ s(p[0], p[1][0]); p[1][1].forEach(function(t){ b.push(line(t)); }); });
+    h('IV. MỞ RỘNG'); b = b.concat(li(l.mr));
+    h('V. LƯU Ý AN TOÀN'); l.at.forEach(function(t){ b.push('<p class="ga-at">' + e(t) + '</p>'); });
+    b.push('<p class="ga-lv"><b>Giảm độ khó cho lớp 4 – 5 tuổi:</b> ' + e(l.giam.replace(/^Lớp 4 – 5 tuổi: /, '')) + '</p>');
+    s('Nhận xét sau tiết dạy');
+    b.push('<div><p class="ga-dot"></p><p class="ga-dot"></p><p class="ga-dot"></p></div>');
+    return b;
+  }
+  function head(i, first){
+    var lg = '<div class="ga-lg">' + M.logo() + '</div>';
+    if (first) return '<div class="ga-hd">' + lg + '<div class="ga-sc"><b>' + e(sch()) + '</b><span>Khám phá khoa học · ' + DOI + '</span></div></div>';
+    return '<div class="ga-hd sm">' + lg + '<div class="ga-sc"><b>' + e(sch()) + '</b></div><em>Tiết ' + (i + 1) + ': ' + e(G.L[i].ngan) + '</em></div>';
+  }
+  function foot(n, t){ return '<div class="ga-ft"><span>' + M.brand('left') + ' · Trang ' + n + '/' + t + '</span>' + M.brand('right') + '</div>'; }
+  function page(i, pages, n){ return head(i, n === 0) + '<div class="ga-body">' + pages[n].join('') + '</div>' + foot(n + 1, pages.length); }
+
+  /* Đổ khối vào trang A4 thật (ẩn) để đo; khối tràn thì sang trang mới, tiêu đề không nằm cuối trang */
+  var cache = {};
+  function paginate(i){
+    var k = i + '|' + sch() + '|' + S.gv + '|' + S.lop + '|' + !!P.logo;
+    if (cache[k]) return cache[k];
+    var bl = blocks(i), pages = [], cur = [], body;
+    function start(){ work.innerHTML = head(i, pages.length === 0) + '<div class="ga-body"></div>' + foot(1, 9); body = work.querySelector('.ga-body'); cur = []; }
+    start();
+    bl.forEach(function(h){
+      body.insertAdjacentHTML('beforeend', h); cur.push(h);
+      if (body.scrollHeight > body.clientHeight + 1 && cur.length > 1) {
+        cur.pop(); var carry = [h];
+        while (cur.length > 1 && /data-h/.test(cur[cur.length - 1])) carry.unshift(cur.pop());
+        pages.push(cur); start();
+        carry.forEach(function(x){ body.insertAdjacentHTML('beforeend', x); cur.push(x); });
+      }
+    });
+    if (cur.length) pages.push(cur);
+    return (cache[k] = pages);
+  }
+
+  /* ---------- Bản xem ---------- */
+  function draw(){
+    var pages = paginate(S.i);
+    if (pg >= pages.length) pg = pages.length - 1;
+    po.innerHTML = page(S.i, pages, pg);
+    $('gk-ten').textContent = 'Tiết ' + (S.i + 1) + ': ' + G.L[S.i].ten;
+    $('gk-pn').textContent = 'Trang ' + (pg + 1) + '/' + pages.length;
+    $('gk-pv').disabled = pg === 0; $('gk-nx').disabled = pg >= pages.length - 1;
+  }
+  $('gk-pv').onclick = function(){ if (pg > 0) { pg--; draw(); } };
+  $('gk-nx').onclick = function(){ pg++; draw(); };
+  M.on(function(){ draw(); gate(); });
+  M.fit(po, $('ly-wrap'), W, H);
+  function msg(t){ $('ly-msg').textContent = t; }
+  function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo)); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ cache = {}; draw(); });
+
+  /* ---------- PDF ---------- */
+  function fns(list){
+    var out = [];
+    list.forEach(function(i){ var pages = paginate(i); pages.forEach(function(_, n){ out.push(function(){ work.innerHTML = page(i, pages, n); }); }); });
+    return out;
+  }
+  function file(i){ return 'giao-an-khoa-hoc-tiet-' + (i + 1) + '-' + M.slug(G.L[i].ngan); }
+  $('b-pdf').onclick = function(){
+    if (M.need(msg)) return;
+    M.gate('giao-an-khoa-hoc', function(){
+      msg('Đang tạo PDF…');
+      M.pdf(work, file(S.i), 'portrait', fns([S.i])).then(function(){ msg('Đã tải giáo án tiết ' + (S.i + 1) + ', in A4 dọc được ngay.'); }, function(){ msg('Chưa tạo được PDF, cô thử lại nhé.'); });
+    });
+  };
+  $('b-all').onclick = function(){
+    if (M.need(msg)) return;
+    M.gate('giao-an-khoa-hoc', function(){
+      var all = G.L.map(function(_, i){ return i; }), f = fns(all);
+      msg('Đang tạo PDF ' + f.length + ' trang, cô chờ chút nhé…');
+      M.pdf(work, 'giao-an-kham-pha-khoa-hoc-10-tiet-' + M.slug(P.name), 'portrait', f).then(function(){ msg('Đã tải đủ 10 giáo án (' + f.length + ' trang A4).'); }, function(){ msg('Chưa tạo được PDF, cô thử lại nhé.'); });
+    });
+  };
+
+  /* ---------- Word (.docx) để cô sửa tiếp ---------- */
+  $('b-doc').onclick = function(){
+    if (M.need(msg)) return;
+    M.gate('giao-an-khoa-hoc', function(){
+      msg('Đang tạo file Word…');
+      M.load('https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js').then(word).then(function(){ msg('Đã tải file Word, mở bằng Word hoặc Google Docs để sửa theo lớp mình.'); })
+        .catch(function(err){ console.error(err); msg('Chưa tạo được file Word, cô thử tải PDF nhé.'); });
+    });
+  };
+  function word(){
+    var D = window.docx, l = G.L[S.i], F = 'Times New Roman', NB0 = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+    var NB = { top: NB0, bottom: NB0, left: NB0, right: NB0, insideHorizontal: NB0, insideVertical: NB0 };
+    function r(t, o){ return new D.TextRun(Object.assign({ text: t, font: F, size: 26 }, o || {})); }
+    function p(ch, o){ return new D.Paragraph(Object.assign({ children: ch, spacing: { after: 60, line: 300 } }, o || {})); }
+    function bul(t){ return p([r('–  ' + t)], { indent: { left: 360, hanging: 260 } }); }
+    function H(t){ return p([r(t, { bold: true, size: 28, color: '1D5E66' })], { spacing: { before: 200, after: 80 } }); }
+    function Sb(t, n){ return p([r(t, { bold: true, color: '2A7F88' })].concat(n ? [r('  (' + n + ')', { italics: true, color: 'B85F17', size: 24 })] : []), { spacing: { before: 100, after: 40 } }); }
+    function ln(t){
+      if (t.indexOf('## ') === 0) return p([r(t.slice(3), { bold: true, color: '391F14' })], { spacing: { before: 120, after: 40 } });
+      if (t.indexOf('? ') === 0) return p([r('Cô hỏi: ', { bold: true }), r(t.slice(2), { italics: true })], { indent: { left: 360 } });
+      if (t.indexOf('> ') === 0) return p([r('Trẻ: ', { bold: true, color: 'B85F17' }), r(t.slice(2))], { indent: { left: 360 } });
+      if (t.indexOf('! ') === 0) return p([r('Cô chốt: ', { bold: true, color: 'B85F17' }), r(t.slice(2))], { indent: { left: 360 }, shading: { fill: 'FDF1E6', type: D.ShadingType.CLEAR, color: 'auto' } });
+      if (t.indexOf('= ') === 0) return p([r(t.slice(2))], { indent: { left: 360 } });
+      return bul(t);
+    }
+    return new Promise(function(ok){ var im = new Image(); im.onload = function(){ ok(im); }; im.onerror = function(){ ok(null); }; im.src = M.logoTai(); }).then(function(im){
+      var hc = [p([r(sch().toUpperCase(), { bold: true, size: 30, color: '2A7F88', font: 'Arial' })]), p([r('Khám phá khoa học · ' + DOI, { size: 18, color: '6B5A50', font: 'Arial' })])], lc = [p([])];
+      if (im) {
+        var bin = atob(M.logoTai().split(',')[1]), u8 = new Uint8Array(bin.length); for (var k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+        var h = 56, w = Math.round(im.width / im.height * h); if (w > 120) { w = 120; h = Math.round(im.height / im.width * w); }
+        lc = [p([new D.ImageRun({ data: u8, transformation: { width: w, height: h } })])];
+      }
+      var header = new D.Header({ children: [
+        new D.Table({ width: { size: 9600, type: D.WidthType.DXA }, columnWidths: [1700, 7900], borders: NB, rows: [new D.TableRow({ children: [
+          new D.TableCell({ borders: NB, verticalAlign: D.VerticalAlign.CENTER, children: lc }),
+          new D.TableCell({ borders: NB, verticalAlign: D.VerticalAlign.CENTER, children: hc }) ] })] }),
+        p([], { border: { bottom: { style: D.BorderStyle.SINGLE, size: 12, color: '4AB1BB', space: 4 } } })
+      ].concat(window.MAU.docxWm(D, im) || []) });
+      var footer = new D.Footer({ children: [p([r(window.MAU.capPhep() ? window.MAU.capPhep() + ' · ' : '', { size: 16, color: 'B5582A', bold: true, font: 'Arial' }), r('Theo ' + CT + ' · os.rmon.edu.vn', { size: 16, color: '777777', font: 'Arial' })], { alignment: D.AlignmentType.CENTER })] });
+      var C = D.AlignmentType.CENTER, b = [];
+      b.push(p([r('GIÁO ÁN HOẠT ĐỘNG HỌC · TIẾT ' + (S.i + 1) + '/10', { bold: true, size: 22, color: 'B85F17' })], { alignment: C }));
+      b.push(p([r(l.ten.toUpperCase(), { bold: true, size: 32 })], { alignment: C, spacing: { after: 160 } }));
+      b.push(p([r('Đối tượng: ', { bold: true }), r(DOI), r('     Thời gian: ', { bold: true }), r(TG)]));
+      b.push(p([r('Lĩnh vực: ', { bold: true }), r(LV), r('     Hình thức: ', { bold: true }), r('cả lớp, nhóm nhỏ')]));
+      b.push(p([r('Giáo viên: ', { bold: true }), r(S.gv || '……………………………'), r('     Lớp: ', { bold: true }), r(S.lop || '…………………'), r('     Ngày dạy: ', { bold: true }), r('……/……/………')], { spacing: { after: 120 } }));
+      b.push(H('I. MỤC TIÊU'));
+      b.push(Sb('1. Kiến thức')); l.kt.forEach(function(t){ b.push(bul(t)); });
+      b.push(Sb('2. Kỹ năng')); l.kn.forEach(function(t){ b.push(bul(t)); });
+      b.push(Sb('3. Thái độ')); l.td.forEach(function(t){ b.push(bul(t)); });
+      b.push(Sb('Yêu cầu cần đạt', 'theo QĐ 388'));
+      l.yc.forEach(function(c){ b.push(p([r(c + ': ', { bold: true, color: '1D5E66' }), r(YC[c], { size: 24 })], { indent: { left: 360 } })); });
+      b.push(H('II. CHUẨN BỊ'));
+      b.push(Sb('1. Đồ dùng của cô')); l.co.forEach(function(t){ b.push(bul(t)); });
+      b.push(Sb('2. Đồ dùng của trẻ')); l.tre.forEach(function(t){ b.push(bul(t)); });
+      b.push(Sb('3. Không gian')); l.kg.forEach(function(t){ b.push(bul(t)); });
+      b.push(H('III. TIẾN HÀNH'));
+      [['1. Gây hứng thú', l.b1], ['2. Khám phá', l.b2], ['3. Luyện tập, củng cố', l.b3], ['4. Kết thúc', l.b4]].forEach(function(x){ b.push(Sb(x[0], x[1][0])); x[1][1].forEach(function(t){ b.push(ln(t)); }); });
+      b.push(H('IV. MỞ RỘNG')); l.mr.forEach(function(t){ b.push(bul(t)); });
+      b.push(H('V. LƯU Ý AN TOÀN')); l.at.forEach(function(t){ b.push(bul(t)); });
+      b.push(p([r('Giảm độ khó cho lớp 4 – 5 tuổi: ', { bold: true }), r(l.giam.replace(/^Lớp 4 – 5 tuổi: /, ''))], { spacing: { before: 160, after: 120 }, shading: { fill: 'F7F3EF', type: D.ShadingType.CLEAR, color: 'auto' } }));
+      b.push(Sb('Nhận xét sau tiết dạy'));
+      for (var j = 0; j < 3; j++) b.push(p([r('……………………………………………………………………………………………………')]));
+      var doc = new D.Document({ creator: sch(), title: 'Giáo án ' + l.ten + ' · ' + sch(), sections: [{ properties: { page: { margin: { top: 1000, bottom: 900, left: 1300, right: 1000, header: 400, footer: 400 } } }, headers: { default: header }, footers: { default: footer }, children: b }] });
+      return D.Packer.toBlob(doc).then(function(blob){ var a = document.createElement('a'); a.download = file(S.i) + '.docx'; a.href = URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); });
+    });
+  }
+
+  draw(); gate();
+})();
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

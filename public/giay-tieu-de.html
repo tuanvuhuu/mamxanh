@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mẫu Văn Bản Chuyên Nghiệp Trường Mầm Non</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tạo giấy tiêu đề mang logo trường và mẫu thông báo, thư mời họp phụ huynh, thông báo nghỉ lễ. Tải file Word, PDF hoặc ảnh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Văn bản</p>
+      <h1>Mẫu văn bản chuyên nghiệp mang logo trường</h1>
+      <p class="lead">5 kiểu giấy tiêu đề chuyên nghiệp, từ hành chính chuẩn đến hiện đại, sang trọng. Điền thông tin trường một lần, tải file Word có sẵn tiêu đề để soạn mọi thông báo, thư mời, quyết định.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/giay-tieu-de">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool editor td-ed" id="mau-tool">
+      <div class="ed-side">
+      <div class="stack" style="gap:8px"><span class="lbl" style="font-weight:600;font-size:.92rem">Chọn kiểu tiêu đề</span><div class="td-pick" id="td-pick"></div></div>
+      <p class="ed-sep">Thông tin trường (in trên tiêu đề)</p>
+      <div id="mau-profile"></div>
+      </div>
+      <div class="ed-main">
+      <p class="ly-tip">✎ Phần thân để trống: bấm vào giấy để gõ, hoặc tải file Word có sẵn tiêu đề trường.</p>
+      <div class="ly-wrap" id="ly-wrap"><div class="poster td" id="poster"></div></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="b-doc">Tải file Word</button>
+        <button class="btn ghost" type="button" id="b-pdf">Tải PDF</button>
+        <button class="btn ghost" type="button" id="b-png">Tải ảnh</button>
+        <button class="btn light small" type="button" id="b-reset">Xóa nội dung</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+      </div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script>
+(function(){
+  var M = window.MAU, P = M.P, $ = function(i){ return document.getElementById(i); }, po = $('poster');
+  var NAM = new Date().getMonth() >= 6 ? new Date().getFullYear() : new Date().getFullYear() - 1;
+  /* 3 kiểu tiêu đề; phần thân để trống cho trường tự soạn */
+  var KIEU = [['thanhlich', 'Hiện đại thanh lịch'], ['daimau', 'Dải màu thương hiệu'], ['hanhchinh', 'Hành chính chuẩn'], ['cogiua', 'Tối giản căn giữa'], ['nausang', 'Nâu kem sang trọng']];
+  var KS = 'rmonos-giay-tieu-de-2', d = new Date();
+  var S = Object.assign({ k: 'thanhlich', html: {} }, M.get(KS) || {});
+  if (!KIEU.some(function(x){ return x[0] === S.k; })) S.k = 'thanhlich';
+  function save(){ M.put(KS, S); }
+  M.profileForm($('mau-profile'), ['name', 'logo', 'addr', 'phone', 'mail']);
+  var pick = $('td-pick');
+  pick.innerHTML = KIEU.map(function(x){ return '<button type="button" class="td-kieu k-' + x[0] + '" data-k="' + x[0] + '" aria-pressed="' + (x[0] === S.k) + '"><i><b></b><u></u></i><span>' + x[1] + '</span></button>'; }).join('');
+  pick.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.k = b.dataset.k; save(); [].forEach.call(pick.children, function(x){ x.setAttribute('aria-pressed', x === b); }); draw(); });
+  var NGAY = '……………, ngày …… tháng …… năm ' + d.getFullYear();
+  function base(){
+    var o = S.k === 'hanhchinh' ? '' : '<div class="td-meta"><p class="td-so">Số: ……/……</p><p class="td-ngay">' + NGAY + '</p></div>';
+    o += '<p data-ph="Nhập tiêu đề và nội dung văn bản…"></p>';
+    for (var i = 0; i < 13; i++) o += '<p></p>';
+    return o + '<div class="td-sign2"><div class="td-nn"><p><b><i>Nơi nhận:</i></b></p><p>- Như trên;</p><p>- Lưu: VT.</p></div><div class="td-kyc"><p class="td-ky">Hiệu trưởng</p><p class="td-hd">(Ký, ghi rõ họ tên, đóng dấu)</p><p class="td-tk">Họ và tên</p></div></div>';
+  }
+  function info(){ var e = M.esc; return { name: e(P.name || 'Mầm non Sư Tử Bé'), addr: P.addr ? e(P.addr) : 'Địa chỉ của trường', phone: P.phone ? e(P.phone) : 'Số hotline', mail: P.mail ? e(P.mail) : 'Email của trường' }; }
+  function head(){
+    var I = info();
+    if (S.k === 'hanhchinh') return '<div class="hc-head"><div class="hc-l"><div class="hc-logo">' + M.logo() + '</div><p class="hc-org">' + I.name + '</p><i></i><p class="hc-so">Số: ……/……</p></div>' +
+      '<div class="hc-r"><p class="hc-qh">Cộng hòa xã hội chủ nghĩa Việt Nam</p><p class="hc-tn">Độc lập – Tự do – Hạnh phúc</p><i></i><p class="hc-ngay">' + NGAY + '</p></div></div>';
+    if (S.k === 'daimau') return '<div class="dm-band"><div class="dm-logo">' + M.logo() + '</div><div class="dm-info"><p class="dm-name">' + I.name + '</p><p>' + I.addr + '</p></div><div class="dm-ct"><p>☎ ' + I.phone + '</p><p>✉ ' + I.mail + '</p></div></div><div class="dm-gold"></div>';
+    if (S.k === 'cogiua') return '<div class="cg-head"><div class="cg-logo">' + M.logo() + '</div><p class="cg-name">' + I.name + '</p><div class="cg-line"><i></i><b>✦</b><i></i></div><p class="cg-ct">' + I.addr + '  ·  ' + I.phone + '  ·  ' + I.mail + '</p></div>';
+    if (S.k === 'nausang') return '<div class="ns-corner tl"></div><div class="ns-corner tr"></div><div class="ns-corner bl"></div><div class="ns-corner br"></div><div class="ns-head"><div class="ns-logo">' + M.logo() + '</div><div class="ns-info"><p class="ns-name">' + I.name + '</p><p>' + I.addr + '</p><p>Hotline ' + I.phone + '  ·  ' + I.mail + '</p></div></div><div class="ns-rule"><i></i><b></b><i></i></div>';
+    return '<div class="tl-head"><div class="tl-logo">' + M.logo() + '</div><div class="tl-info"><p class="tl-name">' + I.name + '</p><p class="tl-sub">Trường mầm non</p></div><div class="tl-ct"><p><b>Địa chỉ</b> ' + I.addr + '</p><p><b>Hotline</b> ' + I.phone + '</p><p><b>Email</b> ' + I.mail + '</p></div></div><div class="tl-rule"><i></i><b></b></div>';
+  }
+  function foot(){
+    var I = info();
+    if (S.k === 'hanhchinh') return '';
+    if (S.k === 'cogiua') return '<div class="cg-foot"><i></i></div>';
+    if (S.k === 'nausang') return '<div class="ns-foot">' + I.name + '</div>';
+    if (S.k === 'daimau') return '<div class="dm-foot"><span>' + I.name + '</span><span>' + I.addr + ' · ' + I.phone + '</span></div>';
+    return '<div class="tl-foot"><span>' + I.name + '</span><span>' + I.phone + ' · ' + I.mail + '</span></div>';
+  }
+  function draw(){
+    po.className = 'poster td td-' + S.k;
+    po.innerHTML = (S.k === 'daimau' || S.k === 'nausang' ? '<div class="dm-wm">' + M.logo() + '</div>' : '') + head() + '<div class="td-body" contenteditable="true" spellcheck="false">' + (S.html[S.k] || base()) + '</div>' + foot();
+  }
+  try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch(e){}
+  po.addEventListener('input', function(e){ if (e.target.classList.contains('td-body')) { S.html[S.k] = e.target.innerHTML; save(); } });
+  $('b-reset').onclick = function(){ delete S.html[S.k]; save(); draw(); msg('Đã xóa nội dung, trở về giấy trắng.'); };
+  M.on(function(){ draw(); gate(); });
+  M.fit(po, $('ly-wrap'), 1240, 1754);
+  function msg(t){ $('ly-msg').textContent = t; }
+  function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo)); }
+  function file(){ return 'van-ban-' + M.slug(P.name); }
+  function clean(fn){ return function(){ po.classList.add('no-ph'); var r = fn(); return r && r.then ? r.then(function(x){ po.classList.remove('no-ph'); return x; }, function(e){ po.classList.remove('no-ph'); throw e; }) : (po.classList.remove('no-ph'), r); }; }
+  $('b-png').onclick = function(){ if (M.need(msg)) return; M.gate('giay-tieu-de', function(){ msg('Đang tạo ảnh…'); clean(function(){ return M.png(po, file()); })().then(function(){ msg('Đã tải ảnh, gửi vào nhóm Zalo phụ huynh được ngay.'); }, function(){ msg('Chưa tạo được ảnh, anh chị thử lại nhé.'); }); }); };
+  $('b-pdf').onclick = function(){ if (M.need(msg)) return; M.gate('giay-tieu-de', function(){ msg('Đang tạo PDF…'); clean(function(){ return M.pdf(po, file(), 'portrait'); })().then(function(){ msg('Đã tải PDF A4.'); }, function(){ msg('Chưa tạo được PDF, anh chị thử lại nhé.'); }); }); };
+
+  /* ---------- File Word (.docx) có tiêu đề trường ---------- */
+  $('b-doc').onclick = function(){
+    if (M.need(msg)) return;
+    M.gate('giay-tieu-de', function(){
+      msg('Đang tạo file Word…');
+      M.load('https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js').then(word).then(function(){ msg('Đã tải file Word. Mở bằng Word hoặc Google Docs để soạn tiếp, tiêu đề trường có sẵn ở đầu trang.'); })
+        .catch(function(err){ console.error(err); msg('Chưa tạo được file Word, anh chị thử tải PDF nhé.'); });
+    });
+  };
+  function word(){
+    var D = window.docx, F = 'Times New Roman', BL = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+    var NB = { top: BL, bottom: BL, left: BL, right: BL, insideHorizontal: BL, insideVertical: BL };
+    function run(t, o){ return new D.TextRun(Object.assign({ text: t, font: F, size: 26 }, o || {})); }
+    function para(ch, o){ return new D.Paragraph(Object.assign({ children: ch }, o || {})); }
+    function cell(ch, o){ return new D.TableCell(Object.assign({ borders: NB, verticalAlign: D.VerticalAlign.CENTER, children: ch }, o || {})); }
+    function table(cols, cells, o){ return new D.Table(Object.assign({ width: { size: 9600, type: D.WidthType.DXA }, columnWidths: cols, borders: NB, rows: [new D.TableRow({ children: cells })] }, o || {})); }
+    var name = (P.name || '').toUpperCase(), ct = [P.phone && 'Hotline: ' + P.phone, P.mail].filter(Boolean).join('  ·  ');
+    return new Promise(function(ok){ var im = new Image(); im.onload = function(){ ok(im); }; im.src = M.logoTai(); }).then(function(im){
+      var bin = atob(M.logoTai().split(',')[1]), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      function logo(hMax, wMax){ var h = hMax, w = Math.round(im.width / im.height * h); if (w > wMax) { w = wMax; h = Math.round(im.height / im.width * w); } return new D.ImageRun({ data: u8, transformation: { width: w, height: h } }); }
+      var C = D.AlignmentType.CENTER, header, footer, top = [];
+      if (S.k === 'hanhchinh') {
+        header = new D.Header({ children: [para([])] });
+        top.push(table([4300, 5300], [
+          cell([para([logo(46, 110)], { alignment: C }), para([run(name, { bold: true, size: 24 })], { alignment: C }), para([run('──────', { size: 16 })], { alignment: C }), para([run('Số: ……/……', { size: 26 })], { alignment: C })]),
+          cell([para([run('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { bold: true, size: 24 })], { alignment: C }), para([run('Độc lập – Tự do – Hạnh phúc', { bold: true, size: 26 })], { alignment: C }), para([run('────────────────', { size: 16 })], { alignment: C }), para([run(NGAY, { italics: true, size: 26 })], { alignment: C })])
+        ]));
+        top.push(para([]));
+        footer = new D.Footer({ children: [para([])] });
+      } else if (S.k === 'daimau') {
+        var W = 'FFFFFF', SH = { fill: '1D5E66', type: D.ShadingType.CLEAR, color: 'auto' };
+        header = new D.Header({ children: [
+          table([2000, 4700, 2900], [
+            cell([para([logo(70, 140)], { alignment: C })], { shading: { fill: 'FFFFFF', type: D.ShadingType.CLEAR, color: 'auto' } }),
+            cell([para([run(name, { bold: true, size: 30, color: W, font: 'Arial' })]), para([run(P.addr || '', { size: 18, color: 'D8EEF0', font: 'Arial' })])], { shading: SH, margins: { left: 200 } }),
+            cell([para([run(P.phone ? '☎ ' + P.phone : '', { size: 18, color: W, font: 'Arial' })], { alignment: D.AlignmentType.RIGHT }), para([run(P.mail ? '✉ ' + P.mail : '', { size: 18, color: W, font: 'Arial' })], { alignment: D.AlignmentType.RIGHT })], { shading: SH, margins: { right: 200 } })
+          ]),
+          para([], { border: { bottom: { style: D.BorderStyle.SINGLE, size: 18, color: 'D4A640', space: 1 } } })
+        ] });
+        footer = new D.Footer({ children: [table([9600], [cell([para([run([P.name, P.addr, P.phone].filter(Boolean).join('  ·  '), { size: 17, color: W, font: 'Arial' })], { alignment: C })], { shading: SH })])] });
+      } else if (S.k === 'cogiua' || S.k === 'nausang') {
+        var cc = S.k === 'nausang' ? '5A3218' : '2A7F88';
+        header = new D.Header({ children: [para([logo(64, 150)], { alignment: C }), para([run(name, { bold: true, size: 30, color: cc, font: S.k === 'nausang' ? F : 'Arial' })], { alignment: C }), para([run([P.addr, P.phone, P.mail].filter(Boolean).join('  ·  '), { size: 17, color: '555555', font: 'Arial' })], { alignment: C, border: { bottom: { style: D.BorderStyle.DOUBLE, size: 6, color: S.k === 'nausang' ? 'C9A24A' : '4AB1BB', space: 6 } } })] });
+        footer = new D.Footer({ children: [para([run(P.name || '', { size: 17, color: '777777', font: 'Arial' })], { alignment: C })] });
+      } else {
+        header = new D.Header({ children: [
+          table([2000, 3900, 3700], [
+            cell([para([logo(72, 150)])]),
+            cell([para([run(name, { bold: true, size: 30, color: '2A7F88', font: 'Arial' })]), para([run('TRƯỜNG MẦM NON', { size: 16, color: 'B85F17', font: 'Arial', characterSpacing: 40 })])]),
+            cell([para([run(P.addr ? 'Địa chỉ: ' + P.addr : '', { size: 17, color: '555555', font: 'Arial' })], { alignment: D.AlignmentType.RIGHT }), para([run(P.phone ? 'Hotline: ' + P.phone : '', { size: 17, color: '555555', font: 'Arial' })], { alignment: D.AlignmentType.RIGHT }), para([run(P.mail ? 'Email: ' + P.mail : '', { size: 17, color: '555555', font: 'Arial' })], { alignment: D.AlignmentType.RIGHT })])
+          ]),
+          para([], { border: { bottom: { style: D.BorderStyle.THICK_THIN_SMALL_GAP, size: 18, color: '4AB1BB', space: 4 } } })
+        ] });
+        footer = new D.Footer({ children: [para([run([P.name, ct].filter(Boolean).join('  ·  '), { size: 17, color: '777777', font: 'Arial' })], { alignment: C, border: { top: { style: D.BorderStyle.SINGLE, size: 6, color: 'E5802F', space: 4 } } })] });
+      }
+      var body = top, B = po.querySelector('.td-body');
+      [].forEach.call(B.children, function(n){
+        var c = n.className || '', t = n.innerText.replace(/\n$/, '').trim();
+        if (c.indexOf('td-meta') > -1) {
+          var ps = n.querySelectorAll('p');
+          body.push(table([3600, 6000], [cell([para([run(ps[0] ? ps[0].innerText.trim() : '')])]), cell([para([run(ps[1] ? ps[1].innerText.trim() : '', { italics: true })], { alignment: D.AlignmentType.RIGHT })])]));
+          body.push(para([])); return;
+        }
+        if (c.indexOf('td-sign2') > -1) {
+          var nn = [].map.call(n.querySelectorAll('.td-nn p'), function(x, i){ return para([run(x.innerText.trim(), i ? { size: 22 } : { bold: true, italics: true, size: 24 })]); });
+          var kp = n.querySelectorAll('.td-kyc p'), kc = [para([run(kp[0] ? kp[0].innerText.trim().toUpperCase() : '', { bold: true })], { alignment: C }), para([run(kp[1] ? kp[1].innerText.trim() : '', { italics: true, size: 22 })], { alignment: C })];
+          for (var k = 0; k < 4; k++) kc.push(para([]));
+          kc.push(para([run(kp[2] ? kp[2].innerText.trim() : '', { bold: true })], { alignment: C }));
+          body.push(para([])); body.push(table([4600, 5000], [cell(nn, { verticalAlign: D.VerticalAlign.TOP }), cell(kc, { verticalAlign: D.VerticalAlign.TOP })])); return;
+        }
+        body.push(para(t ? [run(t)] : [], { alignment: D.AlignmentType.JUSTIFIED, indent: { firstLine: 567 }, spacing: { after: 120, line: 312 } }));
+      });
+      var doc = new D.Document({ sections: [{ properties: { page: { margin: { top: 1000, bottom: 1000, left: 1300, right: 1000, header: 400, footer: 400 } } }, headers: { default: header }, footers: { default: footer }, children: body }] });
+      return D.Packer.toBlob(doc).then(function(blob){ var a = document.createElement('a'); a.download = file() + '.docx'; a.href = URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); });
+    });
+  }
+
+  draw(); gate();
+})();
+
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tính Hòa Vốn Trường Mầm Non</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Nhập số trẻ, học phí, chi phí để biết trường lãi lỗ bao nhiêu mỗi tháng và bao lâu thì hòa vốn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Mở trường</p>
+      <h1>Bao nhiêu trẻ thì trường hòa vốn?</h1>
+      <p class="lead">Nhập vài con số, kết quả tự tính ngay. Các số mẫu điền sẵn chỉ để minh hoạ, anh chị sửa theo trường mình.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/hoa-von">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="tool-section">
+    <form class="tool" id="bk" onsubmit="return false">
+      <h3>Doanh thu</h3>
+      <div class="fields">
+        <div class="field"><label for="kids">Số trẻ hiện có hoặc dự kiến</label><input id="kids" type="number" min="0" step="1" value="40"></div>
+        <div class="field"><label for="fee">Học phí trung bình mỗi trẻ / tháng</label><input id="fee" type="number" min="0" step="100000" value="5000000"><small>đồng, chưa gồm tiền ăn</small></div>
+      </div>
+      <h3>Chi phí cố định mỗi tháng</h3>
+      <div class="fields">
+        <div class="field"><label for="rent">Tiền thuê mặt bằng</label><input id="rent" type="number" min="0" step="1000000" value="40000000"></div>
+        <div class="field"><label for="salary">Tổng lương và bảo hiểm</label><input id="salary" type="number" min="0" step="1000000" value="90000000"></div>
+        <div class="field"><label for="other">Điện, nước, marketing, chi khác</label><input id="other" type="number" min="0" step="1000000" value="15000000"></div>
+        <div class="field"><label for="varc">Chi phí theo mỗi trẻ / tháng</label><input id="varc" type="number" min="0" step="100000" value="500000"><small>học liệu, đồ dùng tính theo đầu trẻ</small></div>
+      </div>
+      <h3>Vốn ban đầu</h3>
+      <div class="fields">
+        <div class="field"><label for="capex">Tổng vốn đầu tư (sửa chữa, đồ dùng, giáo cụ, cọc)</label><input id="capex" type="number" min="0" step="10000000" value="800000000"></div>
+        <div class="field"><label for="cap">Sức chứa tối đa của trường</label><input id="cap" type="number" min="1" step="1" value="70"></div>
+      </div>
+      <div id="out" class="result" aria-live="polite"></div>
+      <div class="save-bar toolbar" data-target="bk" data-text-target="out" data-title="Tính hòa vốn trường mầm non" data-file="hoa-von"></div>
+      <p class="disclaimer">Công cụ tính ước lượng đơn giản, chưa gồm thuế và biến động sĩ số theo mùa. Dùng để tham khảo trước khi lập kế hoạch tài chính chi tiết.</p>
+    </form>
+  </section>
+<script>
+(function(){
+  var f = document.getElementById('bk'), out = document.getElementById('out');
+  var v = function(id){ var n = parseFloat(document.getElementById(id).value); return isFinite(n) ? n : 0; };
+  var vnd = function(n){ return Math.round(n).toLocaleString('vi-VN') + 'đ'; };
+  function calc(){
+    var kids = v('kids'), fee = v('fee'), fixed = v('rent') + v('salary') + v('other'), varc = v('varc'), capex = v('capex'), cap = Math.max(1, v('cap'));
+    var margin = fee - varc, profit = kids * margin - fixed;
+    var be = margin > 0 ? Math.ceil(fixed / margin) : Infinity;
+    var payback = profit > 0 ? Math.ceil(capex / profit) : Infinity;
+    var pct = Math.min(100, kids / cap * 100), bePct = isFinite(be) ? Math.min(100, be / cap * 100) : 100;
+    var ok = profit >= 0;
+    out.className = 'result' + (ok ? '' : ' warn');
+    out.innerHTML = '<p class="eyebrow">Kết quả</p>' +
+      '<p class="big">' + (isFinite(be) ? 'Hòa vốn ở ' + be + ' trẻ' : 'Học phí chưa bù được chi phí theo trẻ') + '</p>' +
+      '<div class="kpis">' +
+        '<div class="kpi"><span>' + (ok ? 'Lãi' : 'Lỗ') + ' mỗi tháng</span><b>' + vnd(Math.abs(profit)) + '</b></div>' +
+        '<div class="kpi"><span>Thu hồi vốn sau</span><b>' + (isFinite(payback) ? payback + ' tháng' : 'Chưa thu hồi') + '</b></div>' +
+        '<div class="kpi"><span>Sĩ số hiện tại / sức chứa</span><b>' + Math.round(pct) + '%</b></div>' +
+      '</div>' +
+      '<div><div class="meter' + (ok ? '' : ' warn') + '"><i style="width:' + pct + '%"></i>' + (isFinite(be) ? '<b style="position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--brown);left:calc(' + bePct + '% - 1px)" title="Mốc hòa vốn"></b>' : '') + '</div>' +
+      '<p class="note" style="margin-top:6px">Thanh màu: ' + kids + ' trẻ hiện có. Vạch nâu là mốc hòa vốn: ' + (isFinite(be) ? be + ' trẻ (' + Math.round(bePct) + '% sức chứa)' : 'không đạt') + '.</p></div>' +
+      (ok ? '' : '<p>Trường cần thêm ' + (isFinite(be) ? (be - kids) : '') + ' trẻ, hoặc giảm chi phí cố định, để không lỗ.</p>') +
+      (isFinite(be) && be > cap ? '<p><b>Lưu ý:</b> mốc hòa vốn vượt sức chứa. Cần xem lại học phí hoặc chi phí.</p>' : '');
+  }
+  ['fee','rent','salary','other','varc','capex'].forEach(function(id){
+    var el = document.getElementById(id), s = document.createElement('small');
+    el.insertAdjacentElement('afterend', s);
+    var up = function(){ s.textContent = '= ' + vnd(v(id)); };
+    el.addEventListener('input', up); up();
+  });
+  f.addEventListener('input', calc); calc();
+})();
+</script>
+
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Cần kế hoạch tài chính chi tiết cho trường mới?</h2>
+      <p>Mầm Xanh Preschool cung cấp dịch vụ xây dựng hồ sơ thành lập và lập kế hoạch vận hành cho chủ trường ở nhiều tỉnh. Nhắn Zalo để được tư vấn.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/save.js"></script>
+
+
+<script src="js/auto-save.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phiếu dự giờ · Mầm Xanh Preschool</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Phiếu dự giờ, đánh giá hoạt động của giáo viên mầm non: chấm 10 tiêu chí, tự cộng điểm và xếp loại, in A4 mang logo trường.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.dg-info{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dg-wide{grid-column:1/-1}
+.dg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 8px;position:sticky;top:calc(var(--nav-h) + env(safe-area-inset-top,0px));background:var(--surface);z-index:3;padding:6px 0}
+.dg-head h3{margin:0;font-size:1rem}.dg-head h3 small{font-weight:500;color:var(--muted);font-size:.78rem;margin-left:4px}
+.dg-sum{display:flex;align-items:center;gap:10px;background:var(--mint-soft);border-radius:12px;padding:6px 12px;flex:none}
+.dg-sum b{font-size:1.4rem;font-variant-numeric:tabular-nums;color:var(--mint-ink)}.dg-sum b small{font-size:.8rem;color:var(--muted)}
+.dg-sum span{font-size:.82rem;color:var(--muted)}.dg-sum em{font-style:normal;font-weight:800;color:var(--orange-deep)}
+.dg-tc{display:flex;flex-direction:column;gap:10px}
+.dg-gh{margin:0 0 4px;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mint-ink)}
+.dg-it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.dg-t{font-size:.88rem;line-height:1.35}
+.dg-b{display:flex;gap:3px;flex:none}
+.dg-b button{font:inherit;font-size:.8rem;font-weight:700;width:38px;height:32px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.dg-b button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#fff}
+.dg-nxs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dg-nxs textarea{font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.dg-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 14px}
+@media (max-width:620px){
+  .dg-it{flex-direction:column;align-items:stretch;gap:6px}
+  .dg-b button{flex:1;width:auto}
+  .dg-nxs{grid-template-columns:1fr}
+}
+/* Phiếu A4 */
+.pg-po{width:1240px;height:1754px;padding:56px 90px 40px;gap:10px;font-size:24px}
+.pg-po::before,.pg-po::after{display:none}
+.pg-head{display:flex;align-items:center;gap:26px;padding-bottom:18px;border-bottom:3px solid #4ab1bb}
+.pg-po .ps-logo{width:110px;height:110px;border:0;box-shadow:none;border-radius:0}.pg-po .ps-logo img{max-width:130px;max-height:130px}
+.pg-ht p{margin:0;font-size:28px;font-weight:700;color:#1d5e66}
+.pg-ht h2{margin:2px 0 0;font-size:50px;font-weight:800;letter-spacing:.04em;color:#e5802f;line-height:1.1}
+.pg-ht span{font-size:24px;color:#5b6b6e}
+.pg-info{width:100%;border-collapse:collapse;font-size:25px;table-layout:fixed}
+.pg-po .pg-info td{font-size:25px;padding:5px 0;border-bottom:2px dotted #c9d6d8}
+.pg-info b{font-weight:700}
+.pg-tb{width:100%;border-collapse:collapse;font-size:23px;table-layout:fixed}
+.pg-tb th{background:#4ab1bb;color:#fff;padding:10px 12px;text-align:left;font-size:22px}
+.pg-tb th small{font-weight:500}
+.pg-po .pg-tb td{font-size:23px;padding:5px 12px;border:1.5px solid #d6e3e5;line-height:1.35}
+.pg-tb .c{text-align:center}
+.pg-tb th:first-child{width:70px}.pg-tb th:last-child{width:140px}
+.pg-po .pg-tb .pg-g td{background:#e4f4f6;font-weight:800;color:#1d5e66;font-size:20px;letter-spacing:.04em;text-transform:uppercase;padding:4px 12px}
+.pg-po .pg-tb .pg-d{font-size:28px;font-weight:800;color:#e5802f}
+.pg-po .pg-tb .pg-tot td{font-weight:800;font-size:25px;background:#fdeedd}
+.pg-tb .pg-tot small{font-weight:500;font-size:18px;color:#5b6b6e}
+.pg-po .pg-tb .pg-tot .c{font-size:32px;color:#b85f17}
+.pg-xl{margin:0;font-size:26px;font-weight:700;display:flex;gap:34px}
+.pg-xl span{font-weight:500}.pg-xl span.on{font-weight:800;color:#b85f17}
+.pg-nx b{font-size:25px}
+.pg-ln{min-height:96px;max-height:96px;overflow:hidden;font-size:24px;line-height:48px;background:repeating-linear-gradient(transparent 0 47px,#c9d6d8 47px 48px)}
+.pg-sign{display:flex;justify-content:space-around;margin-top:auto;padding-bottom:80px;text-align:center}
+.pg-sign div{display:flex;flex-direction:column;gap:2px}.pg-sign b{font-size:25px}.pg-sign small{font-size:19px;color:#5b6b6e}
+.pg-po .ps-foot{font-size:17px}
+</style>
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html" aria-current="page">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="quan-ly.html" style="text-decoration:none;color:inherit">Quản lý</a> · Chuyên môn</p>
+      <h1>Phiếu dự giờ giáo viên</h1>
+      <p class="lead">Chấm 10 tiêu chí trên điện thoại, tự cộng điểm, xếp loại, in phiếu có logo trường.</p>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool" id="mau-tool">
+      <div class="dg-info">
+        <div class="field"><label for="dg-gv">Giáo viên</label><input id="dg-gv" type="text" maxlength="60" placeholder="Nguyễn Thị A"></div>
+        <div class="field"><label for="dg-lop">Lớp</label><input id="dg-lop" type="text" maxlength="40" placeholder="Mẫu giáo lớn A1"></div>
+        <div class="field dg-wide"><label for="dg-hd">Hoạt động</label><input id="dg-hd" type="text" maxlength="120" placeholder="Khám phá: Vật chìm, vật nổi"></div>
+        <div class="field"><label for="dg-ngay">Ngày dự</label><input id="dg-ngay" type="text" maxlength="20"></div>
+        <div class="field"><label for="dg-nguoi">Người dự</label><input id="dg-nguoi" type="text" maxlength="60" placeholder="Phó hiệu trưởng chuyên môn"></div>
+      </div>
+      <div class="dg-head"><h3>Chấm điểm <small>mỗi tiêu chí tối đa 2 điểm</small></h3><div class="dg-sum" id="dg-sum" aria-live="polite"></div></div>
+      <div id="dg-tc" class="dg-tc"></div>
+      <div class="dg-nxs">
+        <div class="field"><label for="dg-uu">Ưu điểm</label><textarea id="dg-uu" rows="2"></textarea></div>
+        <div class="field"><label for="dg-ton">Cần điều chỉnh</label><textarea id="dg-ton" rows="2"></textarea></div>
+      </div>
+      <div class="dg-row"><label class="tm-t7"><input type="checkbox" id="dg-trang"> In phiếu trắng (để ghi tay)</label><button class="btn light small" type="button" id="dg-xoa">Chấm phiếu mới</button></div>
+      <div id="mau-profile"></div>
+      <div class="ly-wrap" id="ly-wrap"><div class="poster pg-po" id="poster"></div></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="b-pdf">Tải PDF A4</button>
+        <button class="btn ghost" type="button" id="b-png">Tải ảnh</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn đội ngũ dạy đều tay, đúng chuẩn?</h2>
+      <p>Mầm Xanh Preschool đào tạo giáo viên, dự giờ định kỳ và xây bộ tiêu chí chuyên môn riêng cho trường trong gói đồng hành.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/phieu-du-gio.js"></script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

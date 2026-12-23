@@ -1,0 +1,17 @@
+/* Bộ thẻ học theo chủ đề năm học (Mẫu giáo 3–6 tuổi).
+   Chủ đề khớp Kế hoạch năm học (ke-hoach-nam-data.js); hình lấy từ the-hinh-art.js. */
+window.THEHOC = {
+  THEMES: [
+    { m: 9, cd: 'Trường mầm non của bé', ngan: 'Trường của bé', c: '#2a9fae', items: [['truong', 'ngôi trường'], ['cap_sach', 'cặp sách'], ['but_chi', 'bút chì'], ['quyen_sach', 'quyển sách'], ['but_sap', 'bút sáp màu'], ['cai_keo', 'cái kéo'], ['cau_truot', 'cầu trượt'], ['xich_du', 'xích đu'], ['qua_bong', 'quả bóng'], ['den_ong_sao', 'đèn ông sao'], ['banh_trung_thu', 'bánh trung thu']] },
+    { m: 10, cd: 'Bản thân bé', ngan: 'Bản thân bé', c: '#e5802f', items: [['mat', 'mắt'], ['mui', 'mũi'], ['tai', 'tai'], ['mieng', 'miệng'], ['toc', 'tóc'], ['rang', 'răng'], ['ban_tay', 'bàn tay'], ['ban_chan', 'bàn chân'], ['ban_chai', 'bàn chải đánh răng'], ['khan_mat', 'khăn mặt'], ['cai_luoc', 'cái lược'], ['xa_phong', 'xà phòng']] },
+    { m: 11, cd: 'Gia đình và cô giáo', ngan: 'Gia đình, cô giáo', c: '#e0608a', items: [['ong', 'ông'], ['ba', 'bà'], ['bo', 'bố'], ['me', 'mẹ'], ['em_be', 'em bé'], ['giao_vien', 'cô giáo'], ['ngoi_nha', 'ngôi nhà'], ['bo_hoa', 'bó hoa'], ['tam_thiep', 'tấm thiệp'], ['cai_bat', 'cái bát'], ['cai_ghe', 'cái ghế'], ['tivi', 'ti vi']] },
+    { m: 12, cd: 'Nghề nghiệp quanh bé', ngan: 'Nghề nghiệp', c: '#3d7fd0', items: [['bac_si', 'bác sĩ'], ['giao_vien', 'cô giáo'], ['dau_bep', 'đầu bếp'], ['linh_cuu_hoa', 'lính cứu hoả'], ['nong_dan', 'nông dân'], ['tho_xay', 'thợ xây'], ['bo_doi', 'chú bộ đội'], ['cong_an', 'chú công an'], ['xe_cuu_hoa', 'xe cứu hoả'], ['cai_bua', 'cái búa']] },
+    { m: 1, cd: 'Thế giới thực vật', ngan: 'Thực vật', c: '#3f9b3a', items: [['cay_xanh', 'cây xanh'], ['hoa_hong', 'hoa hồng'], ['hoa_cuc', 'hoa cúc'], ['huong_duong', 'hoa hướng dương'], ['ca_rot', 'củ cà rốt'], ['bap_cai', 'bắp cải'], ['ca_chua', 'quả cà chua'], ['bap_ngo', 'bắp ngô'], ['su_hao', 'củ su hào'], ['tao', 'quả táo'], ['chuoi', 'quả chuối'], ['cam', 'quả cam']] },
+    { m: 2, cd: 'Tết và mùa xuân', ngan: 'Tết, mùa xuân', c: '#d93a32', items: [['banh_chung', 'bánh chưng'], ['li_xi', 'bao lì xì'], ['hoa_dao', 'hoa đào'], ['hoa_mai', 'hoa mai'], ['cay_quat', 'cây quất'], ['den_long', 'đèn lồng'], ['phao_hoa', 'pháo hoa'], ['mam_ngu_qua', 'mâm ngũ quả'], ['ao_dai', 'áo dài'], ['dua_hau', 'quả dưa hấu']] },
+    { m: 3, cd: 'Thế giới động vật', ngan: 'Động vật', c: '#d98a1c', items: [['meo', 'con mèo'], ['cho', 'con chó'], ['ga', 'con gà'], ['vit', 'con vịt'], ['lon', 'con lợn'], ['con_bo', 'con bò'], ['voi', 'con voi'], ['ho', 'con hổ'], ['khi', 'con khỉ'], ['ca_vang', 'con cá'], ['buom', 'con bướm'], ['con_ong', 'con ong']] },
+    { m: 4, cd: 'Nước, hiện tượng tự nhiên và giao thông', ngan: 'Nước, giao thông', c: '#1f8fc9', items: [['o_to', 'ô tô'], ['xe_may', 'xe máy'], ['xe_dap', 'xe đạp'], ['xe_buyt', 'xe buýt'], ['tau_hoa', 'tàu hoả'], ['may_bay', 'máy bay'], ['thuyen_buom', 'thuyền buồm'], ['den_giao_thong', 'đèn giao thông'], ['mat_troi', 'mặt trời'], ['may_mua', 'cơn mưa'], ['cau_vong', 'cầu vồng'], ['giot_nuoc', 'giọt nước']] },
+    { m: 5, cd: 'Quê hương, Bác Hồ và mùa hè', ngan: 'Quê hương, mùa hè', c: '#8a55c4', items: [['la_co', 'lá cờ'], ['chua_mot_cot', 'chùa Một Cột'], ['hoa_sen', 'hoa sen'], ['non_la', 'nón lá'], ['trau', 'con trâu'], ['lua', 'cây lúa'], ['cay_tre', 'cây tre'], ['dieu', 'cánh diều'], ['que_kem', 'que kem'], ['bai_bien', 'bãi biển'], ['bong_bay', 'bóng bay']] }
+  ],
+  /* cỡ thẻ: số thẻ mỗi trang A4 → số cột, số hàng */
+  SIZES: { 8: [2, 4], 4: [2, 2], 2: [1, 2] }
+};

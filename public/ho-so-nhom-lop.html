@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checklist Hồ Sơ Nhóm Lớp Mầm Non</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Checklist 40 loại hồ sơ nhóm lớp mầm non: chuyên môn, y tế, phòng chống tai nạn thương tích, quản lý, nhóm lớp, nuôi dưỡng. Đánh dấu trên web, tải PDF in ra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Hồ sơ</p>
+      <h1>Checklist hồ sơ nhóm lớp mầm non</h1>
+      <p class="lead">40 loại hồ sơ chia 6 nhóm, sẵn sàng khi đoàn kiểm tra đến. Đánh dấu hồ sơ đã có ngay trên web, hoặc tải PDF in ra để điền tay.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/ho-so-nhom-lop">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="tool-section">
+    <div class="tool ck" id="cl">
+      <div class="stack" style="gap:8px">
+        <div class="toolbar" style="justify-content:space-between"><b id="cl-count">0/40 hồ sơ đã có</b><span class="toolbar"><button class="btn cta small" type="button" id="cl-pdf">⤓ Tải PDF để in, điền tay</button><button class="btn ghost small" type="button" id="cl-reset">Làm lại</button></span></div><span class="note" id="cl-msg" aria-live="polite"></span>
+        <div class="meter"><i id="cl-bar" style="width:0%"></i></div>
+      </div>
+      <div class="ck-grid"><div class="check-group g1"><h3><span class="gn">1</span>Hồ sơ nhóm lớp<em class="gc" data-g="0">0/6</em></h3><label class="check"><input type="checkbox" data-i="0" data-g="0"><span>Quyết định cho phép thành lập, hoạt động nhóm lớp</span></label><label class="check"><input type="checkbox" data-i="1" data-g="0"><span>Hồ sơ thành lập nhóm lớp</span></label><label class="check"><input type="checkbox" data-i="2" data-g="0"><span>Hợp đồng thuê hoặc giấy tờ quyền sử dụng địa điểm</span></label><label class="check"><input type="checkbox" data-i="3" data-g="0"><span>Hồ sơ chủ cơ sở: lý lịch, văn bằng, chứng chỉ</span></label><label class="check"><input type="checkbox" data-i="4" data-g="0"><span>Hồ sơ giáo viên: lý lịch, văn bằng, hợp đồng lao động</span></label><label class="check"><input type="checkbox" data-i="5" data-g="0"><span>Hồ sơ nhân viên: cô nuôi, bảo mẫu, hợp đồng lao động</span></label></div><div class="check-group g2"><h3><span class="gn">2</span>Hồ sơ quản lý<em class="gc" data-g="1">0/6</em></h3><label class="check"><input type="checkbox" data-i="6" data-g="1"><span>Danh bạ học sinh: thông tin trẻ, phụ huynh, số điện thoại</span></label><label class="check"><input type="checkbox" data-i="7" data-g="1"><span>Hồ sơ nhập học của trẻ: đơn, giấy khai sinh, sổ tiêm chủng</span></label><label class="check"><input type="checkbox" data-i="8" data-g="1"><span>Danh sách giáo viên, nhân viên</span></label><label class="check"><input type="checkbox" data-i="9" data-g="1"><span>Sổ nhật ký đón, trả trẻ có ký nhận</span></label><label class="check"><input type="checkbox" data-i="10" data-g="1"><span>Sổ điểm danh trẻ hằng ngày</span></label><label class="check"><input type="checkbox" data-i="11" data-g="1"><span>Sổ theo dõi tài sản, đồ dùng, đồ chơi</span></label></div><div class="check-group g3"><h3><span class="gn">3</span>Hồ sơ chuyên môn<em class="gc" data-g="2">0/8</em></h3><label class="check"><input type="checkbox" data-i="12" data-g="2"><span>Kế hoạch giáo dục năm học của nhóm lớp</span></label><label class="check"><input type="checkbox" data-i="13" data-g="2"><span>Kế hoạch tháng / chủ đề theo từng độ tuổi</span></label><label class="check"><input type="checkbox" data-i="14" data-g="2"><span>Kế hoạch tuần và giáo án hằng ngày</span></label><label class="check"><input type="checkbox" data-i="15" data-g="2"><span>Phiên chế lớp: số trẻ từng nhóm, độ tuổi, giáo viên phụ trách</span></label><label class="check"><input type="checkbox" data-i="16" data-g="2"><span>Chế độ sinh hoạt một ngày (thời gian biểu)</span></label><label class="check"><input type="checkbox" data-i="17" data-g="2"><span>Ngân hàng nội dung: thơ, truyện, bài hát, trò chơi</span></label><label class="check"><input type="checkbox" data-i="18" data-g="2"><span>Sổ theo dõi, đánh giá sự phát triển của trẻ</span></label><label class="check"><input type="checkbox" data-i="19" data-g="2"><span>Sổ sinh hoạt chuyên môn, dự giờ</span></label></div><div class="check-group g4"><h3><span class="gn">4</span>Hồ sơ y tế<em class="gc" data-g="3">0/7</em></h3><label class="check"><input type="checkbox" data-i="20" data-g="3"><span>Sổ theo dõi sức khỏe, biểu đồ tăng trưởng của trẻ</span></label><label class="check"><input type="checkbox" data-i="21" data-g="3"><span>Sổ khám sức khỏe định kỳ cho trẻ</span></label><label class="check"><input type="checkbox" data-i="22" data-g="3"><span>Sổ theo dõi trẻ suy dinh dưỡng, thừa cân</span></label><label class="check"><input type="checkbox" data-i="23" data-g="3"><span>Sổ theo dõi trẻ ốm, phiếu dặn thuốc của phụ huynh</span></label><label class="check"><input type="checkbox" data-i="24" data-g="3"><span>Tủ thuốc, danh mục thuốc và sổ cấp phát</span></label><label class="check"><input type="checkbox" data-i="25" data-g="3"><span>Sổ vệ sinh, khử khuẩn lớp học và đồ chơi</span></label><label class="check"><input type="checkbox" data-i="26" data-g="3"><span>Giấy khám sức khỏe định kỳ của giáo viên, nhân viên</span></label></div><div class="check-group g5"><h3><span class="gn">5</span>Hồ sơ phòng chống tai nạn thương tích<em class="gc" data-g="4">0/6</em></h3><label class="check"><input type="checkbox" data-i="27" data-g="4"><span>Kế hoạch phòng chống tai nạn thương tích năm học</span></label><label class="check"><input type="checkbox" data-i="28" data-g="4"><span>Bảng tự kiểm tra an toàn: điện, cầu thang, cửa sổ, đồ chơi</span></label><label class="check"><input type="checkbox" data-i="29" data-g="4"><span>Sổ theo dõi và xử lý tai nạn thương tích</span></label><label class="check"><input type="checkbox" data-i="30" data-g="4"><span>Túi sơ cứu và quy trình sơ cứu ban đầu</span></label><label class="check"><input type="checkbox" data-i="31" data-g="4"><span>Hồ sơ phòng cháy chữa cháy: bình chữa cháy, phương án, tập huấn</span></label><label class="check"><input type="checkbox" data-i="32" data-g="4"><span>Danh bạ khẩn cấp: y tế, cứu hỏa, phụ huynh</span></label></div><div class="check-group g6"><h3><span class="gn">6</span>Hồ sơ nuôi dưỡng<em class="gc" data-g="5">0/7</em></h3><label class="check"><input type="checkbox" data-i="33" data-g="5"><span>Thực đơn theo tuần, thay đổi theo mùa</span></label><label class="check"><input type="checkbox" data-i="34" data-g="5"><span>Bảng tính khẩu phần, năng lượng dinh dưỡng cho trẻ</span></label><label class="check"><input type="checkbox" data-i="35" data-g="5"><span>Hợp đồng thực phẩm, giấy an toàn thực phẩm của nhà cung cấp</span></label><label class="check"><input type="checkbox" data-i="36" data-g="5"><span>Sổ giao nhận thực phẩm hằng ngày</span></label><label class="check"><input type="checkbox" data-i="37" data-g="5"><span>Sổ kiểm thực 3 bước</span></label><label class="check"><input type="checkbox" data-i="38" data-g="5"><span>Sổ lưu mẫu thức ăn 24 giờ</span></label><label class="check"><input type="checkbox" data-i="39" data-g="5"><span>Hồ sơ bếp: tập huấn an toàn thực phẩm cho cô nuôi, vệ sinh dụng cụ</span></label></div></div>
+      <div class="save-bar toolbar" data-target="cl" data-title="Checklist hồ sơ nhóm lớp mầm non" data-file="ho-so-nhom-lop"></div>
+      <p class="disclaimer">Danh sách mang tính tham khảo, tổng hợp từ thực tế vận hành nhóm lớp. Yêu cầu cụ thể có thể khác nhau theo từng địa phương.</p>
+    </div>
+  </section>
+<script>
+(function(){
+  var KEY = 'rmon-os-ho-so-nhom-lop-v3', boxes = [].slice.call(document.querySelectorAll('#cl input[type=checkbox]'));
+  var saved = []; try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  boxes.forEach(function(b){ b.checked = saved.indexOf(+b.dataset.i) > -1; });
+  function upd(){
+    var on = boxes.filter(function(b){ return b.checked; });
+    document.getElementById('cl-count').textContent = on.length + '/40 hồ sơ đã có';
+    document.getElementById('cl-bar').style.width = (on.length / 40 * 100) + '%';
+    [].forEach.call(document.querySelectorAll('.gc'), function(el){ var g = +el.dataset.g, all = boxes.filter(function(b){ return +b.dataset.g === g; }), n = all.filter(function(b){ return b.checked; }).length; el.textContent = n + '/' + all.length; el.classList.toggle('done', n === all.length); });
+    try { localStorage.setItem(KEY, JSON.stringify(on.map(function(b){ return +b.dataset.i; }))); } catch (e) {}
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', upd); });
+  document.getElementById('cl-reset').addEventListener('click', function(){ boxes.forEach(function(b){ b.checked = false; }); upd(); });
+  upd();
+  /* Bản PDF A4 để in và điền tay */
+  document.getElementById('cl-pdf').addEventListener('click', function(){
+    var msg = document.getElementById('cl-msg'); msg.textContent = 'Đang tạo PDF…';
+    var C = ['#2a7f88', '#e5802f', '#7a5cc4', '#2e9e6a', '#c2456b', '#b8860b'];
+    var groups = [].map.call(document.querySelectorAll('#cl .check-group'), function(g, gi){
+      var t = g.querySelector('h3').childNodes[1].textContent;
+      var rows = [].map.call(g.querySelectorAll('.check'), function(lb){ var x = lb.querySelector('span'), no = +lb.querySelector('input').dataset.i + 1; return '<tr><td class="pb"><i></i></td><td class="pn">' + no + '</td><td class="pt">' + x.textContent + '</td><td class="pw"></td><td class="pw"></td><td class="pw"></td></tr>'; }).join('');
+      return '<div class="pg" style="--c:' + C[gi] + '"><h4><span>' + (gi + 1) + '</span>' + t + '</h4><table><thead><tr><th></th><th>#</th><th>Hồ sơ</th><th>Nơi lưu</th><th>Người phụ trách</th><th>Ghi chú</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    });
+    var notes = '<div class="cp-notes"><h4>Hồ sơ riêng theo yêu cầu địa phương</h4>' + Array(5).join('<p></p>') + '</div>';
+    var page = function(list, n){ return '<div class="cl-print"><div class="cp-head"><div><p class="cp-k">Checklist hồ sơ nhóm lớp mầm non</p><h2>40 hồ sơ cần có của nhóm lớp</h2></div><div class="cp-meta"><p>Tên nhóm lớp: ………………………………………</p><p>Ngày rà soát: ……/……/………  Người rà soát: ………………………</p></div></div>' + list.join('') + '<div class="cp-foot"><span><span class="os-web">Truy cập os.rmon.edu.vn để có thêm nhiều công cụ hữu dụng</span> · Trang ' + n + '/2 · Đánh dấu ✓ khi đã có hồ sơ</span><span class="os-mark os-logo"><img src="logo/logo.png" alt="Mầm Xanh Preschool"><b>OS</b></span></div></div>'; };
+    window.__clPages = [page(groups.slice(0, 3), 1), page(groups.slice(3), 2)];
+    var holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:-99999px;top:0';
+    document.body.appendChild(holder);
+    function shot(html){ holder.innerHTML = html; return window.html2canvas(holder.firstChild, { scale: 2, backgroundColor: '#ffffff' }); }
+    function lib(){ return window.jspdf ? Promise.resolve() : new Promise(function(ok, no){ var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+    lib().then(function(){ return document.fonts ? document.fonts.ready : 0; }).then(function(){
+      var pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+      return shot(page(groups.slice(0, 3), 1)).then(function(c1){ pdf.addImage(c1.toDataURL('image/jpeg', .93), 'JPEG', 0, 0, 210, 297);
+        return shot(page(groups.slice(3), 2)); }).then(function(c2){ pdf.addPage(); pdf.addImage(c2.toDataURL('image/jpeg', .93), 'JPEG', 0, 0, 210, 297); pdf.save('checklist-ho-so-nhom-lop.pdf'); });
+    }).then(function(){ msg.textContent = 'Đã tải PDF 2 trang A4, in ra để điền tay.'; }, function(){ msg.textContent = 'Chưa tạo được PDF, anh chị thử lại nhé.'; }).finally(function(){ holder.remove(); });
+  });
+})();
+</script>
+
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người đi cùng từ ngày đầu?</h2>
+      <p>Mầm Xanh Preschool cung cấp dịch vụ xây dựng hồ sơ thành lập và gói mở trường trọn gói: hồ sơ, setup vận hành, tuyển và đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/save.js"></script>
+
+
+<script src="js/auto-save.js"></script>
+</body>
+</html>

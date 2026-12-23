@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Mầm Xanh Preschool · Toán tư duy chuẩn bị vào lớp 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="App Mầm Xanh Preschool cho trường mầm non: chương trình Toán tư duy Mầm Xanh Preschool 5 – 6 tuổi với bài giảng trình chiếu, lời cô soạn sẵn, sách bài tập và báo cáo tiến độ. Giáo viên nào cũng dạy được.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html" aria-current="page">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <style>
+    .ap-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+    .ap-hero .shot{position:relative}
+    .ap-hero .shot img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(16,41,46,.12);background:#fff}
+    .ap-hero .shot .book{position:absolute;right:-10px;bottom:-26px;width:34%;border-radius:8px;box-shadow:0 12px 26px rgba(16,41,46,.22)}
+    .ap-tag{display:inline-block;background:var(--mint-soft);color:var(--mint-ink);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:20px;margin-right:6px}
+    .ap-loi{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+    .ap-loi article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+    .ap-loi b{display:block;font-size:2rem;color:var(--orange);line-height:1;margin-bottom:8px}
+    .ap-loi h3{font-size:1.05rem;margin:0 0 6px}
+    .ap-loi p{margin:0;color:var(--muted);font-size:.93rem}
+    .ap-ct{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+    .ap-ct article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+    .ap-ct article.co{border:2px solid var(--mint)}
+    .ap-ct h3{margin:0;font-size:1.12rem}
+    .ap-ct ul{margin:0;padding-left:18px;color:var(--muted);font-size:.93rem}
+    .ap-ct .st{align-self:flex-start;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px}
+    .ap-ct .st.on{background:var(--mint);color:#fff}
+    .ap-ct .st.sap{background:var(--orange-soft);color:var(--orange-deep)}
+    .ap-anh{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .ap-anh figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .ap-anh img{width:100%;height:auto;display:block;background:#fff}
+    .ap-anh figcaption{padding:10px 12px;font-size:.88rem;color:var(--muted)}
+    .ap-sach{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:18px;margin-top:22px;justify-content:center}
+    .ap-sach img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+    .ap-buoc{counter-reset:b;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;padding:0;list-style:none}
+    .ap-buoc li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+    .ap-buoc li::before{counter-increment:b;content:counter(b);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mint);color:#fff;font-weight:800;margin-bottom:10px}
+    .ap-buoc h3{font-size:1rem;margin:0 0 6px}
+    .ap-buoc p{margin:0;color:var(--muted);font-size:.92rem}
+    @media (max-width:860px){.ap-hero{grid-template-columns:1fr}.ap-loi,.ap-buoc{grid-template-columns:1fr 1fr}.ap-ct,.ap-anh{grid-template-columns:1fr}.ap-hero .shot .book{right:6px}}
+    @media (max-width:520px){.ap-loi,.ap-buoc{grid-template-columns:1fr}}
+  </style>
+
+  <div class="hero simple">
+    <div class="ap-hero">
+      <div class="stack">
+        <p class="eyebrow">App Mầm Xanh Preschool · Chương trình tiền tiểu học</p>
+        <h1>Toán tư duy chuẩn bị vào lớp 1, <mark>giáo viên nào cũng dạy được</mark></h1>
+        <p class="lead">Bài giảng trình chiếu có hiệu ứng, lời cô soạn sẵn, sách bài tập in cho từng bé và báo cáo tiến độ tự tổng hợp. Trường chỉ cần một máy tính hoặc tivi, giáo viên mở đúng bài là dạy được ngay.</p>
+        <p><span class="ap-tag">Trẻ 5 – 6 tuổi</span><span class="ap-tag">86 bài</span><span class="ap-tag">3 bài mỗi tuần</span></p>
+        <div class="cta-row">
+          <a class="btn cta" href="#lien-he">Nhận tư vấn và xem bài mẫu</a>
+          <a class="btn light" href="#trong-app">App có gì?</a>
+          <a class="btn light" href="https://app.os.rmon.edu.vn" rel="noopener">Trường đã có tài khoản? Vào App Mầm Xanh Preschool</a>
+        </div>
+      </div>
+      <div class="shot" aria-hidden="true">
+        <img src="img/app-cm/slide-so-6.webp" alt="" width="1200" height="675">
+        <img class="book" src="img/app-cm/sach-bia.webp" alt="" width="800" height="1115">
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <p class="eyebrow">Vì sao chủ trường chọn</p>
+    <h2>Bốn điều App Mầm Xanh Preschool mang lại cho trường</h2>
+    <div class="ap-loi">
+      <article><b>01</b><h3>Công cụ chuyên môn trên app</h3><p>Toàn bộ bài giảng, lời cô, sách bài tập và đánh giá nằm gọn trong một app. Giáo viên không phải tự soạn, tự tìm học liệu.</p></article>
+      <article><b>02</b><h3>Không phụ thuộc nhân sự</h3><p>Giáo viên mới hay giáo viên lâu năm đều dạy cùng một chuẩn. Đổi người, chất lượng lớp vẫn giữ nguyên.</p></article>
+      <article><b>03</b><h3>Chuẩn hoá đầu ra, báo cáo chuyên nghiệp</h3><p>Sau mỗi bài, cô đánh giá từng bé. App tự tổng hợp báo cáo theo lớp, theo tháng để Ban giám hiệu theo dõi.</p></article>
+      <article><b>04</b><h3>Lợi thế tuyển sinh</h3><p>Phụ huynh thấy rõ con học gì, tiến bộ ra sao qua sách bài tập và báo cáo. Đây là điểm cộng lớn khi tư vấn tuyển sinh lớp 5 – 6 tuổi.</p></article>
+    </div>
+  </section>
+
+  <section id="trong-app">
+    <p class="eyebrow">Trong app có gì</p>
+    <h2>Các chương trình tiền tiểu học</h2>
+    <div class="ap-ct">
+      <article class="co">
+        <span class="st on">Dùng ngay</span>
+        <h3>Toán tư duy Mầm Xanh Preschool · 5 – 6 tuổi</h3>
+        <ul>
+          <li>86 bài theo hành trình “Học viện Ngàn Sao” cùng bốn bạn nhỏ Ruby, Mio, Ollie, Nina.</li>
+          <li>Số và lượng, phép cộng, phép trừ, hình khối, đo lường, vị trí, xem giờ.</li>
+          <li>Thuật ngữ bám sát sách giáo khoa Toán 1 mới, giúp con vào lớp 1 tự tin.</li>
+          <li>Không cần chuẩn bị đồ dùng: trẻ giơ ngón tay, chạm đáp án, làm sách bài tập.</li>
+        </ul>
+      </article>
+      <article class="co">
+        <span class="st on">Dùng ngay</span>
+        <h3>Đánh giá trẻ và báo cáo tiến độ</h3>
+        <ul>
+          <li>Sau mỗi bài, cô đánh giá từng bé: Vượt trội, Đạt, Cần hỗ trợ, Vắng.</li>
+          <li>App tự tổng hợp báo cáo theo lớp và theo tháng.</li>
+          <li>Ban giám hiệu nắm được lớp nào, bé nào cần hỗ trợ thêm.</li>
+        </ul>
+      </article>
+      <article>
+        <span class="st sap">Sắp ra mắt</span>
+        <h3>Tiếng Việt Mầm Xanh Preschool</h3>
+        <ul><li>Làm quen âm và chữ theo cách học như Toán tư duy: trình chiếu, lời cô, sách cho trẻ.</li></ul>
+      </article>
+      <article>
+        <span class="st sap">Sắp ra mắt</span>
+        <h3>Báo cáo học tập, văn hoá trường, giáo án</h3>
+        <ul>
+          <li>Báo cáo học tập theo quý gửi phụ huynh.</li>
+          <li>Bộ văn hoá trường học, mỗi trường điều chỉnh theo trường mình.</li>
+          <li>Kế hoạch giáo dục và giáo án theo chương trình mầm non.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Xem thử bài giảng</p>
+    <h2>Mỗi bài là một câu chuyện nhỏ, mỗi bước bấm là một hiệu ứng</h2>
+    <div class="ap-anh">
+      <figure><img src="img/app-cm/slide-so-6.webp" alt="Slide bài Các số 6, 7: khung mười ô, ngón tay, chữ số và tên số" width="1200" height="675" loading="lazy"><figcaption>Số 6: lượng, chữ số và tên số trên một màn hình.</figcaption></figure>
+      <figure><img src="img/app-cm/slide-so-sanh.webp" alt="Slide bài Bé hơn, lớn hơn, bằng nhau" width="1200" height="675" loading="lazy"><figcaption>So sánh số bằng dấu &lt;, &gt;, =, cả lớp cùng làm.</figcaption></figure>
+      <figure><img src="img/app-cm/slide-dem-20.webp" alt="Slide bài Đếm trong phạm vi 20 với hai hộp kẹo mút" width="1200" height="675" loading="lazy"><figcaption>Đếm trong phạm vi 20: một chục và các đơn vị.</figcaption></figure>
+    </div>
+    <p class="note" style="margin-top:12px">Lời nhân vật hiện thành bóng nói trên màn hình hoặc trong khung “Lời cô”, mỗi cô tự chọn cách quen tay.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Sách bài tập cho trẻ</p>
+    <h2>Mỗi bài một trang, có gợi ý cho ba mẹ</h2>
+    <p class="lead" style="max-width:720px">Sách 92 trang, khổ 19 × 26,5 cm. Mỗi trang gồm Phần 1 làm tại lớp, Phần 2 luyện tập củng cố, kèm gợi ý đáp án cho cô và gợi ý cho ba mẹ đồng hành cùng con ở nhà.</p>
+    <div class="ap-sach">
+      <img src="img/app-cm/sach-bia.webp" alt="Bìa sách Toán tư duy Mầm Xanh Preschool" width="800" height="1115" loading="lazy">
+      <img src="img/app-cm/sach-bai-3.webp" alt="Trang Bài 3 trong sách Toán tư duy Mầm Xanh Preschool" width="800" height="1115" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Triển khai</p>
+    <h2>Bốn bước để trường bắt đầu</h2>
+    <ol class="ap-buoc">
+      <li><h3>Trao đổi với Mầm Xanh Preschool</h3><p>Nhắn Zalo số lớp, số trẻ 5 – 6 tuổi. Mầm Xanh Preschool gửi bài mẫu và báo giá theo quy mô trường.</p></li>
+      <li><h3>Mở tài khoản trường</h3><p>Mầm Xanh Preschool mở tài khoản riêng cho trường, Ban giám hiệu thêm lớp, giáo viên và danh sách trẻ.</p></li>
+      <li><h3>Hướng dẫn giáo viên</h3><p>Mầm Xanh Preschool hướng dẫn cách mở bài, dẫn chuyện, đánh giá trẻ. Giáo viên dạy được ngay từ tuần đầu.</p></li>
+      <li><h3>Dạy và theo dõi</h3><p>Cô dạy trên máy tính hoặc tivi, trẻ làm sách bài tập, Ban giám hiệu xem báo cáo trên app.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="eyebrow">Câu hỏi thường gặp</p>
+    <h2>Trước khi anh chị quyết định</h2>
+    <div class="faq">
+      <details><summary>Giáo viên không giỏi Toán có dạy được không?</summary><p>Được. Giáo viên chỉ cần có năng lực thu hút sự chú ý của trẻ và năng lực quản lý lớp học. Logic, tư duy Toán, tính năng tự sửa lỗi và kiểm duyệt đầu ra đã được chương trình soạn sẵn. Giáo viên được đào tạo để hiểu và triển khai hiệu quả.</p></details>
+      <details><summary>Trường cần chuẩn bị thiết bị gì?</summary><p>Một máy tính hoặc tivi có kết nối mạng trong lớp. Không cần mua thêm giáo cụ cho chương trình.</p></details>
+      <details><summary>Trường không theo Montessori có dùng được không?</summary><p>Được. Chương trình Toán tư duy Mầm Xanh Preschool dạy theo kiến thức chuẩn bị vào lớp 1, dùng cho mọi trường mầm non có lớp 5 – 6 tuổi.</p></details>
+      <details><summary>Dữ liệu của trường có được bảo mật không?</summary><p>Mỗi trường có tài khoản riêng, chỉ thấy lớp, giáo viên và trẻ của trường mình. Bài giảng xem trực tiếp trên app, không tải về.</p></details>
+      <details><summary>Sách bài tập cho trẻ lấy ở đâu?</summary><p>Mầm Xanh Preschool tư vấn phương án sách in cho trường theo số trẻ khi trao đổi báo giá.</p></details>
+    </div>
+  </section>
+
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Nhận bài mẫu và báo giá cho trường</h2>
+      <p>Nhắn Zalo chữ <b>TOÁN TƯ DUY</b> kèm tên trường, số lớp và số trẻ 5 – 6 tuổi. Mầm Xanh Preschool gửi bài mẫu và báo giá theo quy mô trường.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+
+<script src="js/auto-save.js"></script>
+</body>
+</html>

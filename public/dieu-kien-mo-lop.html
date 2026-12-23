@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiểm tra điều kiện mở lớp · Mầm Xanh Preschool</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kiểm tra nhanh sĩ số, số giáo viên, diện tích phòng, vệ sinh, sân chơi, bếp của nhóm lớp mầm non theo quy định mới nhất (Thông tư 51/2026).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.dk-lop{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.dk-row{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface)}
+.dk-row-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.9rem}
+.dk-x{border:0;background:none;font-size:1.4rem;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+.dk-f{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px}
+.dk-f label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;font-weight:600;color:var(--muted);min-width:0}
+.dk-f input,.dk-f select{font:inherit;font-size:.95rem;font-weight:500;color:var(--ink);padding:8px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);min-width:0;width:100%;box-sizing:border-box}
+.dk-chung{grid-template-columns:repeat(5,1fr);align-items:end}
+.dk-chk{flex-direction:row!important;align-items:center;gap:6px!important;font-size:.88rem!important;color:var(--ink)!important;padding-bottom:10px}
+.dk-chk input{width:auto}
+#dk h3{margin:14px 0 8px;font-size:1rem}
+#dk-loai{margin-bottom:4px}
+.is-tr .dl-only{display:none!important}
+.is-tr .dk-f{grid-template-columns:2fr 1fr 1fr}
+.dk-sum{margin:0;font-size:.92rem}
+.dk-l{margin:0;padding-left:20px;font-size:.88rem;display:flex;flex-direction:column;gap:4px}
+.dk-l.bad li::marker{content:"✗  ";color:#c0392b}
+.dk-l.wa li::marker{content:"!  ";color:var(--orange-deep);font-weight:800}
+.dk-l.ok li::marker{content:"✓  ";color:var(--mint-ink)}
+.dk-ok summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--mint-ink)}
+.dk-ok ul{margin-top:6px}
+@media (max-width:620px){
+  .dk-f{grid-template-columns:repeat(4,1fr);gap:6px}
+  .dk-f .dk-w{grid-column:1/-1}
+  .dk-f input{padding:7px 6px}
+  .dk-f label{font-size:.72rem}
+  .is-tr .dk-f{grid-template-columns:repeat(2,1fr)}
+  .dk-row{padding:8px 10px}
+  .dk-chung{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Mở trường</p>
+      <h1>Kiểm tra điều kiện mở lớp</h1>
+      <p class="lead">Nhập số trẻ, số cô, diện tích: biết ngay đạt hay chưa theo quy định mới nhất.</p>
+    </div>
+  </div>
+  <section class="tool-section">
+    <form class="tool" id="dk" onsubmit="return false">
+      <div class="mau-pick" id="dk-loai"><button type="button" data-l="dl">Cơ sở mầm non độc lập</button><button type="button" data-l="tr">Trường mầm non</button></div>
+      <h3>Nhóm, lớp</h3>
+      <div id="dk-lop" class="dk-lop"></div>
+      <button class="btn light small" type="button" id="dk-them">+ Thêm nhóm/lớp</button>
+      <div class="dl-only">
+        <h3>Khu chung</h3>
+        <div class="dk-f dk-chung">
+          <label>Chỗ chơi trong nhà (m²)<input id="dk-choi" type="number" min="0" step="0.5" inputmode="decimal"></label>
+          <label>Sân chơi ngoài trời (m²)<input id="dk-san" type="number" min="0" step="0.5" inputmode="decimal"></label>
+          <label>Số tầng nhà<input id="dk-tang" type="number" min="1" inputmode="numeric"></label>
+          <label class="dk-chk"><input id="dk-bep" type="checkbox"> Có nấu ăn cho trẻ</label>
+          <label>Bếp (m²)<input id="dk-bepDt" type="number" min="0" step="0.5" inputmode="decimal"></label>
+        </div>
+      </div>
+      <div id="out" class="result" aria-live="polite"></div>
+      <div class="save-bar toolbar" data-target="dk" data-text-target="out" data-title="Kiểm tra điều kiện mở nhóm, lớp mầm non" data-file="dieu-kien-mo-lop"></div>
+      <p class="disclaimer">Căn cứ: Thông tư 49/2021/TT-BGDĐT sửa đổi bởi Thông tư 51/2026/TT-BGDĐT (hiệu lực 15/8/2026) cho cơ sở độc lập; Điều lệ trường mầm non (Thông tư 52/2020/TT-BGDĐT, văn bản hợp nhất 2026) cho trường. Công cụ kiểm tra nhanh các tiêu chí đo được, hồ sơ cấp phép còn yêu cầu về giáo viên, an toàn, phòng cháy và giấy tờ khác.</p>
+    </form>
+  </section>
+
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Chuẩn bị mở trường, mở lớp?</h2>
+      <p>Mầm Xanh Preschool làm trọn hồ sơ thành lập, rà điều kiện cơ sở vật chất và đồng hành tới ngày đón em bé đầu tiên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/save.js"></script>
+<script src="js/dieu-kien-mo-lop.js"></script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

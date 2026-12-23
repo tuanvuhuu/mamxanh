@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bộ Trang Trí Lớp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Bộ trang trí lớp mầm non mang logo trường: nhãn tên bé có hình riêng, bảng tên cửa lớp, bảng điểm danh, sinh nhật của lớp, nội quy bằng hình, thời gian biểu bằng tranh. 6 chủ đề, 5 bảng màu, in A4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<style id="tt-css">
+/* ===== Bảng điều khiển ===== */
+.tt-ed{grid-template-columns:minmax(300px,400px) 1fr}
+.tt-l{font-weight:600;font-size:.88rem;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tt-l small,.ed-sep small{font-weight:500;color:var(--muted);font-size:.76rem;text-transform:none;letter-spacing:0}
+.tt-types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tt-types button{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:5px 5px 7px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font:700 .74rem/1.2 var(--body);color:var(--ink);text-align:center;min-width:0}
+.tt-types button small{display:block;font-weight:500;font-size:.66rem;color:var(--muted)}
+.tt-types button[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-soft);color:var(--mint-ink)}
+.tt-thv{display:flex;align-items:center;justify-content:center;height:96px;border-radius:7px;background:var(--bg);overflow:hidden;pointer-events:none}
+.tt-thb{position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(16,41,46,.2);border-radius:3px}
+.tt-thb .poster{position:absolute;left:0;top:0;transform-origin:0 0}
+.tt-pal{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tt-pal button{width:38px;height:38px;border-radius:50%;padding:3px;border:2px solid transparent;background:none;cursor:pointer}
+.tt-pal button i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.tt-pal button[aria-pressed="true"]{border-color:var(--mint-ink)}
+.tt-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tt-form .full{grid-column:1 / -1}
+.tt-form textarea{resize:vertical;min-height:150px;font-size:.88rem;line-height:1.5}
+.tt-form .field>small{line-height:1.4}
+.tt-extra{display:flex;flex-direction:column;gap:8px}
+.tt-extra[hidden]{display:none}
+.tt-rows{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center}
+.tt-rows input{font:inherit;font-size:.86rem;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box;min-width:0}
+.tt-rows .tt-n{font:700 .78rem var(--body);color:var(--muted);width:20px;text-align:center}
+.tt-rows.gio{grid-template-columns:118px 1fr}
+.tt-reset{align-self:flex-start;font:600 .8rem var(--body);background:none;border:0;color:var(--mint-ink);cursor:pointer;padding:0;text-decoration:underline}
+.tt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.tt-pager{display:flex;align-items:center;gap:8px;font:600 .84rem var(--body);color:var(--muted)}
+.tt-pager[hidden]{display:none}
+.tt-pager button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.1rem/1 var(--body);cursor:pointer}
+.tt-pager button:disabled{opacity:.35;cursor:default}
+.tt-stage{display:flex;justify-content:center}
+.tt-stage .ly-wrap{flex:none}
+@media (max-width:900px){.tt-ed{grid-template-columns:1fr}.tt-types{grid-template-columns:repeat(3,1fr)}.tt-thv{height:80px}}
+
+/* ===== Trang in ===== */
+.poster.tt{padding:0;display:block;gap:0;font-family:"Lora",Georgia,serif;color:var(--ink);background:var(--bg);overflow:hidden}
+.poster.tt::before,.poster.tt::after{display:none}
+.poster.tt>*{position:absolute;z-index:1}
+.poster.tt .tt-bg{inset:0;z-index:0;line-height:0}
+.poster.tt .tt-bg svg{display:block}
+.tt p{margin:0}
+.tt-hd{left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.tt-hd .tt-logo{display:block;line-height:0}
+.tt-hd .tt-logo img{height:76px;width:auto;max-width:260px;object-fit:contain;display:block}
+.tt-sch{font:700 20px/1.3 "Be Vietnam Pro",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sub)}
+.tt-k{font:700 52px/1.15 "Dancing Script","Lora",cursive;color:var(--a)}
+.tt-t{font-weight:700;font-size:84px;line-height:1.08;color:var(--ink);letter-spacing:-.005em;white-space:nowrap}
+.tt-s{font:italic 500 28px/1.35 "Lora",serif;color:var(--sub)}
+.tt-orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--a)}
+.tt-orn i{display:block;width:90px;height:2px;border-radius:2px;background:currentColor;opacity:.45}
+.tt-orn b{display:block;width:12px;height:12px;border-radius:50%;background:var(--b)}
+.tt-foot{left:0;right:0;bottom:22px;text-align:center;font:600 17px "Be Vietnam Pro",sans-serif;letter-spacing:.08em;color:var(--sub);opacity:.85}
+
+/* nhãn tên */
+.tt-lbs{left:66px;right:66px;top:236px;bottom:74px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,1fr);gap:22px 26px}
+.tt-lb{position:relative;min-width:0;border:3px dashed var(--cut);border-radius:30px;padding:9px;background:rgba(255,255,255,.55)}
+.tt-lb-in{height:100%;box-sizing:border-box;border-radius:22px;background:#fff;display:flex;align-items:center;gap:18px;padding:0 22px 0 14px;box-shadow:0 3px 0 var(--t2)}
+.tt-lb-ic{flex:none;width:168px;height:168px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0,var(--t) 70%);display:grid;place-items:center}
+.tt-lb-ic svg{width:146px;height:146px;display:block}
+.tt-lb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:center;height:100%}
+.tt-lb-n{font-weight:700;font-size:44px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;max-height:120px}
+.tt-lb-c{font:600 21px "Be Vietnam Pro",sans-serif;color:var(--a);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.tt-lb-c b{display:block;width:10px;height:10px;border-radius:50%;background:var(--b)}
+.tt-blank{display:block;height:56px;border-bottom:3px dotted var(--cut);margin-right:6px}
+.tt-cut{top:196px;left:0;right:0;text-align:center;font:600 18px "Be Vietnam Pro",sans-serif;color:var(--sub);opacity:.8}
+
+/* bảng cửa lớp */
+.tt-door{left:330px;right:330px;top:150px;bottom:236px;border-radius:48px;background:rgba(255,255,255,.88);box-shadow:0 10px 40px rgba(60,40,20,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px 50px}
+.tt-door::before{content:"";position:absolute;inset:16px;border:3px dashed var(--a2);border-radius:36px;pointer-events:none}
+.tt-door .tt-logo img{height:104px;width:auto;max-width:300px;object-fit:contain;display:block}
+.tt-door .tt-k{font-size:62px}
+.tt-door .tt-big{font-weight:700;font-size:190px;line-height:1.02;color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;letter-spacing:-.01em}
+.tt-door .tt-gv{font:700 20px "Be Vietnam Pro",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--a);margin-top:6px}
+.tt-door .tt-co{font:italic 500 42px/1.25 "Lora",serif;color:var(--sub);max-width:100%;white-space:nowrap;overflow:hidden}
+
+/* bảng điểm danh */
+.tt-att{left:80px;right:80px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 0 0 3px var(--a2),0 8px 26px rgba(60,40,20,.06)}
+.tt-att table{width:100%;border-collapse:collapse;table-layout:fixed}
+.tt-att th{background:var(--a);color:#fff;font:700 24px "Be Vietnam Pro",sans-serif;height:66px;letter-spacing:.02em}
+.tt-att th.nm{text-align:left;padding-left:12px}
+.tt-att td{border-top:1.5px solid var(--a2);text-align:center;vertical-align:middle;padding:0}
+.tt-att tr:nth-child(even) td{background:var(--soft)}
+.tt-att td.ic svg{width:var(--ics);height:var(--ics);display:block;margin:auto}
+.tt-att td.nm{text-align:left;padding:0 10px 0 12px;font-weight:600;font-size:var(--fs);white-space:nowrap;overflow:hidden;text-overflow:clip}
+.tt-att td.nm span{display:block;overflow:hidden}
+.tt-att td.st i{display:inline-block;width:var(--ss);height:var(--ss);border-radius:50%;border:2.5px dashed var(--ring);background:rgba(255,255,255,.7);vertical-align:middle}
+.tt-att td.st+td.st{border-left:1.5px solid var(--a2)}
+.tt-att td.st{border-left:1.5px solid var(--a2)}
+.tt-week{left:0;right:0;display:flex;justify-content:center;gap:60px;font:600 28px "Be Vietnam Pro",sans-serif;color:var(--sub)}
+.tt-week span{display:inline-block;min-width:180px;border-bottom:2.5px dotted var(--a2);margin-left:8px}
+.tt-note{left:0;right:0;text-align:center;font:italic 500 23px "Lora",serif;color:var(--sub)}
+
+/* sinh nhật */
+.tt-bd{left:110px;right:110px;top:330px;bottom:150px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:22px 20px}
+.tt-mo{position:relative;border-radius:26px;background:#fff;box-shadow:0 0 0 3px var(--t),0 6px 18px rgba(60,40,20,.06);display:flex;flex-direction:column;padding:14px 16px 16px;min-height:0}
+.tt-mo-h{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2.5px dotted var(--t)}
+.tt-mo-h .bl{flex:none;width:40px;height:60px}
+.tt-mo-h b{font-weight:700;font-size:34px;color:var(--ink);white-space:nowrap}
+.tt-mo ul{list-style:none;margin:10px 0 0;padding:0;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.3em;font-size:23px}
+.tt-mo li{display:flex;align-items:baseline;gap:.4em;line-height:1.2;font-weight:600;color:var(--ink);white-space:nowrap}
+.tt-mo li em{flex:none;font:700 .8em "Be Vietnam Pro",sans-serif;font-style:normal;color:#fff;background:var(--tc);border-radius:999px;padding:.12em .5em;min-width:1.4em;text-align:center}
+.tt-mo li.bl{height:1.25em;border-bottom:2px dotted var(--t)}
+
+/* nội quy */
+.tt-rules{left:84px;right:84px;top:470px;bottom:196px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:28px 30px}
+.tt-ru{position:relative;border-radius:34px;background:#fff;box-shadow:0 0 0 3px var(--t),0 8px 22px rgba(60,40,20,.06);display:flex;flex-direction:column;align-items:center;padding:16px 20px 20px;text-align:center;min-height:0}
+.tt-ru .art{flex:1;min-height:0;width:100%;border-radius:24px;background:radial-gradient(ellipse at 50% 60%,var(--t) 0,rgba(255,255,255,0) 72%)}
+.tt-ru .art svg{display:block}
+.tt-ru h4{margin:6px 0 0;font-family:"Lora",Georgia,serif;font-weight:700;font-size:38px;line-height:1.15;color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden}
+.tt-ru p{font:italic 500 23px "Lora",serif;color:var(--sub);margin-top:4px;white-space:nowrap;max-width:100%;overflow:hidden}
+.tt-ru .no{position:absolute;left:18px;top:16px;width:52px;height:52px;border-radius:50%;background:var(--tc);color:#fff;font:700 28px/52px "Be Vietnam Pro",sans-serif;text-align:center}
+
+/* thời gian biểu */
+.tt-day{left:110px;right:110px;top:460px;bottom:190px;display:flex;flex-direction:column;justify-content:space-between}
+.tt-day::before{content:"";position:absolute;left:331px;top:50px;bottom:50px;border-left:4px dashed var(--a2)}
+.tt-dr{position:relative;display:flex;align-items:center;gap:26px;height:122px}
+.tt-dr .tm{flex:none;width:262px;box-sizing:border-box;text-align:center;font:700 29px "Be Vietnam Pro",sans-serif;color:#fff;background:var(--tc);border-radius:999px;padding:12px 8px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.tt-dr .ic{flex:none;width:118px;height:118px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--t);overflow:hidden}
+.tt-dr .ic svg{display:block}
+.tt-dr .lb{flex:1;min-width:0;height:96px;display:flex;align-items:center;padding:0 30px;border-radius:26px;background:rgba(255,255,255,.85);box-shadow:0 0 0 2.5px var(--t);font-weight:700;font-size:42px;color:var(--ink);white-space:nowrap;overflow:hidden}
+</style>
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Giáo viên</p>
+      <h1>Bộ trang trí lớp cho giáo viên mầm non</h1>
+      <p class="lead">Nhập tên lớp, tên cô và danh sách bé một lần, có ngay 6 loại ấn phẩm in A4: nhãn tên bé có hình riêng, bảng tên cửa lớp, bảng điểm danh, sinh nhật của lớp, nội quy bằng hình, thời gian biểu bằng tranh. 6 chủ đề, 5 bảng màu, mang logo trường.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/trang-tri-lop">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool editor tt-ed" id="mau-tool">
+      <div class="ed-side">
+        <div><p class="tt-l">Loại ấn phẩm <small>bấm để xem</small></p><div class="tt-types" id="tt-types"></div></div>
+        <div><p class="tt-l">Chủ đề hình</p><div class="mau-pick" id="tt-th"></div></div>
+        <div><p class="tt-l">Bảng màu <small id="tt-pal-n"></small></p><div class="tt-pal" id="tt-pal"></div></div>
+        <p class="ed-sep">Thông tin lớp</p>
+        <div class="tt-form">
+          <div class="field"><label for="tt-lop">Tên lớp</label><input id="tt-lop" maxlength="40" placeholder="Lớp Chồi 2"></div>
+          <div class="field"><label for="tt-co">Tên cô</label><input id="tt-co" maxlength="90" placeholder="Cô Nguyễn Thu Hà, cô Lê Mai Anh"></div>
+          <div class="field full"><label for="tt-ds">Danh sách bé <small id="tt-ds-n"></small></label><textarea id="tt-ds" rows="9" spellcheck="false"></textarea><small>Mỗi dòng một bé. Thêm ngày sinh sau dấu gạch để xếp vào bảng sinh nhật: <i>Nguyễn Minh An - 12/03/2022</i></small></div>
+        </div>
+        <div class="tt-extra" id="tt-x-nq" hidden>
+          <p class="ed-sep">Nội quy lớp</p>
+          <div class="tt-rows" id="tt-nq"></div>
+        </div>
+        <div class="tt-extra" id="tt-x-tgb" hidden>
+          <p class="ed-sep">Giờ trong ngày <small>sửa theo lịch của lớp</small></p>
+          <div class="tt-rows" id="tt-gio"></div>
+          <button class="tt-reset" type="button" id="tt-gio-reset">Về giờ mẫu</button>
+        </div>
+        <p class="ed-sep">Thông tin trường (in trên mọi trang)</p>
+        <div id="mau-profile"></div>
+      </div>
+      <div class="ed-main">
+        <div class="tt-top"><p class="ly-tip" id="tt-tip"></p><div class="tt-pager" id="tt-pager" hidden><button type="button" id="tt-prev" aria-label="Trang trước">‹</button><span id="tt-pg-n"></span><button type="button" id="tt-next" aria-label="Trang sau">›</button></div></div>
+        <div class="tt-stage" id="tt-stage"><div class="ly-wrap" id="ly-wrap"><div class="poster tt" id="poster"></div></div></div>
+        <div class="toolbar ly-bar">
+          <button class="btn" type="button" id="b-pdf">Tải PDF loại này</button>
+          <button class="btn cta" type="button" id="b-all">Tải cả bộ 6 loại (PDF)</button>
+          <button class="btn ghost" type="button" id="b-png">Tải ảnh trang này</button>
+          <span class="note" id="ly-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/trang-tri-lop-art.js"></script>
+<script src="js/trang-tri-lop.js"></script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

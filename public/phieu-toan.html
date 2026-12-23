@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phiếu Luyện Toán · Bộ Thẻ Toán</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="11 phiếu toán cho trẻ 4 – 6 tuổi: đếm, so sánh nhiều ít, nối 1 – 1, hình học, quy luật, định hướng không gian. Hình màu sinh động, tên bé, logo trường, tải PDF cả bộ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/phieu-bai-tap.css">
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · 99.000đ</p>
+      <h1>Phiếu luyện toán</h1>
+      <p class="lead">11 phiếu toán nhiều màu: đếm, so sánh, hình học, quy luật, vị trí. Chọn độ tuổi, có tên bé, logo trường, in cả bộ bằng PDF.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/phieu-toan">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool pb-ed" id="mau-tool">
+      <div class="pb-side">
+        <div class="pb-o1 stack" style="gap:10px">
+          <div class="pb-toan" id="pb-toan" role="group" aria-label="Chọn phiếu toán"></div>
+        </div>
+        <div class="pb-o3 pb-f">
+          <div class="field"><label for="pb-ten">Tên bé <small>(để trống: in dòng chấm)</small></label><input id="pb-ten" type="text" maxlength="30" placeholder="Nguyễn Minh An"></div>
+          <div class="field"><label for="pb-lop">Lớp</label><input id="pb-lop" type="text" maxlength="20" placeholder="Lá 1"></div>
+          <div class="field"><label for="pb-ngay">Ngày</label><input id="pb-ngay" type="text" maxlength="20" placeholder="để trống"></div>
+          <div class="field"><label for="pb-tuoi">Độ tuổi</label><select id="pb-tuoi"><option value="4">4 – 5 tuổi</option><option value="5">5 – 6 tuổi</option></select></div>
+        </div>
+        <div class="pb-o4 stack" style="gap:12px">
+          <div id="lic"></div>
+          <div id="mau-profile"></div>
+        </div>
+      </div>
+      <div class="pb-main">
+        <p class="pb-cur" id="pb-cur"></p>
+        <div class="pb-wrap"><div class="ly-wrap" id="ly-wrap"><div class="poster pb" id="poster"></div></div></div>
+        <div class="toolbar ly-bar">
+          <button class="btn" type="button" id="b-one">Tải phiếu này (PDF)</button>
+          <button class="btn ghost" type="button" id="b-all">Tải cả bộ (PDF)</button>
+          <button class="btn light" type="button" id="b-new">Đổi đề khác</button>
+          <span class="note" id="ly-msg" aria-live="polite"></span>
+        </div>
+        <p class="disclaimer">Theo Chương trình GDMN thí điểm 2026 – 2027 (QĐ 388/QĐ-BGDĐT): bé làm quen biểu tượng toán qua đếm, nối, khoanh, tô màu; không làm toán viết.</p>
+      </div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Cần bộ phiếu riêng theo chương trình của trường?</h2>
+      <p>Nhắn Zalo cho Mầm Xanh Preschool: làm phiếu toán theo chủ đề tháng, hoặc sách bài tập in sẵn mang logo trường.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/the-hinh-art.js"></script>
+<script src="js/phieu-bai-tap-art.js"></script>
+<script src="js/phieu-bai-tap-data.js"></script>
+<script src="js/phieu-bai-tap-ve.js"></script>
+<script>PBV('toan', 'the-toan', 'Bộ Thẻ Toán', ['phieu-toan', 'phieu-bai-tap'], '99.000đ');</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

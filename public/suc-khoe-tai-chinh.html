@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khám Sức Khỏe Tài Chính Trường</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Trả lời 10 câu hỏi để biết sức khỏe tài chính của trường mầm non, có kết quả và gợi ý ngay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Tài chính</p>
+      <h1>Khám sức khỏe tài chính trường mầm non trong 2 phút</h1>
+      <p class="lead">Trả lời 10 câu hỏi. Kết quả và gợi ý cải thiện hiện ngay bên dưới, không cần để lại thông tin.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/suc-khoe-tai-chinh">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="tool-section">
+    <form class="tool qz" id="quiz" onsubmit="return false">
+      <fieldset class="q"><legend><span class="num">01</span>Tiền học phí phụ huynh đóng trước (quý, năm) có được tách riêng khỏi tiền chi tiêu hằng tháng không?</legend><div class="opts"><label class="opt"><input type="radio" name="q0" value="2"><span>Luôn tách riêng</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Thỉnh thoảng</span></label><label class="opt"><input type="radio" name="q0" value="0"><span>Không tách</span></label></div></fieldset><fieldset class="q"><legend><span class="num">02</span>Hôm nay anh chị có biết chính xác trường đang giữ hộ phụ huynh bao nhiêu tiền không?</legend><div class="opts"><label class="opt"><input type="radio" name="q1" value="2"><span>Biết chính xác</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Biết áng chừng</span></label><label class="opt"><input type="radio" name="q1" value="0"><span>Không biết</span></label></div></fieldset><fieldset class="q"><legend><span class="num">03</span>Quỹ dự phòng của trường đủ trả lương và tiền thuê trong bao lâu nếu không thu được đồng nào?</legend><div class="opts"><label class="opt"><input type="radio" name="q2" value="2"><span>Từ 3 tháng trở lên</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>1–2 tháng</span></label><label class="opt"><input type="radio" name="q2" value="0"><span>Chưa có quỹ dự phòng</span></label></div></fieldset><fieldset class="q"><legend><span class="num">04</span>Tổng lương và bảo hiểm của đội ngũ chiếm bao nhiêu phần trăm học phí thu được mỗi tháng?</legend><div class="opts"><label class="opt"><input type="radio" name="q3" value="2"><span>Dưới 50%</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>50–65%</span></label><label class="opt"><input type="radio" name="q3" value="0"><span>Trên 65% hoặc không rõ</span></label></div></fieldset><fieldset class="q"><legend><span class="num">05</span>Trường có lập dự toán thu chi cho từng tháng trước khi tháng đó bắt đầu không?</legend><div class="opts"><label class="opt"><input type="radio" name="q4" value="2"><span>Có, tháng nào cũng lập</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>Thỉnh thoảng</span></label><label class="opt"><input type="radio" name="q4" value="0"><span>Không lập</span></label></div></fieldset><fieldset class="q"><legend><span class="num">06</span>Sổ thu chi có được đối chiếu với số dư tài khoản ngân hàng mỗi tháng không?</legend><div class="opts"><label class="opt"><input type="radio" name="q5" value="2"><span>Có, mỗi tháng</span></label><label class="opt"><input type="radio" name="q5" value="1"><span>Vài tháng một lần</span></label><label class="opt"><input type="radio" name="q5" value="0"><span>Không đối chiếu</span></label></div></fieldset><fieldset class="q"><legend><span class="num">07</span>Tiền của trường và tiền cá nhân của chủ trường có tách riêng không?</legend><div class="opts"><label class="opt"><input type="radio" name="q6" value="2"><span>Tách riêng hoàn toàn</span></label><label class="opt"><input type="radio" name="q6" value="1"><span>Đôi khi dùng lẫn</span></label><label class="opt"><input type="radio" name="q6" value="0"><span>Dùng chung</span></label></div></fieldset><fieldset class="q"><legend><span class="num">08</span>Trường có quy định hoàn phí, bảo lưu bằng văn bản và phụ huynh đã ký xác nhận không?</legend><div class="opts"><label class="opt"><input type="radio" name="q7" value="2"><span>Có văn bản, đã ký</span></label><label class="opt"><input type="radio" name="q7" value="1"><span>Có nhưng chỉ nói miệng</span></label><label class="opt"><input type="radio" name="q7" value="0"><span>Chưa có</span></label></div></fieldset><fieldset class="q"><legend><span class="num">09</span>Số trẻ hiện tại so với sức chứa tối đa của trường là bao nhiêu?</legend><div class="opts"><label class="opt"><input type="radio" name="q8" value="2"><span>Trên 80%</span></label><label class="opt"><input type="radio" name="q8" value="1"><span>60–80%</span></label><label class="opt"><input type="radio" name="q8" value="0"><span>Dưới 60%</span></label></div></fieldset><fieldset class="q"><legend><span class="num">10</span>Khi phụ huynh đóng học phí chậm, trường có quy trình nhắc và thu rõ ràng không?</legend><div class="opts"><label class="opt"><input type="radio" name="q9" value="2"><span>Có quy trình rõ</span></label><label class="opt"><input type="radio" name="q9" value="1"><span>Nhắc khi nhớ ra</span></label><label class="opt"><input type="radio" name="q9" value="0"><span>Chưa có</span></label></div></fieldset>
+      <div class="qz-top"><span class="note" id="progress">Đã trả lời 0/10 câu</span><div class="qz-bar"><i id="qz-fill"></i></div><span class="qz-legend"><i class="g"></i>Tốt <i class="y"></i>Tạm <i class="r"></i>Cần sửa</span></div>
+      <div id="out" hidden></div>
+      <div class="save-bar toolbar" data-target="out" data-title="Khám sức khỏe tài chính mầm non" data-file="suc-khoe-tai-chinh"></div>
+      <p class="disclaimer">Các mốc tỷ lệ trong bài chỉ để tham khảo. Mỗi trường cần điều chỉnh tỷ lệ cho phù hợp với cơ cấu, địa phương và phân khúc của mình.</p>
+    </form>
+  </section>
+<script>
+(function(){
+  var tips = ["Tách tiền học phí đóng trước sang một tài khoản hoặc một hũ riêng. Mỗi tháng chỉ chuyển sang phần chi tiêu đúng số tiền của tháng đó.", "Lập bảng theo dõi từng trẻ: đã đóng đến tháng nào, còn bao nhiêu tháng chưa học. Tổng số đó là tiền giữ hộ.", "Mỗi tháng trích một phần cố định vào quỹ dự phòng cho tới khi đủ ít nhất 3 tháng lương và tiền thuê.", "Tính lại tỷ lệ lương trên doanh thu mỗi tháng. Tỷ lệ cao kéo dài thường đến từ sĩ số thấp hoặc học phí chưa phù hợp.", "Đầu mỗi tháng ghi ra các khoản thu dự kiến và các khoản chi lớn, cuối tháng so lại với thực tế.", "Cuối tháng đối chiếu số dư trên sổ với số dư ngân hàng. Lệch bao nhiêu thì tìm cho ra lý do ngay tháng đó.", "Mở tài khoản riêng cho trường. Chủ trường nhận lương hoặc lợi nhuận theo kỳ, không rút tiền trường tùy lúc.", "Viết quy định hoàn phí, bảo lưu, thôi học thành văn bản và cho phụ huynh ký khi nhập học.", "Sĩ số dưới 60% thường khó có lãi. Ưu tiên tuyển sinh trước khi tăng chi phí.", "Định ngày nhắc cố định (ví dụ ngày 3 và ngày 6 hằng tháng) với mẫu tin nhắn lịch sự, ghi rõ hạn đóng."];
+  var form = document.getElementById('quiz'), out = document.getElementById('out'), prog = document.getElementById('progress');
+  function run(){
+    var score = 0, done = 0, weak = [];
+    for (var i = 0; i < 10; i++) {
+      var c = form.querySelector('input[name="q' + i + '"]:checked');
+      if (c) { done++; score += +c.value; if (+c.value < 2) weak.push(tips[i]); }
+    }
+    prog.textContent = 'Đã trả lời ' + done + '/10 câu'; var fl = document.getElementById('qz-fill'); if (fl) fl.style.width = (done * 10) + '%';
+    if (done < 10) { out.hidden = true; return; }
+    var level, cls, msg;
+    if (score >= 16) { level = 'Khỏe mạnh'; cls = 'result'; msg = 'Tài chính của trường đang được quản lý tốt. Giữ nhịp này và rà lại mỗi quý.'; }
+    else if (score >= 10) { level = 'Cần chú ý'; cls = 'result warn'; msg = 'Trường đang chạy được nhưng có vài lỗ hổng có thể gây thiếu tiền vào những tháng cao điểm chi.'; }
+    else { level = 'Cần xử lý ngay'; cls = 'result warn'; msg = 'Trường có nguy cơ đang tiêu trước tiền học phí giữ hộ. Nên sắp xếp lại dòng tiền càng sớm càng tốt.'; }
+    var pct = score * 5;
+    out.className = cls; out.hidden = false;
+    out.innerHTML = '<p class="eyebrow">Kết quả</p><p class="big">' + score + '/20 · ' + level + '</p>' +
+      '<div class="meter' + (score < 16 ? ' warn' : '') + '"><i style="width:' + pct + '%"></i></div><p>' + msg + '</p>' +
+      (weak.length ? '<h3>Việc nên làm ngay</h3><ul>' + weak.map(function(t){return '<li>' + t + '</li>';}).join('') + '</ul>' : '') +
+      '<div class="toolbar"><a class="btn" href="index.html#bo-cong-cu">Xem gói Ngũ hành tài chính</a><a class="btn ghost" href="hoa-von.html">Tính hòa vốn</a></div>';
+  }
+  form.addEventListener('change', run);
+})();
+</script>
+
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Anh chị muốn Mầm Xanh Preschool tư vấn kỹ hơn về tài chính trường mình?</h2>
+      <p>Gửi kết quả bài kiểm tra qua Zalo, Mầm Xanh Preschool tư vấn cách sắp xếp dòng tiền và gói Ngũ hành tài chính phù hợp với quy mô trường.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/save.js"></script>
+
+
+<script src="js/auto-save.js"></script>
+</body>
+</html>

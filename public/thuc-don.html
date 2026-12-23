@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thực Đơn Tuần Mầm Non</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mẫu thực đơn tuần cho trường mầm non, có gợi ý sẵn món ăn, mang logo trường để gửi phụ huynh hoặc in dán bảng tin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Quản lý</p>
+      <h1>Thực đơn tuần mang logo trường</h1>
+      <p class="lead">Có sẵn hai thực đơn gợi ý cân đối. Bấm vào ô để thêm, sửa món, tải về là có thực đơn đẹp gửi phụ huynh mỗi tuần.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/thuc-don">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool" id="mau-tool">
+      <div id="mau-profile"></div>
+      <div class="mau-two">
+        <div class="field"><label for="tm-tuan">Tuần</label><input id="tm-tuan" type="text" maxlength="40"></div>
+        <div class="field"><label for="tm-doi">Áp dụng cho</label><select id="tm-doi"><option>Toàn trường</option><option>Khối Nhà trẻ</option><option>Khối Mẫu giáo</option></select></div>
+        <div class="field"><span class="lbl">Thực đơn gợi ý</span><div class="mau-pick" id="tm-pick"></div></div>
+      </div>
+      <label class="tm-t7"><input type="checkbox" id="tm-t7"> Trường học cả Thứ 7</label>
+      <p class="ly-tip">✎ Bấm vào ô món ăn để sửa, Enter để xuống dòng thêm món. Sửa xong là có thực đơn đẹp gửi phụ huynh.</p>
+      <div class="ly-wrap" id="ly-wrap"><div class="poster tm" id="poster"></div></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="b-png">Tải thực đơn (ảnh)</button>
+        <button class="btn ghost" type="button" id="b-pdf">Tải PDF A4</button>
+        <button class="btn light small" type="button" id="b-reset">Khôi phục gợi ý</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script>
+(function(){
+  var M = window.MAU, P = M.P, $ = function(i){ return document.getElementById(i); }, po = $('poster');
+  var IC = {
+    sang: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="5" fill="#f2b84b"/><path d="M12 3v3M4.2 6.2l2 2M19.8 6.2l-2 2M2 13h3M19 13h3" stroke="#e5802f" stroke-width="2" stroke-linecap="round"/></svg>',
+    trua: '<svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z" fill="#4ab1bb"/><path d="M8 4c0 2 2 2 2 4M12 3c0 2 2 2 2 4M16 4c0 2 2 2 2 4" stroke="#e5802f" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+    trang: '<svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7" fill="#e5802f"/><path d="M12 7c0-2 1.5-3.5 3.5-4" stroke="#391f14" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M12 7c-2-1.5-4-1-5 .5 2 .8 3.8.4 5-.5z" fill="#4ab1bb"/></svg>',
+    chieu: '<svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z" fill="#f2b84b"/><path d="M14 4l5 7" stroke="#391f14" stroke-width="2" stroke-linecap="round"/><path d="M10 4l4 7" stroke="#391f14" stroke-width="2" stroke-linecap="round"/></svg>',
+    phu: '<svg viewBox="0 0 24 24"><path d="M7 7h10l-1.2 13a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z" fill="#4ab1bb"/><path d="M8.5 11h7" stroke="#fff" stroke-width="1.6"/><path d="M14 7l2-5" stroke="#e5802f" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+  var BUA = [['sang', 'Bữa sáng'], ['trua', 'Bữa trưa'], ['trang', 'Tráng miệng'], ['chieu', 'Bữa chiều'], ['phu', 'Bữa phụ']];
+  /* hai thực đơn gợi ý: mỗi bữa 6 ngày (Thứ 2 → Thứ 7) */
+  var GY = [
+    ['Tuần A', {
+      sang: ['Phở bò', 'Cháo thịt bằm, bí đỏ', 'Bánh mì, sữa tươi', 'Bún mọc', 'Xôi gấc, sữa đậu nành', 'Miến gà'],
+      trua: ['Cơm\nThịt rim trứng cút\nCanh bí xanh nấu tôm\nCải chíp luộc', 'Cơm\nCá basa sốt cà chua\nCanh rau ngót thịt băm\nSu su xào', 'Cơm\nGà kho gừng\nCanh bí đỏ nấu thịt\nBắp cải luộc', 'Cơm\nTôm rim thịt\nCanh cải nấu thịt\nĐậu cô ve xào', 'Cơm\nBò xào hành tây\nCanh mồng tơi nấu tôm\nBí xanh luộc', 'Cơm\nThịt kho tàu\nCanh rau cải\nSu su luộc'],
+      trang: ['Chuối', 'Sữa chua', 'Dưa hấu', 'Thanh long', 'Đu đủ', 'Cam'],
+      chieu: ['Mì nấu thịt bò', 'Bánh đa cua', 'Súp gà ngô non', 'Cháo cá hồi', 'Bánh flan', 'Cháo đậu xanh'],
+      phu: ['Sữa tươi', 'Sữa chua uống', 'Sữa tươi', 'Nước cam', 'Sữa tươi', 'Sữa tươi'] }],
+    ['Tuần B', {
+      sang: ['Miến gà', 'Bánh cuốn', 'Cháo sườn', 'Phở gà', 'Bánh bao, sữa tươi', 'Bún riêu'],
+      trua: ['Cơm\nThịt sốt cà chua\nCanh cua mồng tơi\nRau muống luộc', 'Cơm\nTrứng đúc thịt\nCanh chua cá\nBí đỏ xào tỏi', 'Cơm\nCá thu sốt\nCanh khoai tây cà rốt\nCải ngọt luộc', 'Cơm\nGà xào nấm\nCanh rau dền\nSu hào xào', 'Cơm\nĐậu phụ nhồi thịt\nCanh bí đao nấu tôm\nCà rốt luộc', 'Cơm\nThịt viên sốt\nCanh rau ngót\nBắp cải xào'],
+      trang: ['Cam', 'Táo', 'Sữa chua', 'Lê', 'Chuối', 'Dưa hấu'],
+      chieu: ['Cháo đậu xanh thịt', 'Mì Ý sốt bò', 'Bánh canh tôm', 'Súp bí đỏ', 'Xôi đỗ xanh', 'Bún gà'],
+      phu: ['Sữa tươi', 'Sữa chua', 'Nước ép dưa hấu', 'Sữa tươi', 'Sữa hạt', 'Sữa tươi'] }]
+  ];
+  function week(){ var d = new Date(), w = d.getDay(), mon = new Date(d); mon.setDate(d.getDate() + (w === 0 ? 1 : w === 6 ? 2 : 1 - w)); var fri = new Date(mon); fri.setDate(mon.getDate() + 4); function f(x){ return x.getDate() + '/' + (x.getMonth() + 1); } return 'Từ ' + f(mon) + ' đến ' + f(fri) + '/' + fri.getFullYear(); }
+  var KS = 'rmonos-thuc-don';
+  var S = Object.assign({ g: 0, tuan: week(), doi: '', t7: false, html: {}, note: '' }, M.get(KS) || {});
+  function save(){ M.put(KS, S); }
+  M.profileForm($('mau-profile'), ['name', 'logo']);
+  var pick = $('tm-pick');
+  pick.innerHTML = GY.map(function(x, i){ return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.g) + '">' + x[0] + '</button>'; }).join('');
+  pick.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.g = +b.dataset.i; save(); [].forEach.call(pick.children, function(x){ x.setAttribute('aria-pressed', x === b); }); draw(); });
+  $('tm-tuan').value = S.tuan; $('tm-tuan').addEventListener('input', function(){ S.tuan = this.value; save(); draw(); });
+  if (S.doi) $('tm-doi').value = S.doi; else S.doi = $('tm-doi').value;
+  $('tm-doi').addEventListener('change', function(){ S.doi = this.value; save(); draw(); });
+  $('tm-t7').checked = S.t7; $('tm-t7').addEventListener('change', function(){ S.t7 = this.checked; save(); draw(); });
+  function cell(t){ return M.esc(t).split('\n').map(function(x, i){ return '<div' + (i === 0 && /^Cơm$/.test(x) ? ' class="tm-com"' : '') + '>' + x + '</div>'; }).join(''); }
+  function inner(){
+    var g = GY[S.g][1], n = S.t7 ? 6 : 5, TH = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+    return '<table class="tm-t"><thead><tr><th class="tm-b"></th>' + TH.slice(0, n).map(function(t){ return '<th>' + t + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      BUA.map(function(b){ return '<tr class="tm-' + b[0] + '"><th class="tm-b"><span class="tm-ic">' + IC[b[0]] + '</span>' + b[1] + '</th>' + g[b[0]].slice(0, n).map(function(t){ return '<td contenteditable="true">' + cell(t) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  function key(){ return S.g + (S.t7 ? '-7' : '-5'); }
+  function draw(){
+    var e = M.esc;
+    po.innerHTML = '<div class="ps-head"><div class="ps-logo">' + M.logo() + '</div><div class="ps-title"><p>' + e(P.name || 'Mầm non Sư Tử Bé') + ' · ' + e(S.doi) + '</p><h3>Thực đơn tuần</h3><span class="tm-w">' + e(S.tuan) + '</span></div>' +
+      '<div class="tm-badge">Ăn ngon<br>Lớn khỏe</div></div>' +
+      '<div class="tm-in" id="tm-in">' + (S.html[key()] || inner()) + '</div>' +
+      '<div class="ps-foot"><span>' + M.brand('left') + ' · <span contenteditable="true" id="tm-note">' + e(S.note || 'Thực phẩm tươi trong ngày, nguồn gốc rõ ràng. Thực đơn có thể thay đổi theo mùa và nguồn hàng.') + '</span></span>' + M.brand('right') + '</div>';
+  }
+  po.addEventListener('input', function(e){ if (e.target.id === 'tm-note') { S.note = e.target.innerText.trim(); } else { var k = $('tm-in'); if (k) S.html[key()] = k.innerHTML; } save(); });
+  $('b-reset').onclick = function(){ delete S.html[key()]; save(); draw(); msg('Đã khôi phục thực đơn gợi ý.'); };
+  M.on(function(){ draw(); gate(); });
+  M.fit(po, $('ly-wrap'), 1400, 990);
+  function msg(t){ $('ly-msg').textContent = t; }
+  function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo)); }
+  function file(){ return 'thuc-don-' + M.slug(S.tuan); }
+  $('b-png').onclick = function(){ if (M.need(msg)) return; M.gate('thuc-don', function(){ msg('Đang tạo ảnh…'); M.png(po, file()).then(function(){ msg('Đã tải thực đơn, gửi nhóm Zalo phụ huynh được ngay.'); }, function(){ msg('Chưa tạo được ảnh, anh chị thử lại nhé.'); }); }); };
+  $('b-pdf').onclick = function(){ if (M.need(msg)) return; M.gate('thuc-don', function(){ msg('Đang tạo PDF…'); M.pdf(po, file(), 'landscape').then(function(){ msg('Đã tải PDF A4 ngang, in dán bảng tin được ngay.'); }, function(){ msg('Chưa tạo được PDF, anh chị thử lại nhé.'); }); }); };
+  draw(); gate();
+})();
+
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

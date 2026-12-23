@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tạo Hình Theo Sự Kiện</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Khuôn tạo hình in A4 cho bé mầm non tô, cắt, dán theo sự kiện: Halloween, 20/11, Giáng sinh, Tết. Có bản tô màu và bản in màu, mang logo trường.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.th-ev{display:flex;flex-wrap:wrap;gap:8px}
+.th-ev button small{font-weight:500;opacity:.75;margin-left:4px}
+.th-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.th-card{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.th-card:hover{border-color:var(--mint)}
+.th-card[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
+.th-card .th-im{aspect-ratio:190/200;background:#fff;border-radius:8px;overflow:hidden;display:block}
+.th-card .th-im svg{display:block;width:100%;height:auto}
+.th-card b{font-size:.88rem;line-height:1.3}
+#th-nc[hidden]{display:none}
+.th-more{justify-content:center;align-items:center;text-align:center;text-decoration:none;background:linear-gradient(160deg,#fff4dd,#ffe1e1);border-color:#e5802f;border-style:dashed}
+.th-more .mo-ic{font-size:2rem;line-height:1}
+.th-more b{color:#b8431c}
+.th-more .tg{color:#391f14!important;font-weight:800!important}
+.th2-logo img.sch-lg{height:44px;width:auto;max-width:120px;object-fit:contain}
+.th2-logo .sch-nm{font:800 20px var(--body);color:#391f14;margin-left:6px}
+.th-card span.tg{font-size:.72rem;color:var(--muted);font-weight:600}
+.th-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.th-sw{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.th-sw button{font:600 .86rem var(--body);border:0;background:none;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.th-sw button[aria-pressed="true"]{background:var(--orange);color:#fff}
+.th-pg{display:flex;flex-wrap:wrap;gap:6px}
+.th-sel{font:600 .84rem var(--body);border:1.5px solid var(--mint);border-radius:8px;padding:5px 8px;background:var(--surface);color:var(--ink);max-width:100%}
+.th-pg button{font:600 .8rem var(--body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+.th-pg button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint-ink)}
+.th-wrap{max-width:620px;width:100%;margin:0 auto}
+.poster.th{width:1240px;height:1754px;padding:0;display:block;color:#1d1d1d}
+.poster.th::before,.poster.th::after{display:none}
+.th-head{position:absolute;left:59px;right:59px;top:40px;height:236px;display:flex;flex-direction:column;gap:14px}
+.th-r1{display:flex;align-items:center;gap:22px;height:112px}
+.th-logo{width:104px;height:104px;border-radius:20px;border:2px solid #e4ecec;display:grid;place-items:center;flex:none;overflow:hidden;background:#fff}
+.th-logo img{max-width:88px;max-height:88px;object-fit:contain}
+.th-tt{flex:1;min-width:0}
+.th-tt p{margin:0;font-size:19px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b85f17}
+.th-tt h3{margin:2px 0 0;font-family:var(--display);font-size:50px;line-height:1.1;font-weight:800;color:#391f14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-tt h3 small{font-size:28px;color:#2a7f88;font-weight:700;margin-left:12px}
+.th-badge{flex:none;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:18px;padding:0 6px;line-height:1.1;color:#fff;background:#e5802f;transform:rotate(-8deg)}
+.th-badge small{display:block;font-size:14px;font-weight:700;opacity:.9}
+.th-r2{display:flex;gap:18px;align-items:stretch;height:96px}
+.th-name{flex:0 0 400px;border:2px solid #391f14;border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 20px;font-size:24px;font-weight:700;color:#391f14}
+.th-name span{display:flex;gap:8px;align-items:baseline}
+.th-name i{flex:1;border-bottom:2px dotted #8a7a70;height:1px}
+.th-steps{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.th-st{display:flex;align-items:center;gap:12px;border-radius:18px;background:#f1f8f9;padding:0 14px;font-size:21px;font-weight:700;line-height:1.25;color:#10292e}
+.th-st b{flex:none;width:44px;height:44px;border-radius:50%;background:#4ab1bb;color:#fff;display:grid;place-items:center;font-size:24px;font-family:var(--display)}
+.th-st:nth-child(2) b{background:#e5802f}.th-st:nth-child(3) b{background:#391f14}
+.poster.th.line .th-badge{background:#fff;color:#391f14;border:3px solid #391f14}
+.poster.th.line .th-st{background:#fff;border:2px solid #d4d4d4}
+.th-art{position:absolute;left:59px;top:290px;width:1122px;height:1388px}
+.th-art svg{display:block;width:1122px;height:1388px}
+.th-foot{position:absolute;left:59px;right:59px;bottom:34px;display:flex;justify-content:space-between;font-size:16px;color:#8a8a8a;font-weight:600}
+@media (max-width:560px){
+  .th-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .th-card{padding:5px;gap:3px;border-radius:10px}
+  .th-card b{font-size:.74rem}
+  .th-card span.tg{display:none}
+  .th-bar .toolbar .btn{flex:1 1 100%}
+}
+.th-ed{grid-template-columns:minmax(300px,1fr) minmax(0,500px)}
+.th-ed .th-grid{grid-template-columns:repeat(4,1fr);gap:8px}
+.th-ed .th-card{padding:5px;gap:3px;border-radius:10px}
+.th-ed .th-card b{font-size:.74rem;line-height:1.25}
+.th-ed .th-card span.tg{font-size:.64rem}
+.th-ed .th-wrap{max-width:min(100%,calc((100vh - var(--nav-h) - 190px) * .707))}
+.th-ed .ed-main{gap:8px}
+@media (max-width:1100px){.th-ed .th-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.th-ed{grid-template-columns:1fr}.th-ed .th-grid{grid-template-columns:repeat(4,1fr)}.th-ed .ed-main{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;align-items:center}.th-ed .th-bar{grid-column:2;grid-row:1}.th-ed .th-wrap{grid-column:1;grid-row:1 / span 3;max-width:150px}.th-ed .ly-bar{grid-column:2;flex-direction:column;align-items:stretch}.th-ed .th-sw button{padding:5px 10px;font-size:.78rem}.th-ed .ed-main .note:last-child{display:none}.th-ed .ly-bar .btn{flex:1;padding:7px 8px;font-size:.78rem}}
+.poster.th2{background:#fff}
+.th2-top{position:absolute;left:40px;right:40px;top:22px;height:46px;display:flex;align-items:center;justify-content:space-between}
+.th2-logo{display:flex;align-items:center;gap:8px;opacity:.85}
+.th2-logo img{height:40px;width:auto}
+.th2-logo b{font:600 15px var(--mono);color:#fff;background:#391f14;border-radius:5px;padding:2px 7px}
+.th2-name{display:flex;align-items:flex-end;gap:8px;width:420px;font:700 22px var(--body);color:#391f14}
+.th2-name i{flex:1;border-bottom:2px dotted #8a7a70;height:22px}
+.th2-art{position:absolute;left:40px;top:76px;width:1160px;height:1435px}
+.th2-art>svg{display:block;width:1160px;height:1435px}
+.th2-guide{position:absolute;left:40px;right:40px;top:1530px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;border-top:2px solid #eee;padding-top:18px;font:600 21px var(--body);color:#444}
+.th2-guide b{width:100%;font-size:22px;color:#391f14}
+.th2-guide span{display:flex;align-items:center;gap:8px}
+.th2-guide i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#4ab1bb;color:#fff;font-size:17px;font-weight:800}
+.th2-guide span:nth-of-type(2) i{background:#e5802f}.th2-guide span:nth-of-type(3) i{background:#391f14}
+.th2-foot{position:absolute;left:40px;right:40px;bottom:26px;text-align:right;font:600 15px var(--body);color:#aaa}
+</style>
+
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+    <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · Miễn phí</p>
+      <h1>Tạo hình theo sự kiện</h1>
+      <p class="lead">Khuôn in A4 để bé tô, cắt, dán, đội: Halloween, 20/11, Giáng sinh, Tết.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/tao-hinh">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool editor th-ed" id="mau-tool">
+      <div class="ed-side">
+      <div class="mau-pick th-ev" id="th-ev" role="group" aria-label="Chọn sự kiện"></div>
+      <div class="th-grid" id="th-grid"></div>
+      <div class="stack th-nc" id="th-nc" hidden style="gap:12px"><div id="lic"></div><div id="mau-profile"></div></div>
+      </div>
+      <div class="ed-main">
+      <div class="th-bar">
+        <div class="th-sw" role="group" aria-label="Kiểu in"><button type="button" data-m="line" aria-pressed="true">Bé tô màu</button><button type="button" data-m="color" aria-pressed="false">In màu sẵn</button></div>
+        <div class="th-pg" id="th-pg"></div>
+      </div>
+      <div class="th-wrap"><div class="ly-wrap" id="ly-wrap"><div class="poster th" id="poster"></div></div></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="b-one">Tải PDF mẫu này</button>
+        <button class="btn ghost" type="button" id="b-all">Tải cả bộ</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+      <p class="note">In A4 dọc, chọn "Kích thước thực" (100%) để mặt nạ vừa mặt bé.</p>
+      </div>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/tao-hinh-data.js"></script>
+<script src="js/tao-hinh-halloween.js"></script>
+<script src="js/tao-hinh-2011.js"></script>
+<script src="js/tao-hinh-thu-chu.js"></script>
+<script src="js/tao-hinh-giang-sinh.js"></script>
+<script src="js/tao-hinh-giang-sinh-2.js"></script>
+<script src="js/tao-hinh-thu-noel.js"></script>
+<script src="js/tao-hinh-phong-bi.js"></script>
+<script src="js/tao-hinh-hop-qua.js"></script>
+<script src="js/tao-hinh-tet.js"></script>
+<script src="js/tao-hinh-day.js"></script>
+<script src="js/tao-hinh-goi.js"></script>
+<script>
+(function(){
+  var M = window.MAU, P = M.P, D = window.THD, $ = function(i){ return document.getElementById(i); }, po = $('poster');
+  var NC = D.nangCao, SPK = 'tao-hinh-nang-cao';
+  var KS = NC ? 'rmonos-tao-hinh-nc' : 'rmonos-tao-hinh';
+  if (NC) {
+    document.title = 'Tạo Hình Nâng Cao';
+    var h1 = document.querySelector('.hero h1'), ld = document.querySelector('.hero .lead'), ey = document.querySelector('.hero .eyebrow');
+    if (h1) h1.textContent = 'Tạo hình nâng cao';
+    if (ld) ld.textContent = 'Các mẫu tạo hình độc đáo theo sự kiện: phong bì, hộp quà, thư Noel, rối, đồ chơi cử động. Tải về mang logo trường.';
+    if (ey) ey.innerHTML = '<a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · 99K';
+    $('th-nc').hidden = false;
+  }
+  var S = Object.assign({ ev: 0, t: 0, m: 'line', pg: 0 }, M.get(KS) || {});
+  var hev = location.hash.slice(1); D.events.forEach(function(e, i){ if (e.id === hev) { S.ev = i; S.t = 0; S.pg = 0; } });
+  if (!D.events[S.ev]) S.ev = 0; if (!D.events[S.ev].tpls[S.t]) S.t = 0;
+  function save(){ M.put(KS, S); }
+  function ev(){ return D.events[S.ev]; }
+  function tpl(){ return ev().tpls[S.t]; }
+
+  var evb = $('th-ev');
+  evb.innerHTML = D.events.map(function(e, i){ return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.ev) + '">' + e.name + (e.date !== e.name ? '<small>' + e.date + '</small>' : '') + '</button>'; }).join('');
+  evb.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.ev = +b.dataset.i; S.t = 0; S.pg = 0; save(); marks(evb, b); grid(); draw(); });
+  function marks(box, b){ [].forEach.call(box.children, function(x){ x.setAttribute('aria-pressed', x === b); }); }
+
+  var TH = {};
+  function grid(){
+    var g = $('th-grid');
+    g.innerHTML = ev().tpls.map(function(t, i){
+      var im = TH[t.id] || (TH[t.id] = D.thumb(t));
+      return '<button type="button" class="th-card" data-i="' + i + '" aria-pressed="' + (i === S.t) + '"><span class="th-im">' + im + '</span><b>' + t.name + '</b><span class="tg">' + t.tag + '</span></button>';
+    }).join('') + (!NC && D.them[ev().id] ? '<a class="th-card th-more" href="tao-hinh.html?goi=nang-cao#' + ev().id + '"><span class="mo-ic" aria-hidden="true">✨</span><b>Thêm nhiều mẫu độc đáo</b><span class="tg">+' + D.them[ev().id] + ' mẫu ' + ev().name + ' · 99K</span></a>' : '');
+    $('b-all').textContent = 'Tải cả bộ ' + ev().name + ' (PDF)';
+  }
+  $('th-grid').addEventListener('click', function(e){
+    var b = e.target.closest('.th-card'); if (!b) return; S.t = +b.dataset.i; S.pg = 0; save(); marks(this, b); draw();
+    if (window.innerWidth < 760) $('ly-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  var sw = document.querySelector('.th-sw');
+  sw.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.m = b.dataset.m; save(); marks(sw, b); draw(); });
+  marks(sw, sw.querySelector('[data-m="' + S.m + '"]'));
+  $('th-pg').addEventListener('change', function(e){ if (e.target.tagName === 'SELECT') { S.pg = +e.target.value; save(); draw(); } });
+  $('th-pg').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.pg = +b.dataset.i; save(); draw(); });
+
+  function page(t, p, m){
+    var e = M.esc;
+    var svg = D.svg(t, p, m, P.name || '').replace('width="100%" height="100%"', 'width="1160" height="1435"');
+    po.className = 'poster th th2 ' + m;
+    po.innerHTML = (NC && !M.owns(SPK) ? '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>' : '') +
+      '<div class="th2-top"><span class="th2-logo">' + (NC ? M.logo('sch-lg') + '<span class="sch-nm">' + e(P.name || 'Mầm non Sư Tử Bé') + '</span>' : '<img src="logo/logo.png" alt="Mầm Xanh Preschool"><b>OS</b>') + '</span>' +
+      (m === 'line' ? '<span class="th2-name">Bé:<i></i></span>' : '') + '</div>' +
+      '<div class="th2-art">' + svg + '</div>' +
+      '<div class="th2-guide"><b>' + e(t.name) + (t.sub ? ' · ' + e(t.sub[p]) + ' (' + (p + 1) + '/' + t.pages.length + ')' : '') + '</b>' +
+      (t.series && p > 0 ? '' : t.steps.map(function(x, i){ return '<span><i>' + (i + 1) + '</i>' + e(x) + '</span>'; }).join('')) + '</div>' +
+      '<div class="th2-foot os-row"><span>' + M.brand('left') + ' · In A4, tỉ lệ 100%</span>' + M.brand('right') + '</div>';
+  }
+  function draw(){
+    var t = tpl(); if (S.pg >= t.pages.length) S.pg = 0;
+    var nm = function(i){ return t.sub ? t.sub[i] : 'Trang ' + (i + 1); };
+    $('th-pg').innerHTML = t.pages.length > 5 ? '<select class="th-sel" aria-label="Chọn trang">' + t.pages.map(function(x, i){ return '<option value="' + i + '"' + (i === S.pg ? ' selected' : '') + '>' + (i + 1) + '/' + t.pages.length + ' · ' + nm(i) + '</option>'; }).join('') + '</select>'
+      : t.pages.length > 1 ? t.pages.map(function(x, i){ return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.pg) + '">' + nm(i) + '</button>'; }).join('') : '';
+    page(t, S.pg, S.m);
+    $('b-one').textContent = t.series ? 'Tải trọn bộ dây (PDF ' + t.pages.length + ' trang)' : t.pages.length > 1 ? 'Tải PDF mẫu này (' + t.pages.length + ' trang)' : 'Tải PDF mẫu này';
+  }
+  M.on(function(){ draw(); gate(); });
+  M.fit(po, $('ly-wrap'), 1240, 1754);
+  function msg(t){ $('ly-msg').textContent = t; }
+  function gate(){ $('mau-tool').classList.add('ly-ok'); }
+  function kieu(){ return S.m === 'line' ? 'to-mau' : 'in-mau'; }
+  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản xem thử. Cô mua gói Tạo hình nâng cao 99K và nhập mã để tải file mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function run(list, file, ok){
+    if (NC && (!paid() || M.need(msg))) return;
+    (NC ? function(cb){ cb(); } : function(cb){ M.gate('tao-hinh', cb); })(function(){
+      msg('Đang tạo PDF ' + list.length + ' trang…');
+      var keep = { t: S.t, pg: S.pg };
+      M.pdf(po, file, 'portrait', list.map(function(x){ return function(){ page(x[0], x[1], S.m); }; }))
+        .then(function(){ msg(ok); }, function(){ msg('Chưa tạo được PDF, cô thử lại nhé.'); })
+        .finally(function(){ S.t = keep.t; S.pg = keep.pg; draw(); });
+    });
+  }
+  $('b-one').onclick = function(){
+    var t = tpl();
+    run(t.pages.map(function(x, i){ return [t, i]; }), t.id + '-' + kieu(), 'Đã tải. Nhớ in A4 tỉ lệ 100% cô nhé.');
+  };
+  $('b-all').onclick = function(){
+    var l = [];
+    ev().tpls.forEach(function(t){ t.pages.forEach(function(x, i){ l.push([t, i]); }); });
+    run(l, 'tao-hinh-' + ev().id + '-' + kieu(), 'Đã tải cả bộ ' + ev().name + ', ' + l.length + ' trang.');
+  };
+  if (NC) { M.profileForm($('mau-profile'), ['name', 'logo']); M.licenseBox($('lic'), SPK, function(){ draw(); }); }
+  grid(); draw(); gate();
+})();
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-title" content="Mầm Xanh Preschool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kế Hoạch Năm Học Mầm Non 2026 – 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kế hoạch giáo dục năm học theo Chương trình GDMN thí điểm 2026 – 2027 (QĐ 388/QĐ-BGDĐT), đủ 4 độ tuổi, mang logo trường, miễn phí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html" aria-current="page">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <div class="hero simple">
+    <div class="stack">
+      <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Chuyên môn</p>
+      <h1>Kế hoạch năm học theo chương trình mới 2026 – 2027</h1>
+      <p class="lead">Bám đúng Chương trình giáo dục mầm non thí điểm (QĐ 388/QĐ-BGDĐT): mục tiêu, 4 phẩm chất, 5 năng lực, yêu cầu cần đạt phân bổ theo 9 tháng. Chọn độ tuổi, sửa theo trường, tải PDF mang logo.</p>
+      <div class="share">
+        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/ke-hoach-nam-hoc">Chép link gửi bạn bè</button>
+        <span id="share-link-msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <section class="tool-section">
+    <div class="tool" id="mau-tool">
+      <div id="mau-profile"></div>
+      <div class="stack" style="gap:8px"><span class="lbl" style="font-weight:600;font-size:.92rem">Độ tuổi</span><div class="mau-pick" id="kn-age"></div></div>
+      <div class="mau-two">
+        <div class="field"><label for="kn-lop">Lớp</label><input id="kn-lop" type="text" placeholder="Lớp Mầm 1" maxlength="30"></div>
+        <div class="field"><label for="kn-nam">Năm học</label><select id="kn-nam"></select></div>
+      </div>
+      <p class="ly-tip">✎ Bấm vào chủ đề, sự kiện, ô yêu cầu cần đạt để sửa theo trường. Kế hoạch gồm 11 trang: tổng quan, 9 trang cho 9 tháng, nội dung thực hiện xuyên suốt cả năm.</p>
+      <div id="kn-pages" class="kn-pages"></div>
+      <div class="toolbar ly-bar">
+        <button class="btn" type="button" id="b-pdf">Tải kế hoạch năm (PDF 11 trang)</button>
+        <button class="btn ghost" type="button" id="b-png">Tải trang tổng quan (ảnh)</button>
+        <button class="btn light small" type="button" id="b-reset">Khôi phục gợi ý</button>
+        <span class="note" id="ly-msg" aria-live="polite"></span>
+      </div>
+      <p class="disclaimer">Căn cứ Chương trình giáo dục mầm non thí điểm từ năm học 2026 – 2027 (Quyết định 388/QĐ-BGDĐT ngày 12/02/2026): 35 tuần, mỗi tuần 5 ngày; mã yêu cầu cần đạt giữ nguyên theo Chương trình. Chủ đề và cách phân bổ theo tháng là gợi ý của Mầm Xanh Preschool, nhà trường điều chỉnh theo điều kiện thực tế.</p>
+    </div>
+  </section>
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Muốn có người nhắc việc và kiểm tra mỗi tháng?</h2>
+      <p>Gói đồng hành của Mầm Xanh Preschool đi cùng trường theo đúng lịch này: tư vấn định kỳ, kiểm tra chất lượng lớp, đào tạo giáo viên.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/nhom-zalo.js"></script>
+<script src="js/mau-chung.js"></script>
+<script src="js/ke-hoach-nam-data.js"></script>
+<script>
+(function(){
+  var M = window.MAU, P = M.P, K = window.KHN, $ = function(i){ return document.getElementById(i); }, e = M.esc;
+  var LVC = [['Thể chất', '#4ab1bb'], ['Tình cảm – xã hội', '#e5802f'], ['Ngôn ngữ', '#d9a43a'], ['Nhận thức', '#2a7f88'], ['Nghệ thuật', '#b85f17']];
+  var PC = ['Yêu thương', 'Tôn trọng', 'Trung thực', 'Trách nhiệm'], NL = ['Giao tiếp', 'Hợp tác', 'Thích ứng', 'Tự lực', 'Giải quyết vấn đề'];
+  var KS = 'rmonos-ke-hoach-nam', y0 = new Date().getMonth() >= 6 ? new Date().getFullYear() : new Date().getFullYear() - 1;
+  var S = Object.assign({ a: 3, lop: '', nam: String(Math.max(2026, y0)), ed: {} }, M.get(KS) || {});
+  function save(){ M.put(KS, S); }
+  M.profileForm($('mau-profile'), ['name', 'logo']);
+  var ag = $('kn-age');
+  ag.innerHTML = K.AGES.map(function(a, i){ return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.a) + '">' + a.ten + '</button>'; }).join('');
+  ag.addEventListener('click', function(ev){ var b = ev.target.closest('button'); if (!b) return; S.a = +b.dataset.i; save(); [].forEach.call(ag.children, function(x){ x.setAttribute('aria-pressed', x === b); }); draw(); });
+  var ny = $('kn-nam'); [2026, 2027].forEach(function(y){ var o = document.createElement('option'); o.value = y; o.textContent = y + ' – ' + (y + 1); ny.appendChild(o); }); ny.value = S.nam;
+  ny.onchange = function(){ S.nam = ny.value; save(); draw(); };
+  $('kn-lop').value = S.lop; $('kn-lop').oninput = function(){ S.lop = this.value; save(); draw(); };
+  function A(){ return K.AGES[S.a]; }
+  function key(id){ return A().k + ':' + id; }
+  function ed(id, html){ var v = S.ed[key(id)]; return '<div class="kn-ed" contenteditable="true" data-id="' + id + '">' + (v != null ? v : html) + '</div>'; }
+  function ycList(codes, yk){ return codes.map(function(c){ return '<p><b>' + e(c) + '</b> ' + e(K.YC[yk][c] || '') + '</p>'; }).join(''); }
+  function head(sub){
+    var y = +S.nam;
+    return '<div class="ps-head"><div class="ps-logo">' + M.logo() + '</div><div class="ps-title"><p>Kế hoạch giáo dục năm học ' + y + ' – ' + (y + 1) + ' · ' + e(A().ten) + (S.lop ? ' · ' + e(S.lop) : '') + '</p><h3>' + sub + '</h3><span class="kh-sch">' + e(P.name || 'Mầm non Sư Tử Bé') + '</span></div></div>';
+  }
+  function foot(n){ return '<div class="ps-foot"><span>' + M.brand('left') + ' · QĐ 388 · Trang ' + n + '/11</span>' + M.brand('right') + '</div>'; }
+  function page1(){
+    var a = A(), y = +S.nam;
+    return head('Tổng quan kế hoạch năm học') +
+      '<div class="kn-ov"><div class="kn-mt"><b>Mục tiêu</b><ol>' + a.mt.map(function(t){ return '<li>' + e(t) + '</li>'; }).join('') + '</ol><p class="kn-note">' + e(a.note) + '</p></div>' +
+      '<div class="kn-pn"><b>4 phẩm chất cốt lõi</b><div class="kn-ch">' + PC.map(function(t){ return '<span class="pc">' + t + '</span>'; }).join('') + '</div><b>5 năng lực nền tảng</b><div class="kn-ch">' + NL.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' +
+      '<p class="kn-time"><strong>35 tuần</strong> · 5 ngày/tuần<br>Học kỳ I: tháng 9 – tháng 1 · Học kỳ II: tháng 2 – tháng 5</p></div></div>' +
+      '<table class="kn-t kn-sum"><thead><tr><th>Tháng</th><th>Số tuần</th><th>Chủ đề</th><th>Sự kiện, ngày lễ</th></tr></thead><tbody>' +
+      a.plan.map(function(p){ var yy = p.m >= 9 ? y : y + 1; return '<tr><td><b>' + p.m + '/' + yy + '</b></td><td>' + p.tuan + '</td><td>' + ed('cd' + p.m, e(p.cd)) + '</td><td>' + ed('sk' + p.m, e(p.sk)) + '</td></tr>'; }).join('') +
+      '</tbody></table>' + foot(1);
+  }
+  function pageM(m, n){
+    var a = A(), y = +S.nam, p = a.plan.filter(function(x){ return x.m === m; })[0], yy = m >= 9 ? y : y + 1, cd = S.ed[key('cd' + m)], sk = S.ed[key('sk' + m)];
+    return head('Tháng ' + m + '/' + yy + ' · ' + (cd != null ? cd : e(p.cd))) +
+      '<div class="kn-mh"><span>' + p.tuan + ' tuần</span><span>Sự kiện: ' + (sk != null ? sk : e(p.sk)) + '</span><span>Yêu cầu cần đạt trọng tâm của tháng</span></div>' +
+      '<div class="kn-xg">' + p.yc.map(function(g, i){ return '<div class="kn-xc" style="--c:' + LVC[i][1] + '"><b>' + LVC[i][0] + '</b>' + ed('y' + m + '-' + i, ycList(g, a.yc)) + '</div>'; }).join('') + '</div>' + foot(n);
+  }
+  function pageX(){
+    var a = A(), used = {};
+    a.plan.forEach(function(p){ p.yc.forEach(function(g){ g.forEach(function(c){ used[c] = 1; }); }); });
+    return head('Thực hiện xuyên suốt cả năm') +
+      '<p class="kn-x">Các yêu cầu cần đạt dưới đây được lồng ghép hằng ngày qua chế độ sinh hoạt, hoạt động chơi, lao động tự phục vụ và trải nghiệm, không gắn riêng một tháng.</p>' +
+      '<div class="kn-xg">' + K.LV[a.yc].map(function(l, i){ var rest = l[1].filter(function(c){ return !used[c]; });
+        return '<div class="kn-xc" style="--c:' + LVC[i][1] + '"><b>' + LVC[i][0] + '</b>' + ed('x' + i, rest.length ? ycList(rest, a.yc) : '<p>Đã phân bổ đủ theo tháng.</p>') + '</div>'; }).join('') + '</div>' + foot(11);
+  }
+  var PG = [page1].concat([9, 10, 11, 12, 1, 2, 3, 4, 5].map(function(m, i){ return function(){ return pageM(m, i + 2); }; })).concat([pageX]);
+  var box = $('kn-pages'), fits = [];
+  function draw(){
+    box.innerHTML = PG.map(function(f, i){ return '<div class="ly-wrap"><div class="poster kn" id="kn-p' + i + '">' + f() + '</div></div>'; }).join('');
+    fits.forEach(function(f){ window.removeEventListener('resize', f); }); fits = [];
+    [].forEach.call(box.querySelectorAll('.poster'), function(p){ fits.push(M.fit(p, p.parentNode, 1400, 990)); });
+  }
+  box.addEventListener('input', function(ev){ var t = ev.target.closest('[data-id]'); if (!t) return; S.ed[key(t.dataset.id)] = t.innerHTML; save(); });
+  box.addEventListener('focusout', function(ev){ var t = ev.target.closest && ev.target.closest('[data-id]'); if (t && /^cd/.test(t.dataset.id)) draw(); });
+  $('b-reset').onclick = function(){ var k = A().k + ':'; Object.keys(S.ed).forEach(function(x){ if (x.indexOf(k) === 0) delete S.ed[x]; }); save(); draw(); msg('Đã khôi phục gợi ý của độ tuổi này.'); };
+  M.on(function(){ draw(); gate(); });
+  function msg(t){ $('ly-msg').textContent = t; }
+  function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo)); }
+  function file(){ return 'ke-hoach-nam-hoc-' + S.nam + '-' + M.slug(A().ten); }
+  $('b-png').onclick = function(){ if (M.need(msg)) return; M.gate('ke-hoach-nam', function(){ msg('Đang tạo ảnh…'); M.png($('kn-p0'), file()).then(function(){ msg('Đã tải trang tổng quan.'); }, function(){ msg('Chưa tạo được ảnh, anh chị thử lại nhé.'); }); }); };
+  $('b-pdf').onclick = function(){
+    if (M.need(msg)) return;
+    M.gate('ke-hoach-nam', function(){
+      msg('Đang tạo PDF 11 trang…');
+      M.load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(function(){
+        var pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' }), i = 0;
+        function next(){
+          if (i >= PG.length) { pdf.save(file() + '.pdf'); msg('Đã tải kế hoạch năm học 11 trang.'); return; }
+          return M.canvas($('kn-p' + i)).then(function(cv){ if (i) pdf.addPage(); var k = Math.min(297 / cv.width, 210 / cv.height), w = cv.width * k, h = cv.height * k; pdf.addImage(cv.toDataURL('image/jpeg', .93), 'JPEG', (297 - w) / 2, (210 - h) / 2, w, h); i++; return next(); });
+        }
+        return next();
+      }).catch(function(){ msg('Chưa tạo được PDF, anh chị thử lại nhé.'); });
+    });
+  };
+  draw(); gate();
+})();
+
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lời tác giả · Mầm Xanh Preschool</title>
+<meta name="description" content="Lời tác giả của Vũ Minh Hằng, nhà sáng lập Mầm Xanh Preschool: phụng sự trẻ thơ không phải là kiệt sức. Mầm Xanh Preschool giúp chủ trường, quản lý, giáo viên làm việc thông minh, nhẹ nhàng hơn.">
+<meta property="og:title" content="Phụng sự không phải là kiệt sức · Lời tác giả Mầm Xanh Preschool">
+<meta property="og:description" content="Lá thư của Vũ Minh Hằng, nhà sáng lập Mầm Xanh Preschool, gửi những người đang gánh cả một ngôi trường mầm non trên vai.">
+<meta property="og:image" content="https://os.rmon.edu.vn/img/tac-gia.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.tg-hero{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center;padding-block:44px 40px}
+.tg-hero h1{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.22}
+.tg-hero h1 mark{background:linear-gradient(transparent 58%,var(--orange-soft) 58%);color:inherit;padding:0 2px}
+.tg-hero .lead{margin-top:14px}
+.tg-who{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:.92rem;color:var(--muted)}
+.tg-who b{color:var(--ink)}
+.tg-who .tg-since{color:var(--orange-deep)}
+.tg-who span{line-height:1.5}
+.tg-who::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--orange)}
+.tg-photo{position:relative;margin:0}
+.tg-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;border-radius:22px;box-shadow:0 18px 40px rgba(16,41,46,.16)}
+.tg-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);color:#10292e;border-radius:12px;padding:8px 12px;font-size:.8rem;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.tg-photo figcaption b{display:block;font-size:.92rem}
+.tg-photo::after{content:"";position:absolute;right:-12px;top:-12px;width:64px;height:64px;border-radius:50%;background:var(--sun);z-index:-1}
+
+.tg-letter{max-width:680px;margin:0 auto;font-size:1.06rem;line-height:1.8}
+.tg-letter > p + p,.tg-letter > p + .tg-call,.tg-letter > .tg-call + p,.tg-letter > p + .tg-big,.tg-letter > .tg-big + p,.tg-letter > p + .tg-pillars,.tg-letter > .tg-pillars + p{margin-top:18px}
+.tg-call{border-left:4px solid var(--mint);background:var(--mint-soft);border-radius:0 14px 14px 0;padding:16px 18px;font-weight:600;color:var(--ink)}
+.tg-call span{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mint-ink);margin-bottom:4px;font-weight:700}
+.tg-q{font-style:italic;color:var(--mint-ink);font-weight:600}
+.tg-big{text-align:center;font-size:clamp(1.5rem,3.4vw,2rem);font-weight:800;color:var(--mint-ink);letter-spacing:-.01em;padding-block:10px}
+.tg-big::before,.tg-big::after{content:"";display:block;width:40px;height:3px;border-radius:2px;background:var(--orange);margin:12px auto}
+.tg-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tg-pillars div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;line-height:1.35}
+.tg-pillars b{display:block;font-size:1.25rem;color:var(--brown)}
+.tg-pillars small{font-size:.8rem;color:var(--muted)}
+.tg-pillars div:first-child{background:var(--orange-soft);border-color:transparent}
+.tg-pillars div:first-child b{color:var(--orange-deep)}
+.tg-step{background:#f3e9e1;color:#391f14;border:1px solid #e6d5c8;border-radius:18px;padding:22px 22px;margin-top:22px}
+.tg-step p{font-size:1.18rem;font-weight:700;line-height:1.5}
+.tg-step p + p{margin-top:8px;font-size:1.04rem;font-weight:400;color:#5e4334}
+.tg-step b{color:#b85f17}
+.tg-step .hl,.tg-step .hl2{font-weight:800;padding:0 3px;border-radius:4px}
+.tg-step .hl{color:#1d5e66;background:linear-gradient(transparent 55%,#c9eef1 55%)}
+.tg-step .hl2{color:#b85f17;background:linear-gradient(transparent 55%,#fbdcc0 55%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tg-step{background:#2b221d;border-color:#4a3529;color:#f3e8e0}:root:not([data-theme="light"]) .tg-step p + p{color:#d9c8bc}}
+
+.tg-imagine h2{text-align:center}
+.tg-imagine > p.eyebrow{text-align:center}
+.tg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.tg-it{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tg-it svg{width:44px;height:44px;flex:none}
+.tg-it p{font-size:.98rem;line-height:1.55}
+.tg-it b{color:var(--ink)}
+.tg-it.t1{--ic-a:var(--mint);--ic-b:var(--mint-ink);--ic-c:var(--orange)}
+.tg-it.t2{--ic-a:var(--orange);--ic-b:var(--brown);--ic-c:var(--sun)}
+.tg-it.t3{--ic-a:var(--mint-ink);--ic-b:var(--mint);--ic-c:var(--sun)}
+.tg-it.t4{--ic-a:var(--brown);--ic-b:var(--orange);--ic-c:var(--sun)}
+.tg-after{max-width:680px;margin:22px auto 0;font-size:1.06rem;line-height:1.8}
+.tg-after p + p{margin-top:14px}
+
+.tg-end{max-width:680px;margin:0 auto;text-align:center}
+.tg-end .tg-final{font-size:clamp(1.25rem,2.8vw,1.6rem);font-weight:800;line-height:1.4;color:var(--ink)}
+.tg-end .cta-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.tg-sign{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tg-sign .hand{font-family:"HP001","Patrick Hand",cursive;font-size:2.6rem;line-height:1.1;color:var(--mint-ink)}
+.tg-sign b{font-size:1.05rem;margin-top:4px}
+.tg-sign ul{list-style:none;padding:0;margin:6px 0 0;font-size:.88rem;color:var(--muted);line-height:1.6}
+
+@media (max-width:860px){
+  .tg-hero{grid-template-columns:1fr;gap:22px;padding-block:28px}
+  .tg-photo{order:-1;max-width:340px;width:100%;margin:0 auto}
+  .tg-photo img{aspect-ratio:3/4}
+  .tg-photo::after{right:-4px;top:-8px;width:48px;height:48px}
+  .tg-grid{grid-template-columns:1fr}
+  .tg-pillars{grid-template-columns:1fr 1fr}
+  .tg-letter,.tg-after{font-size:1.02rem;line-height:1.75}
+}
+</style>
+<script src="js/tai-ve.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a><a href="app-chuyen-mon.html">App chuyên môn</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-plan" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="7" fill="var(--ic-a)"/><rect x="6" y="10" width="52" height="11" rx="7" fill="var(--ic-b)"/><rect x="12" y="26" width="10" height="8" rx="2" fill="var(--ic-c)"/><rect x="25" y="26" width="27" height="8" rx="2" fill="#fff"/><rect x="12" y="38" width="10" height="8" rx="2" fill="#fff"/><rect x="25" y="38" width="27" height="8" rx="2" fill="#fff"/><path d="M44 2l4 8-4-2-4 2z" fill="var(--ic-c)"/></symbol>
+      <symbol id="i-letter" viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="52" rx="5" fill="var(--ic-a)"/><rect x="10" y="6" width="44" height="14" rx="5" fill="var(--ic-b)"/><circle cx="20" cy="13" r="4" fill="#fff"/><rect x="27" y="11" width="20" height="4" rx="2" fill="#fff"/><rect x="18" y="28" width="28" height="3.5" rx="1.75" fill="#fff"/><rect x="18" y="35" width="28" height="3.5" rx="1.75" fill="#fff"/><rect x="18" y="42" width="18" height="3.5" rx="1.75" fill="#fff"/><path d="M40 46h10v6H40z" fill="var(--ic-c)"/></symbol>
+      <symbol id="i-book" viewBox="0 0 64 64"><path d="M10 12h20a6 6 0 0 1 6 6v36a5 5 0 0 0-5-5H10z" fill="var(--ic-a)"/><path d="M54 12H36a6 6 0 0 0-6 6v36a5 5 0 0 1 5-5h19z" fill="var(--ic-b)"/><path d="M42 12h8v16l-4-3-4 3z" fill="var(--ic-c)"/><rect x="15" y="22" width="12" height="3" rx="1.5" fill="#fff"/><rect x="15" y="30" width="12" height="3" rx="1.5" fill="#fff"/></symbol>
+      <symbol id="i-salary" viewBox="0 0 64 64"><rect x="8" y="34" width="10" height="20" rx="2" fill="var(--ic-a)"/><rect x="22" y="24" width="10" height="30" rx="2" fill="var(--ic-a)"/><rect x="36" y="14" width="10" height="40" rx="2" fill="var(--ic-b)"/><circle cx="48" cy="40" r="11" fill="var(--ic-c)"/><path d="M48 34v12M44.5 37.5c0-2 7-2 7 0s-7 2-7 4.5 7 2 7 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="tg-hero">
+    <div>
+      <p class="eyebrow">Lời tác giả</p>
+      <h1 style="margin-top:8px">Chọn nghề mầm non là chọn phụng sự trẻ thơ, nhưng <mark>phụng sự không phải là kiệt sức.</mark></h1>
+      <p class="lead">Nếu anh chị đang đọc những dòng này lúc khuya, khi cả nhà đã ngủ mà điện thoại vẫn sáng, thì có lẽ tôi hiểu mọi cảm nhận của anh chị.</p>
+      <p class="tg-who"><span><b>Vũ Minh Hằng</b><br>Sáng lập và điều hành Mầm Xanh Preschool · <b class="tg-since">Since 2015</b></span></p>
+    </div>
+    <figure class="tg-photo">
+      <img src="img/tac-gia.jpg" alt="Chị Vũ Minh Hằng, nhà sáng lập Mầm Xanh Preschool" width="900" height="1200">
+      <figcaption><b>Vũ Minh Hằng</b></figcaption>
+    </figure>
+  </div>
+
+  <section class="tg-sec">
+    <div class="tg-letter">
+      <p>Người ngoài nhìn vào một ngôi trường mầm non chỉ thấy sự vui tươi, luôn tràn đầy năng lượng. Chỉ người trong cuộc mới biết phía sau là những gì.</p>
+      <p>Người chủ trường phải lo mọi việc qua tay mình, cô giáo hỏi, quản lý hỏi, phụ huynh hỏi, mọi câu trả lời đều nằm trong đầu mình, chỉ cần vắng một buổi là cả trường không thể bình yên. Những điều đã dặn rồi lại phải dặn lại, mỗi người mới đến lại bắt đầu từ đầu. Nhìn các cô thức khuya viết kế hoạch, làm giáo án, mình vừa thương vừa áy náy, rồi tự hỏi: “Chao ôi, sao công việc này mệt và áp lực đến thế?”</p>
+      <p>Mình ngồi bên bữa cơm gia đình mà tâm trí vẫn ở trường. Có những ngày rất mệt, 0 giờ đêm vẫn sáng đèn, nhưng ngày mới vẫn cứ bắt đầu và mọi thứ không đợi mình cân bằng trở lại.</p>
+      <p>Và sâu nhất là nỗi cô đơn, người chủ trường luôn phải là người vững vàng nhất, mình lo cho trẻ, lo cho cô, lo cho phụ huynh, nhưng hiếm có ai hỏi: <span class="tg-q">“Còn anh chị thì sao?”</span></p>
+      <div class="tg-call"><span>Tôi muốn nói với anh chị một điều</span>Anh chị mệt không phải vì anh chị không đủ sức. Anh chị mệt vì đang cố gắng một mình, làm mọi thứ bằng hết tâm can, nhưng chưa thử bước ra, chưa thử chậm lại để tìm một cách khác hay hơn.</div>
+      <p>Tôi biết điều đó, vì hơn mười năm qua, tôi cũng đứng ở đúng vị trí ấy và loay hoay tìm cách bước ra. Với ngôi trường đầu tiên năm 2015, tôi đúng nghĩa là người bê từng viên gạch đỏ, và mọi công việc khác cũng không rời tay tôi. Tôi quản trị trường, đào tạo giáo viên và đi cùng đội ngũ qua từng mùa mưa nắng. Những lần nước mắt rơi, những lần muốn bỏ cuộc, tôi kể sao cho hết.</p>
+      <p>Từ chỗ đứng đó, tôi nhìn thấy cả ba phía: nỗi lo của người chủ, áp lực của người quản lý và sự tận tuỵ của những cô giáo yêu trẻ mà ngày càng cạn sức vì những áp lực vô hình của trách nhiệm.</p>
+      <p>Tôi cũng hiểu ra rằng một ngôi trường đứng vững trên bốn trụ. Như bốn chân của một chiếc bàn, chỉ cần một chân yếu, cả ngôi trường sẽ chênh vênh.</p>
+      <div class="tg-pillars" role="list">
+        <div role="listitem"><b>Tâm</b><small>yêu trẻ và giữ người</small></div>
+        <div role="listitem"><b>Tầm</b><small>nhìn xa và dẫn dắt</small></div>
+        <div role="listitem"><b>Tài</b><small>vận hành bài bản</small></div>
+        <div role="listitem"><b>Tiền</b><small>nuôi dưỡng lâu dài</small></div>
+      </div>
+      <p>Người làm mầm non hiếm khi thiếu Tâm. Điều chúng ta cần là một môi trường để Tầm, Tài và Tiền cũng vững vàng như chính tấm lòng của mình. Triết lý Montessori dạy tôi rằng trẻ không cần người lớn làm thay, mà cần một môi trường được chuẩn bị chu đáo để tự mình lớn lên.</p>
+      <p class="tg-big">Người lớn cũng vậy.</p>
+      <p>Một ngôi trường tự vận hành được không phải vì người chủ làm nhiều hơn, làm cả chủ nhật và làm thay việc của nhân viên, mà vì ai cũng biết rõ việc của mình. Khi mọi thứ đều rõ ràng, mỗi người tự biết cách làm phần mình mà không cần chờ hỏi. Khi những việc lặp đi lặp lại được giao cho công cụ, các cô có thêm thời gian cho trẻ, người quản lý có thêm khoảng lặng để nghĩ xem mình sẽ mang lại những điều gì sáng tạo hơn cho trẻ, còn người chủ được đứng ở vị trí bao quát và định hướng. Đó là lúc ngôi trường tự vận hành.</p>
+      <p>Tôi luôn nhắn nhủ với đồng đội của mình: <b>“Hãy làm việc thông minh, thay vì cần mẫn đến kiệt sức.”</b> Ở 3 cơ sở Mầm Xanh Preschool, tôi vận hành bằng cách luôn đứng ở phía sau, và việc tôi làm nhiều nhất là giúp nhân sự phát huy tốt nhất năng lực của mình. Vì thế, tôi có những người quản lý tâm huyết, tận tâm, cùng một đội ngũ luôn chọn làm việc với tinh thần phụng sự, tự hào là thành viên Mầm Xanh Preschool, rõ ràng về lộ trình thăng tiến và được hỗ trợ mọi mặt về công cụ, phương pháp làm việc hiệu quả.</p>
+      <div class="tg-step">
+        <p>Mười năm tôi đi, bây giờ anh chị <b>chỉ cần một bước.</b></p>
+        <p>Ngay khi mở công cụ đầu tiên, anh chị đã bắt đầu trở thành người chủ trường <strong class="hl">dẫn dắt</strong>, thay vì người <strong class="hl2">gánh vác</strong> mọi việc.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tg-imagine">
+    <p class="eyebrow">Mầm Xanh Preschool</p>
+    <h2 style="margin-top:6px">Hãy hình dung…</h2>
+    <div class="tg-grid">
+      <div class="tg-it t1"><svg aria-hidden="true"><use href="#i-plan"/></svg><p>Khi <b>kế hoạch năm, tháng, tuần</b> chuẩn theo Chương trình mới nhất sẵn sàng sau vài lần bấm, các cô bước vào lớp với học liệu trong tay và trọn vẹn tâm trí cho trẻ.</p></div>
+      <div class="tg-it t2"><svg aria-hidden="true"><use href="#i-letter"/></svg><p>Khi <b>thực đơn, thông báo, thư mời, giấy chứng nhận</b> mang logo trường, ba mẹ cảm nhận được sự chỉn chu trong từng trang giấy.</p></div>
+      <div class="tg-it t3"><svg aria-hidden="true"><use href="#i-book"/></svg><p>Khi <b>quy trình, sổ tay, văn hoá trường</b> đã rõ ràng, người mới tự tin làm đúng ngay từ ngày đầu.</p></div>
+      <div class="tg-it t4"><svg aria-hidden="true"><use href="#i-salary"/></svg><p>Khi <b>bảng lương tự tính</b> trong vài phút và <b>sức khoẻ tài chính</b> hiện rõ như một bức tranh, anh chị nhẹ lòng để nhìn xa hơn.</p></div>
+    </div>
+    <div class="tg-after">
+      <p>Anh chị nhận ra mình không còn đi một mình. Có cả một cộng đồng chủ trường, và chúng tôi luôn ở đây đồng hành.</p>
+      <p>Và rồi anh chị thấy mình là người chủ trường dẫn dắt, không còn gánh vác mọi việc. Anh chị có thể đặt điện thoại xuống, ăn trọn bữa cơm cùng gia đình, vì biết rằng ở trường, mỗi người đều đang làm tốt phần việc của mình.</p>
+    </div>
+  </section>
+
+  <section class="tg-sec">
+    <div class="tg-end">
+      <p>Hành trình ấy bắt đầu từ một việc nhỏ. Hãy chọn một công cụ và dùng thử ngay hôm nay.</p>
+      <div class="cta-row">
+        <a class="btn cta" href="qua-tang.html">Chọn một công cụ miễn phí</a>
+        <a class="btn light" href="index.html#bang-gia">Xem các gói cho trường</a>
+      </div>
+      <p class="tg-final" style="margin-top:34px">Bởi khi người lớn bình yên,<br>trẻ thơ mới thật sự hạnh phúc.</p>
+      <div class="tg-sign">
+        <span class="hand">Minh Hằng</span>
+        <b>Vũ Minh Hằng</b>
+        <ul>
+          <li>Nhà sáng lập Mầm Xanh Preschool</li>
+          <li>Giám đốc Trung tâm Tư vấn và Đào tạo Mầm Xanh Preschool</li>
+          <li>Giáo viên Montessori quốc tế lứa tuổi 0–3 (AMS) và 3–6 (MIA)</li>
+          <li>Thạc sĩ Giáo dục Quốc tế (MAIED), Horizons University, Pháp</li>
+          <li>Cử nhân Giáo dục Mầm non, Đại học Sư phạm Hà Nội</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="lien-he">
+    <div class="stack">
+      <h2>Bắt đầu bằng một tin nhắn</h2>
+      <p>Dùng thử <a href="qua-tang.html">20 công cụ miễn phí</a>, hoặc nhắn Zalo cho Mầm Xanh Preschool biết trường anh chị đang có bao nhiêu trẻ để được tư vấn đúng gói.</p>
+    </div>
+    <div class="box">
+      <span>Zalo hỗ trợ</span>
+      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
+      <span class="msg" id="z1-msg" aria-live="polite"></span>
+      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
+      <span class="msg" id="z2-msg" aria-live="polite"></span>
+      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
+    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+  </footer>
+</div>
+<script src="js/copy.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/chia-se.js"></script>
+<script src="js/theo-doi.js"></script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>
