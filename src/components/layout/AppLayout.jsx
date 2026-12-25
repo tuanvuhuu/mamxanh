@@ -4,6 +4,7 @@ import * as Icons from 'lucide-react';
 import { NAV_MENU } from '../../data/menu';
 import PageWatermark from '../common/PageWatermark';
 import NoelEffects from '../common/NoelEffects';
+import SproutCornerBadge from '../common/SproutEffect';
 
 function DynIcon({ name, className = 'w-4 h-4' }) {
   const Comp = Icons[name] || Icons.FileText;
@@ -39,6 +40,7 @@ export default function AppLayout({ children, user, onLogout }) {
     <div className="min-h-screen flex flex-col bg-white text-slate-900 relative">
       <PageWatermark />
       <NoelEffects enabled={noelOn} />
+      <SproutCornerBadge />
       <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">

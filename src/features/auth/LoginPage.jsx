@@ -3,6 +3,7 @@ import { Eye, EyeOff, Lock, LogIn, ShieldCheck, User } from 'lucide-react';
 import { authenticate } from '../../data/auth';
 import PageWatermark from '../../components/common/PageWatermark';
 import NoelEffects from '../../components/common/NoelEffects';
+import { SproutSvg } from '../../components/common/SproutEffect';
 
 export default function LoginPage({ onSuccess }) {
   const [username, setUsername] = useState('');
@@ -35,11 +36,14 @@ export default function LoginPage({ onSuccess }) {
       <div className="relative z-10 w-full max-w-md rounded-3xl border border-emerald-100 bg-white/95 backdrop-blur p-6 sm:p-8 shadow-xl space-y-6">
         {/* Thương hiệu Mầm Xanh Preschool */}
         <div className="text-center space-y-2">
-          <img
-            src="/logo/logo.png"
-            alt="Mầm Xanh Preschool"
-            className="w-20 h-20 mx-auto object-contain rounded-2xl border border-emerald-100 p-1.5 bg-white shadow-xs"
-          />
+          <div className="relative w-24 h-20 mx-auto flex items-center justify-center">
+            <img
+              src="/logo/logo.png"
+              alt="Mầm Xanh Preschool"
+              className="w-20 h-20 object-contain rounded-2xl border border-emerald-100 p-1.5 bg-white shadow-xs"
+            />
+            <SproutSvg className="w-10 h-10 -ml-3 self-end" />
+          </div>
           <p className="text-xs font-extrabold uppercase tracking-wider text-orange-600">
             Cổng điều hành nội bộ
           </p>
