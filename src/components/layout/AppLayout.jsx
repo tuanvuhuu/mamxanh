@@ -290,12 +290,12 @@ export default function AppLayout({ children, user, onLogout }) {
 
       <main
         key={pathname}
-        className="mx-page-enter relative z-10 flex-1 mx-auto w-full max-w-[1380px] px-4 sm:px-6 py-6 sm:py-8"
+        className="mx-page-enter relative z-10 flex-1 mx-auto w-full max-w-[1380px] px-4 sm:px-6 py-6 sm:py-8 pb-16"
       >
         {children}
       </main>
 
-      <footer className="no-print border-t border-slate-200 bg-slate-50/60 py-6 mt-10">
+      <footer className="no-print border-t border-slate-200 bg-slate-50/60 py-6 pb-20 sm:pb-6 mt-10">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <span>
             <b className="text-slate-700">Mầm Xanh Preschool</b> · Lạc Đạo – Hưng Yên · Nơi ươm mầm nhân cách và tài năng

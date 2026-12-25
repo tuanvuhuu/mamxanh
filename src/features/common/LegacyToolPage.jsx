@@ -34,7 +34,7 @@ export default function LegacyToolPage() {
       // Ẩn thanh điều hướng cũ bên trong file HTML tĩnh để dùng chung AppLayout React
       const style = doc.createElement('style');
       style.textContent = `
-        header, nav, .topbar, .nav, .hdr, .site-header, .site-footer, footer, .back-home {
+        header, nav, .topbar, .nav, .hdr, .site-header, .site-footer, footer, .back-home, .back, .btn-back, a[href="index.html"], a[href="/"] {
           display: none !important;
         }
         body {

@@ -22,7 +22,10 @@ export default function HoaVonPage() {
       <div className="grid md:grid-cols-2 gap-6">
         <div className="rounded-3xl border border-emerald-100 bg-white/95 p-6 space-y-4 shadow-xs">
           <label className="block text-sm font-bold text-slate-700">
-            Tổng chi phí cố định / tháng (thuê nhà, lương cứng, điện nước...)
+            <span className="flex items-center justify-between gap-2">
+              <span>Tổng chi phí cố định / tháng (thuê nhà, lương cứng...)</span>
+              <span className="font-mono text-xs text-emerald-700">{fmt(fixedCost)}</span>
+            </span>
             <input
               type="number"
               step={1000000}
@@ -32,7 +35,10 @@ export default function HoaVonPage() {
             />
           </label>
           <label className="block text-sm font-bold text-slate-700">
-            Học phí + tiền ăn thu trung bình / bé / tháng
+            <span className="flex items-center justify-between gap-2">
+              <span>Học phí + tiền ăn thu trung bình / bé / tháng</span>
+              <span className="font-mono text-xs text-emerald-700">{fmt(tuition)}</span>
+            </span>
             <input
               type="number"
               step={100000}
@@ -42,7 +48,10 @@ export default function HoaVonPage() {
             />
           </label>
           <label className="block text-sm font-bold text-slate-700">
-            Chi phí biến đổi / bé / tháng (tiền ăn, học liệu, hoa hồng...)
+            <span className="flex items-center justify-between gap-2">
+              <span>Chi phí biến đổi / bé / tháng (tiền ăn, học liệu...)</span>
+              <span className="font-mono text-xs text-emerald-700">{fmt(varCost)}</span>
+            </span>
             <input
               type="number"
               step={100000}
