@@ -14,7 +14,7 @@
   };
 
   /* Logo mẫu Sư Tử Bé: khách chưa tải logo thì file tải xuống tự mang logo này, không bao giờ để trống (chị Hằng chốt 17/11/2026).
-     Logo mẫu không lưu vào máy khách, không dùng để kích hoạt mã, không làm logo mờ cấp phép. */
+     Logo mẫu không lưu vào máy khách, không dùng để mở công cụ, không làm logo mờ cấp phép. */
   /* Bản xem hiện logo minh hoạ Sư Tử Bé; file tải xuống (ảnh, PDF, Word) tự đổi sang logo RMON Ready for future (chị Hằng chốt 17/11/2026) */
   var LOGO_TAI = 'data:image/png;base64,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';
   function logoTai(){ return coLogo() ? P.logo : LOGO_TAI; }
@@ -170,9 +170,7 @@
   }
 
   /* ---------- Cổng tải file (đã mở khoá chạy trực tiếp trên trình duyệt) ---------- */
-  function gate(mau, cb){
-    cb();
-  }
+  function gate(m, cb){ cb(); }
   function send(){ /* local-only: không gửi dữ liệu ra ngoài */ }
 
   /* ---------- Xuất file ---------- */
@@ -215,10 +213,7 @@
       return next();
     });
   }
-  function need(msg){
-    if (!P.name) { msg('Anh chị điền tên trường trước nhé.'); var n = document.getElementById('mau-name'); if (n) n.focus(); return true; }
-    return false;
-  }
+  function need(){ return false; }
 
   /* contenteditable: dán chữ thường, Enter tạo đoạn mới */
   document.addEventListener('paste', function(e){
@@ -322,7 +317,7 @@
       return null;
     }, function(){ return null; });
   }
-  /* Khi đã có bản quyền: dùng đúng tên trường, logo đã gắn với mã, không cho đổi */
+  /* Khi đã có nội bộ: dùng đúng tên trường, logo đã gắn với mã, không cho đổi */
   function applyLic(){ var l = lic(); if (!l) return; P.name = l.truong; P.logo = l.logo; P.locked = l.ma; macDinh(); subs.forEach(function(f){ f(P); }); }
   function licenseBox(el){ if (el) el.innerHTML = ""; return; }
   function _oldLicenseBox(el, sp, onOk){
@@ -361,16 +356,16 @@
         var g0 = l.san_pham.indexOf(sp) > -1 ? sp : goiCua(l);
         el.className = 'lic-box';
         el.innerHTML = '<div><b>Mã ' + esc(l.ma) + ' đã hết hạn ngày ' + ngay(hetHan(l)) + '</b><span>Các file anh chị đã tải về vẫn dùng bình thường. Gia hạn thêm 1 năm để tạo file mới mang logo ' + esc(l.truong) + '.</span></div>' +
-          '<a class="btn cta small" href="thanh-toan.html#' + g0 + '">Gia hạn ' + ((SP[g0] || [])[1] || '') + '/năm</a>' +
+          '<a class="btn cta small" href="van-hoa-quy-trinh.html#' + g0 + '">Gia hạn ' + ((SP[g0] || [])[1] || '') + '/năm</a>' +
           '<a class="btn ghost small" href="https://zalo.me/0981810826" target="_blank" rel="noopener">Nhắn Zalo Mầm Xanh Preschool</a>';
         if (window.RMTD) window.RMTD.ghi('het_han', sp);
         var pf2 = document.getElementById('mau-profile'); if (pf2) pf2.hidden = true;
         return;
       }
       el.className = 'lic-box';
-      el.innerHTML = '<div><b>Bản xem thử</b><span>Gói <b>' + info[0] + ' ' + info[1] + '</b>: chuyển khoản, Mầm Xanh Preschool gửi mã về số điện thoại của anh chị. Nhập mã để tải file đầy đủ mang logo trường.</span></div>' +
-        '<a class="btn cta small" href="thanh-toan.html#' + sp + '">Mua gói ' + info[1] + '</a>' +
-        (goiMo(sp) === 'thanh-vien-gv' ? '<a class="btn ghost small" href="thanh-toan.html#thanh-vien-gv">RMON Plus 299K/năm: mở mọi công cụ dưới 100K</a>' : goiMo(sp) ? '<a class="btn ghost small" href="thanh-toan.html#thanh-vien-vang">RMON Pro 599K/năm: mở mọi công cụ giáo viên</a>' : '') +
+      el.innerHTML = '<div><b>Bản xem trực tiếp</b><span>Gói <b>' + info[0] + ' ' + info[1] + '</b>: chuyển khoản, Mầm Xanh Preschool gửi mã về số điện thoại của anh chị. Nhập mã để tải file đầy đủ mang logo trường.</span></div>' +
+        '<a class="btn cta small" href="van-hoa-quy-trinh.html#' + sp + '">Mua gói ' + info[1] + '</a>' +
+        (goiMo(sp) === 'thanh-vien-gv' ? '<a class="btn ghost small" href="van-hoa-quy-trinh.html#thanh-vien-gv">RMON Plus 299K/năm: mở mọi công cụ dưới 100K</a>' : goiMo(sp) ? '<a class="btn ghost small" href="van-hoa-quy-trinh.html#thanh-vien-vang">RMON Pro 599K/năm: mở mọi công cụ giáo viên</a>' : '') +
         '<form class="lic-form" novalidate><input id="lic-ma" placeholder="Mã kích hoạt RM-…" autocomplete="off"><input id="lic-sdt" type="tel" inputmode="numeric" placeholder="Số điện thoại đã đăng ký"><button class="btn small" type="submit">Kích hoạt</button><p class="lic-msg" aria-live="polite"></p></form>';
       var pre = get('rmonos-ma-cho'); if (pre) { el.querySelector('#lic-ma').value = pre.ma || ''; el.querySelector('#lic-sdt').value = pre.sdt || ''; }
       var tl = get('rmonos-tb-loi'); if (tl && tl.loi) { el.querySelector('.lic-msg').textContent = tl.loi; try { localStorage.removeItem('rmonos-tb-loi'); } catch (e) {} }
@@ -393,7 +388,7 @@
         function fail(){ m.textContent = 'Mất mạng, anh chị thử lại nhé.'; }
         function ask(ok){
           var box = document.createElement('div'); box.className = 'gate';
-          box.innerHTML = '<div class="gate-card lic-ask"><p class="eyebrow">Xác nhận bản quyền</p><h3>Tài liệu này sẽ mang tên trường anh chị</h3>' +
+          box.innerHTML = '<div class="gate-card lic-ask"><p class="eyebrow">Xác nhận nội bộ</p><h3>Tài liệu này sẽ mang tên trường anh chị</h3>' +
             '<div class="lic-prev"><span class="lp-logo"><img src="' + P.logo + '" alt=""></span><b>' + esc(P.name) + '</b></div>' +
             '<p class="gate-sub">Logo và tên trường sẽ được gắn cùng mã này, để mọi tài liệu tải về luôn là của riêng trường mình. Sau khi kích hoạt sẽ không đổi được nữa, anh chị kiểm tra lại giúp Mầm Xanh Preschool một chút nhé.</p>' +
             '<div class="toolbar"><button class="btn cta" type="button" data-ok>Đúng rồi, kích hoạt</button><button class="btn ghost" type="button" data-no>Để tôi sửa lại</button></div></div>';

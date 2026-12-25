@@ -1,4 +1,4 @@
-/* Mầm Xanh Preschool · tạo file Excel bản quyền: giải mã mẫu, gắn logo mờ nền (watermark), tên trường, đầu trang in, khoá trang tính */
+/* Mầm Xanh Preschool · tạo file Excel nội bộ: giải mã mẫu, gắn logo mờ nền (watermark), tên trường, đầu trang in, khoá trang tính */
 (function(){
   var URL0 = 'https://itqpoqksprebkwuyprxr.supabase.co/rest/v1/rpc/', AK = 'sb_publishable_YEFpX7r1GEzsaenztqQsWw_PHw2uQXM';
   function rpc(fn, b){ return fetch(URL0 + fn, { method: 'POST', headers: { apikey: AK, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function(r){ return r.json(); }); }
@@ -8,7 +8,7 @@
   /* băm mật khẩu khoá trang tính kiểu Excel */
   function pwHash(pw){ var h = 0; for (var i = pw.length - 1; i >= 0; i--) { h = ((h >> 14) & 1) | ((h << 1) & 0x7fff); h ^= pw.charCodeAt(i); } h = ((h >> 14) & 1) | ((h << 1) & 0x7fff); h ^= pw.length; h ^= 0xCE4B; return h.toString(16).toUpperCase(); }
 
-  /* ảnh nền: logo trường to, mờ + tên trường + dòng bản quyền, lặp khắp trang tính */
+  /* ảnh nền: logo trường to, mờ + tên trường + dòng nội bộ, lặp khắp trang tính */
   function watermark(logo, name, ma){
     return new Promise(function(ok){
       var img = new Image();

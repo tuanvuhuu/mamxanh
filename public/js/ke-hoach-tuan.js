@@ -141,7 +141,7 @@
   M.fit(po, $('ly-wrap'), W, H);
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && M.owns(SPK))); }
-  function paid(){ M.chonThang(S.m); if (M.owns(SPK)) { var lt = M.loiThang(SPK, S.m); if (!lt) return true; msg(lt); return false; } msg('Đây là bản xem thử. Cô mua gói Kế hoạch tháng và tuần 99.000đ và nhập mã để tải file mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ M.chonThang(S.m); if (M.owns(SPK)) { var lt = M.loiThang(SPK, S.m); if (!lt) return true; msg(lt); return false; } msg(' Cô sử dụng Kế hoạch tháng và tuần 99.000đ và bấm để tải file mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function file(all){ return 'ke-hoach-tuan-' + (all ? 'thang-' + S.m : 't' + S.m + '-tuan-' + (S.w + 1)) + '-' + M.slug(age().ten.replace(/^.*?(\d)/, '$1')); }
 
   /* ---------- PDF ---------- */

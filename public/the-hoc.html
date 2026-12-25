@@ -81,7 +81,7 @@
 
   <div class="hero simple">
     <div class="stack">
-      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · 99.000đ</p>
+      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · Nội bộ</p>
       <h1>Bộ thẻ học theo chủ đề năm học</h1>
       <p class="lead">Hơn 100 thẻ hình vẽ đẹp cho 9 chủ đề, in A4 có đường cắt, mặt sau logo trường, trình chiếu lật thẻ trên tivi lớp.</p>
       
@@ -171,7 +171,7 @@
     });
     po.style.setProperty('--tc', t.c);
     po.className = 'poster th th-s' + S.size + (S.txt === 'hoa' ? ' th-up' : '') + (S.bd ? ' th-bd' : '') + (S.cut ? ' th-cut' : '');
-    po.innerHTML = (own ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') +
+    po.innerHTML = (own ? '' : '<div class="wm no-print"><span></span></div>') +
       '<div class="th-head"><div class="ps-logo">' + M.logo() + '</div><b>' + e(P.name || 'Mầm non Sư Tử Bé') + '</b><span>Thẻ học · ' + e(t.cd) + (pg.back ? ' · mặt sau' : '') + '</span></div>' +
       '<div class="th-grid" style="grid-template-columns:repeat(' + cols + ',1fr);grid-template-rows:repeat(' + rows + ',1fr)">' + cells.map(function(x){ return '<div class="th-cell">' + x + '</div>'; }).join('') + '</div>' +
       '<div class="th-foot"><span>' + M.brand('left-short') + '</span><span>Tờ ' + (idx + 1) + '/' + total + (own ? ' · Dành riêng cho ' + e(P.name) : '') + '</span></div>';
@@ -189,7 +189,7 @@
 
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && M.owns(SPK))); }
-  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản xem thử. Cô mua gói Bộ thẻ học 99.000đ và nhập mã để tải đủ bộ thẻ mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản nội bộ. Cô mở công cụ Bộ thẻ học Nội bộ và chọn mẫu để tải đủ bộ thẻ mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function pdf(list, name){
     var keep = S.pg;
     msg('Đang tạo PDF ' + list.length + ' trang…');
@@ -207,7 +207,7 @@
     sc.style.setProperty('--tc', t.c);
     sc.parentNode.classList.toggle('th-up', S.txt === 'hoa');
     if (!own && V.i >= FREE) {
-      sc.innerHTML = '<div class="th-lock"><span>Bản xem thử chỉ chiếu ' + FREE + ' thẻ đầu.</span><span style="font-weight:500;font-size:.8em">Mua gói Bộ thẻ học 99.000đ để chiếu đủ ' + n + ' thẻ và in cả 9 chủ đề.</span><a class="btn cta" href="thanh-toan.html#the-hoc">Mua gói 99.000đ</a></div>';
+      sc.innerHTML = '<div class="th-lock"><span>Bản xem thử chỉ chiếu ' + FREE + ' thẻ đầu.</span><span style="font-weight:500;font-size:.8em">Mở công cụ Bộ thẻ học Nội bộ để chiếu đủ ' + n + ' thẻ và in cả 9 chủ đề.</span><a class="btn cta" href="van-hoa-quy-trinh.html#the-hoc">Mở công cụ Nội bộ</a></div>';
     } else {
       var it = t.items[V.i];
       sc.innerHTML = '<div class="th-im">' + THA.svg(it[0]) + '</div><div class="th-w' + (V.hide && !V.w ? ' hid' : '') + '">' + e(it[1]) + '</div>';

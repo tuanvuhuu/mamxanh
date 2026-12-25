@@ -231,7 +231,7 @@
   function page(t, p, m){
     var svg = D.svg(t, p, m).replace('width="100%" height="100%"', 'width="1160" height="1588"');
     po.className = 'poster th th2 psk ' + m;
-    po.innerHTML = (M.owns(SPK) ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') +
+    po.innerHTML = (M.owns(SPK) ? '' : '<div class="wm no-print"><span></span></div>') +
       '<div class="th2-top"><span class="th2-logo">' + M.logo('sch-lg') + '<span class="sch-nm">' + M.esc(P.name || 'Mầm non Sư Tử Bé') + '</span></span></div>' +
       '<div class="th2-art psk-art">' + svg + '</div>' +
       '<div class="th2-foot os-row"><span>' + M.brand('left') + ' · In A4, tỉ lệ 100%</span>' + M.brand('right') + '</div>';
@@ -249,7 +249,7 @@
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.add('ly-ok'); }
   function kieu(){ return S.m === 'line' ? 'to-mau' : 'in-mau'; }
-  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản xem thử. Cô mua gói Phiếu học tập 99K và nhập mã để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản nội bộ. Cô mở công cụ Phiếu học tập 99K và chọn mẫu để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function run(list, file, ok){
     if (!paid() || M.need(msg)) return;
     (function(cb){ cb(); })(function(){

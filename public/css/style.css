@@ -1730,3 +1730,47 @@ td.sp.yes{color:var(--orange-deep)}
 #kt-age button small,#ga-age button small{display:block;font-size:.76rem;font-weight:600;opacity:.82}
 #kt-age button[aria-pressed="true"] small,#ga-age button[aria-pressed="true"] small{color:rgba(255,255,255,.92);opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}}
+
+/* === Ẩn hoàn toàn khung bản quyền / watermark / nâng cấp trên cổng nội bộ Mầm Xanh === */
+#lic,.lic-box,.bq-note,.upsell,.xv-stamp,.wm,.wm-tag,.pz-badge,.gt-fab,.gt-strip{display:none !important}
+
+/* === Responsive toàn diện cho mọi màn hình (Tablet / Mobile / Điện thoại nhỏ) === */
+html,body{max-width:100%;overflow-x:clip}
+img,svg,canvas,video{max-width:100%;height:auto}
+.table-wrap,.app-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:980px){
+  .wrap{padding-inline:4px}
+  .hero{grid-template-columns:1fr;gap:24px;padding-block:28px 32px}
+  .cards.c4,.cards.c3,.mx-tools{grid-template-columns:repeat(2,1fr)}
+  .editor{grid-template-columns:1fr;gap:16px}
+  .ed-main{position:static}
+}
+@media (max-width:768px){
+  body{font-size:15px}
+  .nav{padding-block:8px;gap:8px 12px}
+  .nav nav{width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:14px;padding-bottom:4px;white-space:nowrap;scrollbar-width:none}
+  .nav nav::-webkit-scrollbar{display:none}
+  .cards,.cards.c2,.cards.c3,.cards.c4,.pillars,.pillars-sec .pillars2,.paths,.tool-cards,.vh-grid,.vh-rules,.vh-role-cols,.vh-signs,.ga-in{grid-template-columns:1fr !important}
+  .vh-role,.vh-card,.tool,.app-slip{padding:14px}
+  .app-cfg{flex-direction:column;align-items:stretch}
+  .app-cfg label{justify-content:space-between}
+  .app-cfg .btn{width:100%;justify-content:center}
+  .toolbar,.cta-row{gap:8px}
+  .toolbar .btn,.cta-row .btn{min-height:42px;flex:1 1 auto;justify-content:center}
+  #kt-age,#ga-age,#kt-m,#ga-m{display:flex;flex-wrap:wrap;gap:6px}
+  #kt-age button,#ga-age button{flex:1 1 calc(50% - 6px);min-width:132px;padding:8px 10px}
+}
+@media (max-width:480px){
+  body{padding-left:12px;padding-right:12px}
+  h1{font-size:1.55rem}
+  h2{font-size:1.25rem}
+  .logo img{height:40px;width:40px}
+  .logo .os{font-size:.95rem}
+  .mx-hero-stats{grid-template-columns:1fr}
+  .vh-meta{grid-template-columns:1fr 1fr}
+  .vh-tabs{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding-bottom:4px}
+  .vh-tab{flex:none}
+  .toolbar .btn,.cta-row .btn{width:100%}
+  .app-kpis{grid-template-columns:1fr}
+  footer{flex-direction:column;align-items:flex-start;text-align:left}
+}

@@ -38,7 +38,7 @@
   function frame(right, inner, idx, total, c){
     var ok = own();
     po.style.setProperty('--sc', c || '#2a7f88');
-    return (ok ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') +
+    return (ok ? '' : '<div class="wm no-print"><span>MẦM XANH PRESCHOOL</span></div>') +
       '<div class="mt-head"><div class="ps-logo">' + M.logo() + '</div><b>' + e(P.name || 'Mầm Xanh Preschool') + '</b><span>' + right + '</span></div>' +
       '<div class="mt-body">' + inner + '</div>' +
       '<div class="mt-foot"><span>' + M.brand('left-short') + '</span><span>' + e(C.ten || 'Bộ thẻ Montessori') + ' · Tờ ' + (idx + 1) + '/' + total + '' + '</span></div>';
@@ -190,7 +190,7 @@
     var out = []; g.units.forEach(function(x, i){ out = out.concat(unitPages(g, i)); }); return out;
   }
   function viewPages(){ var g = grp(); return g.per ? allPages(g) : unitPages(g, ui()); }
-  function render(p, i, n){ po.className = 'poster mt'; po.innerHTML = p.full ? (own() ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') + p.h() : frame(e(p.r), p.h(), i, n, p.c); fitPoems(); }
+  function render(p, i, n){ po.className = 'poster mt'; po.innerHTML = p.full ? (own() ? '' : '<div class="wm no-print"><span>MẦM XANH PRESCHOOL</span></div>') + p.h() : frame(e(p.r), p.h(), i, n, p.c); fitPoems(); }
 
   /* ---------- giao diện ---------- */
   /* icon nhóm: màu đầy đủ, mỗi nhóm một nền tròn tươi */
@@ -244,7 +244,7 @@
 
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && own())); }
-  function paid(){ if (own()) return true; msg('Đây là bản xem thử. Cô mua ' + (C.ten || 'Bộ thẻ Montessori') + ' ' + (C.gia || '') + ' và nhập mã để tải đủ các nhóm thẻ mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (own()) return true; msg(' Cô mua ' + (C.ten || 'Bộ thẻ Montessori') + ' ' + (C.gia || '') + ' và bấm để tải đủ các nhóm thẻ mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function pdf(list, name){
     msg('Đang tạo PDF ' + list.length + ' trang…');
     var g = grp(), pics = g.id === 'tho' ? D.THO : g.id === 'dong-dao' ? D.DONG_DAO : [];

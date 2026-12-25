@@ -33,7 +33,7 @@
     <div class="stack">
       <p class="eyebrow"><a href="qua-tang.html" style="text-decoration:none;color:inherit">Công cụ miễn phí</a> · Chuyên môn</p>
       <h1>Kế hoạch tháng và tuần theo chương trình mới</h1>
-      <p class="lead">Khớp với Kế hoạch năm học miễn phí: mỗi tháng có yêu cầu cần đạt trọng tâm và hoạt động từng tuần theo 5 lĩnh vực Thể chất, Tình cảm – xã hội, Ngôn ngữ, Nhận thức, Nghệ thuật. Gói Kế hoạch tháng và tuần 99.000đ/tháng (kèm <a href="ke-hoach-tuan.html">kế hoạch tuần</a>), tháng mới mở từ ngày 25 tháng trước. Xem thử miễn phí, nhập mã để tải file mang logo trường.</p>
+      <p class="lead">Khớp với Kế hoạch năm học miễn phí: mỗi tháng có yêu cầu cần đạt trọng tâm và hoạt động từng tuần theo 5 lĩnh vực Thể chất, Tình cảm – xã hội, Ngôn ngữ, Nhận thức, Nghệ thuật. Gói Kế hoạch tháng và tuần Nội bộ/tháng (kèm <a href="ke-hoach-tuan.html">kế hoạch tuần</a>), tháng mới mở từ ngày 25 tháng trước. Xem thử miễn phí, chọn mẫu để tải file mang logo trường.</p>
       
     </div>
   </div>
@@ -108,7 +108,7 @@
   }
   function draw(){
     var p = plan(), own = M.owns(SPK) && !M.moThang(SPK, S.m), yy = (S.m >= 9 ? 0 : 1);
-    po.innerHTML = (own ? '<div class="wm-logo">' + M.logo() + '</div>' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') +
+    po.innerHTML = (own ? '<div class="wm-logo">' + M.logo() + '</div>' : '<div class="wm no-print"><span></span></div>') +
       '<div class="ps-head"><div class="ps-logo">' + M.logo() + '</div><div class="ps-title"><p>Kế hoạch giáo dục tháng ' + S.m + ' · ' + e(S.lop || 'Lớp') + ' · ' + e(age().ten) + '</p><h3>Chủ đề: ' + e(p.cd) + '</h3><span class="kh-sch">' + e(P.name || 'Mầm non Sư Tử Bé') + ' · ' + p.tuan + ' tuần · ' + e(p.sk) + '</span></div></div>' +
       '<div class="kh-in" id="kh-in">' + (S.html[key()] || inner()) + '</div>' +
       '<div class="ps-foot"><span>' + M.brand('left') + ' · CT GDMN thí điểm 2026 – 2027' + (own ? ' · Dành riêng cho ' + e(P.name) : '') + '</span></div>';
@@ -119,7 +119,7 @@
   M.fit(po, $('ly-wrap'), 1400, 990);
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && M.owns(SPK))); }
-  function paid(){ M.chonThang(S.m); if (M.owns(SPK)) { var lt = M.loiThang(SPK, S.m); if (!lt) return true; msg(lt); return false; } msg('Đây là bản xem thử. Anh chị mua gói Kế hoạch tháng và tuần 99.000đ và nhập mã để tải file mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ M.chonThang(S.m); if (M.owns(SPK)) { var lt = M.loiThang(SPK, S.m); if (!lt) return true; msg(lt); return false; } msg('Đây là bản nội bộ. Anh chị mở công cụ Kế hoạch tháng và tuần Nội bộ và chọn mẫu để tải file mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function file(){ return 'ke-hoach-thang-' + S.m + '-' + M.slug(plan().cd); }
   $('b-png').onclick = function(){ if (!paid() || M.need(msg)) return; msg('Đang tạo ảnh…'); M.png(po, file()).then(function(){ msg('Đã tải kế hoạch tháng.'); }, function(){ msg('Chưa tạo được ảnh, anh chị thử lại nhé.'); }); };
   $('b-pdf').onclick = function(){ if (!paid() || M.need(msg)) return; msg('Đang tạo PDF…'); M.pdf(po, file(), 'landscape').then(function(){ msg('Đã tải PDF A4 ngang.'); }, function(){ msg('Chưa tạo được PDF, anh chị thử lại nhé.'); }); };

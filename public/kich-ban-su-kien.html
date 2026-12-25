@@ -126,7 +126,7 @@
 
   <div class="hero simple compact">
     <div class="stack">
-      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · 99.000đ</p>
+      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · Nội bộ</p>
       <h1>Kịch bản MC và chương trình sự kiện</h1>
       <p class="lead">10 sự kiện trong năm, có sẵn chương trình từng phút, lời dẫn MC đầy đủ, phân công, lời nhắn phụ huynh. Cô điền tên trường, ngày giờ, MC, lớp biểu diễn là lời dẫn tự điền.</p>
       
@@ -319,7 +319,7 @@
       ? '<div class="kb-top"><div class="kb-lg">' + M.logo() + '</div><div class="kb-tt"><p class="kb-sch">' + e(P.name || 'Mầm non Sư Tử Bé') + '</p><p class="kb-eb">KỊCH BẢN CHƯƠNG TRÌNH</p><h2 class="kb-h1">' + e(MD.title) + '</h2></div></div>' +
         '<div class="kb-info">' + MD.info.map(function(r){ return '<div><span>' + r[0] + '</span><b>' + e(r[1]) + '</b></div>'; }).join('') + '</div>'
       : '<div class="kb-run"><div class="kb-lg">' + M.logo() + '</div><p><b>' + e(MD.title) + '</b>' + e(P.name || 'Mầm non Sư Tử Bé') + ' · ' + e(MD.info[0][1]) + '</p></div>';
-    return '<div class="kb-pg" style="' + st + '">' + (own ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') + top + '<div class="kb-body"></div>' +
+    return '<div class="kb-pg" style="' + st + '">' + (own ? '' : '<div class="wm no-print"><span></span></div>') + top + '<div class="kb-body"></div>' +
       '<div class="kb-foot"><span>' + M.brand('left') + '</span><span>Trang ' + (i + 1) + '/' + (N || '…') + '</span></div></div>';
   }
   var hold = document.createElement('div'); hold.className = 'kb-hold'; hold.setAttribute('aria-hidden', 'true');
@@ -372,7 +372,7 @@
   M.fit(po, $('ly-wrap'), 1240, 1754);
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && M.owns(SPK))); }
-  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản xem thử. Cô mua gói Kịch bản MC sự kiện 99.000đ và nhập mã để tải và chép kịch bản mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản nội bộ. Cô mở công cụ Kịch bản MC sự kiện Nội bộ và chọn mẫu để tải và chép kịch bản mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function file(){ return 'kich-ban-' + ev().id + '-' + M.slug(P.name); }
 
   $('b-pdf').onclick = function(){

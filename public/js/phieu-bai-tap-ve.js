@@ -257,7 +257,7 @@ window.PBV = function(kind, SPK, tenGoi, ALT, gia){
     var d = make(id), mk = MAS[hash(id) % MAS.length];
     function f(v, w){ return '<b style="--w:' + w + 'px">' + e(v || '') + '</b>'; }
     var cf = [[-40, 150, 120], [380, -50, 90], [700, 190, 60], [930, -30, 140], [560, 30, 26], [250, 220, 34]].map(function(q){ return '<i class="cf" style="left:' + q[0] + 'px;top:' + q[1] + 'px;width:' + q[2] + 'px;height:' + q[2] + 'px"></i>'; }).join('');
-    po.innerHTML = '<div class="pb-pg" style="--c:' + d.col + '">' + (own() ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') +
+    po.innerHTML = '<div class="pb-pg" style="--c:' + d.col + '">' + (own() ? '' : '<div class="wm no-print"><span>MẦM XANH PRESCHOOL</span></div>') +
       '<div class="pb-hd">' + cf + '<div class="pb-lg">' + M.logo() + '</div><div class="pb-tt"><p class="pb-sch">' + e(P.name || 'Mầm Xanh Preschool') + '</p><h2 class="pb-h">' + d.title + d.chip + '</h2>' +
       '<div class="pb-who"><span>Bé:' + f(S.ten, 270) + '</span><span>Lớp:' + f(S.lop, 90) + '</span><span>Ngày:' + f(S.ngay, 120) + '</span></div></div>' +
       '<div class="pb-mas"><div class="pb-bub">' + e(d.bub) + '</div>' + cpic(mk, 168) + '</div></div>' +
@@ -280,13 +280,13 @@ window.PBV = function(kind, SPK, tenGoi, ALT, gia){
   $('b-all').textContent = CHU_MODE ? 'Tải cả bộ 29 chữ (PDF)' : 'Tải cả bộ ' + TOAN.length + ' phiếu (PDF)';
 
   M.profileForm($('mau-profile'), ['name', 'logo']);
-  /* Khách đã mua gói cũ (phiếu lẻ, phiếu gộp, thẻ Montessori) vẫn được dùng */
+  /* Khách đã sử dụng cũ (phiếu lẻ, phiếu gộp, thẻ Montessori) vẫn được dùng */
   M.licenseBox($('lic'), own() && !M.owns(SPK) ? ALT.filter(function(k){ return M.owns(k); })[0] : SPK, function(){ draw(); gate(); });
   M.on(function(){ draw(); gate(); });
   M.fit(po, $('ly-wrap'), 1240, 1754);
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && own())); }
-  function paid(){ if (own()) return true; msg('Đây là bản xem thử. Cô mua ' + tenGoi + ' ' + gia + ' và nhập mã để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (own()) return true; msg(' Cô mua ' + tenGoi + ' ' + gia + ' và bấm để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function nameFile(){ return (S.ten ? M.slug(S.ten) + '-' : '') + M.slug(P.name); }
   $('b-one').onclick = function(){
     if (!paid() || M.need(msg)) return;

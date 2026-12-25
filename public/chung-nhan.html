@@ -68,7 +68,7 @@
 
   <div class="hero simple compact">
     <div class="stack">
-      <p class="eyebrow"><a href="index.html#bo-cong-cu" style="text-decoration:none;color:inherit">Bộ công cụ</a> · Giáo viên · 99.000đ</p>
+      <p class="eyebrow"><a href="index.html#bo-cong-cu" style="text-decoration:none;color:inherit">Bộ công cụ</a> · Giáo viên · Nội bộ</p>
       <h1>Chứng nhận cho bé có ảnh, mang logo trường</h1>
       <p class="lead">Tải ảnh của bé, chọn loại chứng nhận và 1 trong 31 phong cách. In cả lớp một lần: chọn nhiều ảnh, tên bé lấy theo tên file. File tạo trực tiếp trên máy cô và tải xuống để in.</p>
     </div>
@@ -210,7 +210,7 @@
     var title = (S.st === 'vuitoi' || S.st === 'cauvong') ? e(t).split('').map(function(c){ return c === ' ' ? ' ' : '<span>' + c + '</span>'; }).join('') : e(t);
     var d2 = window.CN2.deco(S.st);
     po.innerHTML = '<div class="gk-frame cn-frame s-' + S.st + (d2 ? ' cn2' : A.SIDE[S.st] ? ' lay-' + (A.LAY[S.st] || 'c') : '') + '"><div class="gk-deco">' + (d2 || A.cnDeco(S.st)) + '</div>' +
-      (own ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') +
+      (own ? '' : '<div class="wm no-print"><span></span></div>') +
       A.top(S.st, M.logo(), e(P.name || 'Mầm non Sư Tử Bé')) +
       '<h2 class="gk-title" contenteditable="true" data-k="tde">' + title + '</h2>' +
       '<div class="cn-row"><div class="cn-photo">' + window.CN2.wreath(S.st) + photo(k) + (window.CN2.wreath(S.st) ? '' : '<span class="cn-badge">★</span>') + '</div>' +
@@ -237,7 +237,7 @@
   M.fit(po, $('ly-wrap'), 1400, 990);
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && M.owns(SPK))); }
-  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản xem thử. Anh chị mua gói Chứng nhận có ảnh 99.000đ và nhập mã để tải file mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản nội bộ. Anh chị mở công cụ Chứng nhận có ảnh Nội bộ và chọn mẫu để tải file mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function file(k){ return 'chung-nhan-' + M.slug((k && k.ten) || LOAI[S.l][1]); }
   $('b-png').onclick = function(){ if (!paid() || M.need(msg)) return; msg('Đang tạo ảnh…'); draw(); M.png(po, file(kid())).then(function(){ msg('Đã tải chứng nhận. Gửi phụ huynh qua Zalo hoặc in A4 ngang.'); }, function(){ msg('Chưa tạo được ảnh, anh chị thử lại nhé.'); }); };
   $('b-pdf').onclick = function(){

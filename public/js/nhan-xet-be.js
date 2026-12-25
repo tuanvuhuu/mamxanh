@@ -70,7 +70,7 @@
     return '<div class="nx-hd"><div class="nx-logo">' + M.logo() + '</div><div class="nx-tt"><p class="nx-ey">' + e(sub) + '</p><h3>' + (small ? '<small>' + e(small) + '</small>' : '') + e(title) + '</h3><span>' + e(S.lop || 'Lớp') + ' · ' + e(P.name || 'Mầm Xanh Preschool') + '</span></div><div class="nx-art">' + ART + '</div></div>';
   }
   function foot(){ return '<div class="ps-foot"><span>' + M.brand('left') + ' · 5 lĩnh vực phát triển' + '</span></div>'; }
-  function wm(){ return M.owns(SPK) ? '' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>'; }
+  function wm(){ return M.owns(SPK) ? '' : '<div class="wm no-print"><span>MẦM XANH PRESCHOOL</span></div>'; }
 
   function phieu(n){
     var R = rec(n), good = [], up = [];
@@ -177,7 +177,7 @@
   M.fit(po, $('ly-wrap'), 1240, 1754);
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && M.owns(SPK))); }
-  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản xem thử. Cô mua gói Phiếu nhận xét bé 99.000đ và nhập mã để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (M.owns(SPK)) return true; msg(' Cô sử dụng Phiếu nhận xét bé 99.000đ và bấm để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function txt(n){
     var R = rec(n), out = ['PHIẾU NHẬN XÉT ' + kyTxt(true), 'Bé ' + full(n) + ' · ' + (S.lop || 'Lớp') + ' · ' + (P.name || ''), '', mo(n), ''];
     A.forEach(function(a, j){ var l = line(n, j); if (l) out.push('▸ ' + a.ten + ' (' + LV[R.r[a.k]] + '): ' + l.t); });

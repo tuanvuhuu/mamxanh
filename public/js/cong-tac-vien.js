@@ -34,7 +34,7 @@
     if (!$('dk-ok').checked) return say('Cô đọc và đồng ý quy định cộng tác viên nhé.', 'dk-ok');
     m.textContent = 'Đang gửi…';
     rpc('os_ctv_dk', v).then(function(r){
-      if (r && r.can_the) { m.innerHTML = esc(String(r.loi).replace('Thẻ Xanh hoặc Thẻ Vàng', 'gói RMON Plus hoặc RMON Pro').replace('mua thẻ', 'mua gói')) + ' <a href="giao-vien.html#the-thanh-vien">Xem gói Plus, Pro</a>'; return; }
+      if (r && r.can_the) { m.innerHTML = esc(String(r.loi).replace('Thẻ Xanh hoặc Thẻ Vàng', 'gói RMON Plus hoặc RMON Pro').replace('mua thẻ', 'sử dụng')) + ' <a href="giao-vien.html#the-thanh-vien">Xem gói Plus, Pro</a>'; return; }
       if (!r || !r.ok) return say((r && (r.loi || r.message)) || 'Chưa gửi được, cô thử lại nhé.');
       $('ctv-dk').innerHTML = '<div class="ctv-done"><span aria-hidden="true">🎉</span><h3>Mầm Xanh Preschool đã nhận đăng ký của cô</h3><p>Mầm Xanh Preschool sẽ duyệt trong 1 – 2 ngày làm việc và nhắn Zalo số ' + esc(v.p_sdt) + '. Sau khi duyệt, cô vào mục <b>Đã là CTV</b>, nhập số điện thoại và mã PIN để lấy link riêng.</p></div>';
     }, function(){ say('Mất mạng, cô thử lại nhé.'); });
@@ -75,7 +75,7 @@
     box.querySelector('[data-out]').onclick = out;
     box.querySelector('.ctv-btns').addEventListener('click', function(e){
       var b = e.target.closest('[data-a]'); if (!b) return;
-      var txt = 'Bộ công cụ cho giáo viên mầm non: kế hoạch theo chương trình mới, giáo án, chứng nhận cho bé, tranh tô màu… nhiều món miễn phí, in có logo trường. Cô xem thử nhé: ' + link;
+      var txt = 'Bộ công cụ cho giáo viên mầm non: kế hoạch theo chương trình mới, giáo án, chứng nhận cho bé, tranh tô màu… nhiều món miễn phí, in có logo trường. Cô xem trực tiếp nhé: ' + link;
       if (b.dataset.a === 'share') navigator.share({ title: 'Mầm Xanh Preschool', text: txt.replace(/ https:.*$/, ''), url: link }).catch(function(){});
       else try { navigator.clipboard.writeText(txt).then(function(){ $('ctv-cp').textContent = 'Đã chép lời mời và link, cô dán vào Zalo, Facebook nhé.'; }); } catch(x){}
     });
