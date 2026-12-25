@@ -1,4 +1,4 @@
-/* Kế hoạch tuần Nhà trẻ Mầm Xanh Preschool: Dew 1, 2 (12–24 tháng) & Leaf 1, 2 (24–36 tháng) */
+/* Kế hoạch tuần Nhà trẻ Mầm Xanh Preschool: Dew 1, 2 (12–24 tháng) & Leaf 1, 2 (24–36 tháng, đã nạp dữ liệu thật 25–36 tháng) */
 window.KHTU_NT = {
  "dew": {
   "9": {
@@ -2062,7 +2062,7 @@ window.KHTU_NT = {
  },
  "leaf": {
   "9": {
-   "td": "Nhạc vui buổi sáng: vẫy tay, nhún nhảy theo nhịp ; Đi bộ quanh phòng, kéo xe gỗ nhẹ",
+   "td": "Thứ 2, 4, 6: Tập theo lời ca bài: “ Ô sao bé không lắc” - ĐT1: Trẻ đứng tự nhiên, hai tay cầm 2 tai nghiêng đầu về 2 phía phía trái: “Đưa tay ra này nắm lấy cái tai, lắc lư cái đầu” - ĐT2: Trẻ đứng tự nhiên 1 tay đưa thẳng về phía trước sau",
    "ph": [
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Bé đến lớp vui vẻ” tại nhà mỗi tối nhé.",
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Cô giáo và bạn mới” tại nhà mỗi tối nhé.",
@@ -2074,42 +2074,41 @@ window.KHTU_NT = {
      "t": "Bé đến lớp vui vẻ",
      "ns": "Bé đến lớp vui vẻ",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Bé đến lớp vui vẻ, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Bé đến lớp vui vẻ)"
-      ],
-      [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Bé đến lớp vui vẻ)"
+       "Tập rửa tay lau tay cùng cô giáo. Trò chơi: Kéo cưa lừa xẻ"
       ],
       [
        2,
        "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Bé đến lớp vui vẻ"
+       "Trò chơi: Cái gì biến mất Nghe hát: Tay thơm tay ngoan"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Bé đến lớp vui vẻ)"
+       0,
+       "TC 3.1",
+       "Hát và vận động đơn giản theo nhạc bài hát: Múa cho mẹ xem"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Bé đến lớp vui vẻ)"
+       3,
+       "NT 3.4",
+       "Chơi với giấy và bút màu"
+      ],
+      [
+       3,
+       "NT 3.4",
+       "Trò chơi: Tay đẹp Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Bé đến lớp vui vẻ ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Quan sát vườn hoa",
+      "+) Nhận biết: Thời tiết",
+      "+) Tắm nắng",
+      "+) Chơi với đồ chơi",
+      "+) Chơi mắt, mồm, tai"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2130,42 +2129,41 @@ window.KHTU_NT = {
      "t": "Cô giáo và bạn mới",
      "ns": "Cô giáo và bạn mới",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Cô giáo và bạn mới, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Cô giáo và bạn mới)"
+       3,
+       "NT 3.4",
+       "Trò chơi dân gian: Dung dăng dung dẻ"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Cô giáo và bạn mới)"
+       "Nghe bài hát: Trường mầm non của bé."
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Cô giáo và bạn mới"
+       3,
+       "NT 3.4",
+       "- Tô màu bút chì tặng bạn ở góc thư viện"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Cô giáo và bạn mới)"
+       3,
+       "NT 3.4",
+       "- Nhận biết về đồ dùng cá nhân của bé ở góc thư viện."
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Cô giáo và bạn mới)"
+       3,
+       "NT 3.4",
+       "Trò chơi: Cắp cua bỏ giỏ Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Cô giáo và bạn mới ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Tổ chức cho trẻ thăm quan vườn rau",
+      "+) Chơi với đồ chơi",
+      "+) Dạo chơi sân trường và trò chuyện về những điều bé thích.",
+      "+) Tắm nắng",
+      "+) Dạo chơi, tắm nắng và trò chuyện với trẻ về thời tiết"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2186,42 +2184,41 @@ window.KHTU_NT = {
      "t": "Đồ chơi trong lớp",
      "ns": "Đồ chơi trong lớp",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Đồ chơi trong lớp, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Đồ chơi trong lớp)"
+       3,
+       "NT 3.4",
+       "- Tô màu đồ dùng bé thích tại góc thư viện"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Đồ chơi trong lớp)"
+       "Trò chơi: Chọn đồ dùng màu xanh màu đỏ"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Đồ chơi trong lớp"
+       3,
+       "NT 3.4",
+       "NBTN: Quả bóng, búp bê tại góc thư viện"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Đồ chơi trong lớp)"
+       3,
+       "NT 3.4",
+       "Nghe bài hát đồng dao: Úp lá khoai"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Đồ chơi trong lớp)"
+       3,
+       "NT 3.4",
+       "Trò chơi: Tập tầm vông Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Đồ chơi trong lớp ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Hát và vận động đơn giản theo nhạc bài hát: “ Ngày đầu tiên đi học ”.",
+      "+) Tắm nắng",
+      "+) Dạo chơi quan sát thời tiết",
+      "+) Chơi Thi xem ai nhanh",
+      "+) Quan sát các khu vực trong trường."
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2297,7 +2294,7 @@ window.KHTU_NT = {
    ]
   },
   "10": {
-   "td": "Vận động theo nhạc \"Cái mũi\" ; Chạm tay lên đầu, vai, bụng, chân",
+   "td": "Thứ 2, 4, 6 Tập theo lời ca bài: “ Chim mẹ chim con” - Động tác 1: “Cô như chim mẹ... Chim con”: Hai tay giang ngang, hạ tay xuống. - Động tác 2: “Tung cánh... Mau bay tìm về”: Nghiêng người sang 2 bên phải trái. - Đông tác 3: “Ngủ ngon...N",
    "ph": [
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Khuôn mặt đáng yêu” tại nhà mỗi tối nhé.",
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Đôi bàn tay khéo léo” tại nhà mỗi tối nhé.",
@@ -2309,42 +2306,41 @@ window.KHTU_NT = {
      "t": "Khuôn mặt đáng yêu",
      "ns": "Khuôn mặt đáng yêu",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Khuôn mặt đáng yêu, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Khuôn mặt đáng yêu)"
+       3,
+       "NT 3.4",
+       "Trò chơi: “Vượt chướng ngại vật”"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Khuôn mặt đáng yêu)"
+       "Thực hiện sách “Bé làm quen với toán qua hình vẽ”-"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Khuôn mặt đáng yêu"
+       3,
+       "NT 3.4",
+       "Trò chơi “ Ô cửa bí mật”"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Khuôn mặt đáng yêu)"
+       3,
+       "NT 3.4",
+       "Dạy trẻ kỹ năng chào hỏi"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Khuôn mặt đáng yêu)"
+       3,
+       "NT 3.4",
+       "Tô màu cái áo Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Khuôn mặt đáng yêu ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Trò chuyện về đồ chơi ngoài trời",
+      "+) Tắm nắng",
+      "+) Thăm quan vườn rau",
+      "+) NBTN: Đu quay, cầu trượt",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2365,42 +2361,41 @@ window.KHTU_NT = {
      "t": "Đôi bàn tay khéo léo",
      "ns": "Đôi bàn tay khéo léo",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Đôi bàn tay khéo léo, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Đôi bàn tay khéo léo)"
+       3,
+       "NT 3.4",
+       "Trò chơi: “Con bọ dừa”"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Đôi bàn tay khéo léo)"
+       "Thực hiện sách “ Bé làm quen với toán qua hình vẽ”-"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Đôi bàn tay khéo léo"
+       3,
+       "NT 3.4",
+       "Trẻ nghe nhạc dân ca"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Đôi bàn tay khéo léo)"
+       3,
+       "NT 3.4",
+       "Dạy trẻ kỹ năng nói lời xin lỗi"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Đôi bàn tay khéo léo)"
+       3,
+       "NT 3.4",
+       "Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Đôi bàn tay khéo léo ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Trò chuyện về thời tiết",
+      "+) Tắm nắng",
+      "+) Thăm quan vườn hoa",
+      "+) NBTN: hột hạt, viên phấn",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2421,42 +2416,41 @@ window.KHTU_NT = {
      "t": "Đôi chân chạy nhảy",
      "ns": "Đôi chân chạy nhảy",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Đôi chân chạy nhảy, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
        0,
        "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Đôi chân chạy nhảy)"
+       "Trò chơi: “vận động với hộp giấy”"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Đôi chân chạy nhảy)"
+       "Thực hiện sách “Bé xem thời tiết qua hình vẽ”-"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Đôi chân chạy nhảy"
+       3,
+       "NT 3.4",
+       "Trẻ nghe nhạc dân ca"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Đôi chân chạy nhảy)"
+       3,
+       "NT 3.4",
+       "Dạy trẻ kỹ năng nói lời cảm ơn"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Đôi chân chạy nhảy)"
+       3,
+       "NT 3.4",
+       "Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Đôi chân chạy nhảy ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Trò chuyện về thời tiết",
+      "+) Tắm nắng",
+      "+) Thăm quan vườn rau",
+      "+) NBTN: xích đu, đu quay",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2477,42 +2471,41 @@ window.KHTU_NT = {
      "t": "Bé biết giữ vệ sinh",
      "ns": "Bé biết giữ vệ sinh",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Bé biết giữ vệ sinh, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Bé biết giữ vệ sinh)"
+       3,
+       "NT 3.4",
+       "Trò chơi: Cất đồ chơi đúng chỗ"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Bé biết giữ vệ sinh)"
+       "Thực hiện sách trong chủ đề"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Bé biết giữ vệ sinh"
+       3,
+       "NT 3.4",
+       "Trẻ nghe nhạc dân ca"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Bé biết giữ vệ sinh)"
+       3,
+       "NT 3.4",
+       "Dạy trẻ kỹ năng chơi đoàn kết với bạn"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Bé biết giữ vệ sinh)"
+       3,
+       "NT 3.4",
+       "Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Bé biết giữ vệ sinh ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Trò chuyện về thời tiết",
+      "+) Tắm nắng",
+      "+) Thăm quan vườn rau",
+      "+) NBTN: Bầu trời, mây xanh",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2532,7 +2525,7 @@ window.KHTU_NT = {
    ]
   },
   "11": {
-   "td": "Vận động nhẹ theo nhạc \"Cả nhà thương nhau\" ; Dang tay ôm, vỗ tay theo nhịp",
+   "td": "Thứ 2,4,6 Tập theo lời ca bài: “Cả nhà thương nhau” - ĐT1: Trẻ đứng tự nhiên 1 tay đưa thẳng lên cao rồi hạ xuống: “Ba thương con vì con giống mẹ” - ĐT2: Trẻ đứng tự nhiên, 2 tay chống hông nghiêng người sang phía phải, trái, chân đứng im: ",
    "ph": [
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Ba mẹ của bé” tại nhà mỗi tối nhé.",
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Ông bà kính yêu” tại nhà mỗi tối nhé.",
@@ -2544,42 +2537,41 @@ window.KHTU_NT = {
      "t": "Ba mẹ của bé",
      "ns": "Ba mẹ của bé",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Ba mẹ của bé, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết cách đeo khẩu trang, sát khuẩn tay, nâng cao ý thức phòng dịch theo hướng dẫn của bố mẹ và cô giáo khi đến lớp. - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép "
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Ba mẹ của bé)"
+       3,
+       "NT 3.4",
+       "Trò chơi: “Vượt chướng ngại vật”"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Ba mẹ của bé)"
+       "Thực hiện sách “ Bé làm quen với toán qua hình vẽ”- Trang 7"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Ba mẹ của bé"
+       3,
+       "NT 3.4",
+       "Trẻ nghe nhạc dân ca “ Inh lả ơi” Trò chơi “ Ô cửa bí mật”"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Ba mẹ của bé)"
+       3,
+       "NT 3.4",
+       "Dạy trẻ kỹ năng chào chào hỏi"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Ba mẹ của bé)"
+       3,
+       "NT 3.4",
+       "Tô màu cái áo Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Ba mẹ của bé ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Trò chuyện về bác bảo vệ ở nhà đa năng",
+      "+) Tắm nắng",
+      "+) Thăm quan nhà bảo vệ và công việc bác bảo vệ.",
+      "+) NBTN: Bác bảo vệ ở nhà đa năng",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2600,42 +2592,41 @@ window.KHTU_NT = {
      "t": "Ông bà kính yêu",
      "ns": "Ông bà kính yêu",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Ông bà kính yêu, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
        0,
        "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Ông bà kính yêu)"
-      ],
-      [
-       3,
-       "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Ông bà kính yêu)"
-      ],
-      [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Ông bà kính yêu"
-      ],
-      [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Ông bà kính yêu)"
+       "Vận động nhẹ nhàng bài hát “ Mời bạn ăn”"
       ],
       [
        1,
        "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Ông bà kính yêu)"
+       "Thực hiện sách “Giáo dục tình cảm, kỹ năng xã hội”-"
+      ],
+      [
+       3,
+       "NT 3.4",
+       "Dạy trẻ tránh xa đồ dùng gây nguy hiểm."
+      ],
+      [
+       3,
+       "NT 3.4",
+       "Tô màu cái xô cho cô cấp dưỡng"
+      ],
+      [
+       3,
+       "NT 3.4",
+       "Trò chơi: “Chiếc túi kỳ diệu” Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Ông bà kính yêu ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Trò chuyện về công việc các cô nuôi dưỡng",
+      "+) Thăm quan nhà bếp.",
+      "+) NBTN: cái bàn,cái ghế ở nhà đa năng",
+      "+) Chơi với đồ chơi",
+      "+) Tắm nắng"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2656,42 +2647,41 @@ window.KHTU_NT = {
      "t": "Ngôi nhà thân thương",
      "ns": "Ngôi nhà thân thương",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Ngôi nhà thân thương, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Ngôi nhà thân thương)"
+       3,
+       "NT 3.4",
+       "Trẻ hát các bài hát trong chủ đề"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Ngôi nhà thân thương)"
-      ],
-      [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Ngôi nhà thân thương"
-      ],
-      [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Ngôi nhà thân thương)"
+       "Dạy trẻ nói lời cảm ơn"
       ],
       [
        1,
        "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Ngôi nhà thân thương)"
+       "Thực hiện sách “ Giáo dục tình cảm kỹ năng xã hội ”- Trang 7"
+      ],
+      [
+       3,
+       "NT 3.4",
+       "Trò chơi: “Vượt chướng ngại vật”"
+      ],
+      [
+       3,
+       "NT 3.4",
+       "Nặn viên phấn Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Ngôi nhà thân thương ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Tắm nắng",
+      "+) Dạo chơi, nhặt lá trong sân trường",
+      "+) Chơi với đồ chơi",
+      "+) NBTN: Cô giáo của con ở nhà đa năng",
+      "+) Trò chuyện về công việc của cô giáo"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2712,42 +2702,41 @@ window.KHTU_NT = {
      "t": "Chúc mừng cô giáo 20/11",
      "ns": "Chúc mừng cô giáo 20/11",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Chúc mừng cô giáo 20/11, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô về tên, họ và tuổi, công việc của mẹ? - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các khu vực chơi: hoạt "
      ],
      "hh": [
       [
+       3,
+       "NT 3.4",
+       "Tô màu ngôi nhà"
+      ],
+      [
        0,
        "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Chúc mừng cô giáo 20/11)"
+       "Hát và vận động đơn giản theo nhạc bài hát: Con yêu mẹ nhất trên đời"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Chúc mừng cô giáo 20/11)"
+       "Bé lễ phép khi nhận quà"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Chúc mừng cô giáo 20/11"
+       3,
+       "NT 3.4",
+       "Dạy trẻ đọc đồng dao: Gánh gánh gồng gồng."
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Chúc mừng cô giáo 20/11)"
-      ],
-      [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Chúc mừng cô giáo 20/11)"
+       3,
+       "NT 3.4",
+       "Trò chơi “ Tập tầm vông”. Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Chúc mừng cô giáo 20/11 ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Bố, mẹ của bé tại thư viện",
+      "+) KPKH: Nhận biết các công việc của mẹ",
+      "+) Tắm nắng",
+      "+) Ngắm cây trong vườn trường",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2767,7 +2756,7 @@ window.KHTU_NT = {
    ]
   },
   "12": {
-   "td": "Khởi động co duỗi tay chân giữ ấm ; Đi vòng quanh, bước qua dây thấp",
+   "td": "Thứ 3, 5 Tập với động tác: “Tập với cành hoa” - Hô hấp: Tập hít vào, thở ra - Cơ tay – bả vai: + 2 tay đưa dang ngang, hạ xuống. - Cơ bụng – cơ lưng: + Quay người sang 2 bên phải, trái. - Chân: + Bật tại chỗ. Thứ  2,4,6 : Tập với lời ca: Bà",
    "ph": [
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Đồ chơi quen thuộc” tại nhà mỗi tối nhé.",
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Áo ấm mùa đông” tại nhà mỗi tối nhé.",
@@ -2779,42 +2768,41 @@ window.KHTU_NT = {
      "t": "Đồ chơi quen thuộc",
      "ns": "Đồ chơi quen thuộc",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Đồ chơi quen thuộc, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô về tên, họ và tuổi, công việc của mẹ? - Trẻ biết chào cô, chào bố, mẹ ( ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ,  trẻ biết  đổi dép đi trong lớp. - Trẻ tham gia chơi các khu vực chơi: ho"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Đồ chơi quen thuộc)"
+       3,
+       "NT 3.4",
+       "Tô màu đường về nhà (Tạo hình- trang 18)"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Đồ chơi quen thuộc)"
+       "Dạy trẻ đọc đồng dao: Kéo cưa lừa xẻ"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Đồ chơi quen thuộc"
+       3,
+       "NT 3.4",
+       "Rèn trẻ biết tự cất ba lô vào ngăn tủ của mình"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Đồ chơi quen thuộc)"
+       3,
+       "NT 3.4",
+       "Bé LQVT qua hình vẽ - Trang 12"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Đồ chơi quen thuộc)"
+       3,
+       "NT 3.4",
+       "Trò chơi “ Rồng rắn lên mây”. Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Đồ chơi quen thuộc ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Gia đình của bé tại thư viện",
+      "+) LQVT: Ôn - Nhận biết phân biệt phía trước – phía sau của bản thân trẻ",
+      "+) Tắm nắng",
+      "+) Xem tranh về bố, anh chị em của bé",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2835,42 +2823,41 @@ window.KHTU_NT = {
      "t": "Áo ấm mùa đông",
      "ns": "Áo ấm mùa đông",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Áo ấm mùa đông, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô về tên, họ và tuổi, công việc của bố, anh, chị, em của bé - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Áo ấm mùa đông)"
+       3,
+       "NT 3.4",
+       "Tô màu ngôi nhà"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Áo ấm mùa đông)"
+       "Bé chơi với quả bóng và búp bê.."
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Áo ấm mùa đông"
+       3,
+       "NT 3.4",
+       "Dạy trẻ kỹ năng chào hỏi lễ phép"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Áo ấm mùa đông)"
+       0,
+       "TC 3.1",
+       "Hát và vận động đơn giản theo nhạc bài hát: Em yêu cha mẹ và yêu ông bà."
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Áo ấm mùa đông)"
+       3,
+       "NT 3.4",
+       "Trò chơi “ Thả đỉa ba ba”. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Áo ấm mùa đông ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Đồ dùng để uống ( cốc, ấm, chén) tại thư viện",
+      "+) KPKH: Trò chuyện về ông bà nội , ông bà ngoại của bé",
+      "+) Tắm nắng",
+      "+ Chơi: Nốt nhạc diệu kỳ (nốt nhạc được vẽ phấn trên sân trường)",
+      "+) Xem tranh về ông, bà. +) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2891,42 +2878,41 @@ window.KHTU_NT = {
      "t": "Đồ dùng cá nhân",
      "ns": "Đồ dùng cá nhân",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Đồ dùng cá nhân, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ biết vào các khu vực chơi mà trẻ yêu thích trong lớp để chơi."
      ],
      "hh": [
       [
+       3,
+       "NT 3.4",
+       "Tô màu bông hoa tặng bà,tặng mẹ"
+      ],
+      [
        0,
        "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Đồ dùng cá nhân)"
+       "Hát và vận động đơn giản theo nhạc bài hát"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Đồ dùng cá nhân)"
+       "Dạy trẻ biết tự lấy cốc, cầm cốc uống nước đúng cách"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Đồ dùng cá nhân"
+       0,
+       "TC 3.1",
+       "Tập rửa tay, lau tay. Trò chơi vận động “ Đi cầu đi quán"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Đồ dùng cá nhân)"
-      ],
-      [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Đồ dùng cá nhân)"
+       3,
+       "NT 3.4",
+       "Trò chơi “ Thả đỉa ba ba”. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Đồ dùng cá nhân ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Cái bàn, cái ghế tại thư viện",
+      "+) LQVT: Ôn nhận biết hình tròn, hình vuông",
+      "+) Tắm nắng",
+      "+ Chơi trò chơi âm nhạc: Các bài hát trẻ yêu thích trong chủ đề.",
+      "+) Trò chơi hình tròn, hình vuông trên sân trường"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -2947,42 +2933,41 @@ window.KHTU_NT = {
      "t": "Chào Giáng sinh an lành",
      "ns": "Chào Giáng sinh an lành",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Chào Giáng sinh an lành, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Chào Giáng sinh an lành)"
+       3,
+       "NT 3.4",
+       "Trò chơi: Gà vào vườn rau"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Chào Giáng sinh an lành)"
+       "Cho trẻ làm quen với bài hát “ Cây bắp cải”"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Chào Giáng sinh an lành"
+       3,
+       "NT 3.4",
+       "Dạy trẻ kỹ năng tự xúc ăn."
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Chào Giáng sinh an lành)"
+       3,
+       "NT 3.4",
+       "Trò chuyện về một số món ăn được chế biến từ rau"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Chào Giáng sinh an lành)"
+       3,
+       "NT 3.4",
+       "Trò chơi: “Mèo đuổi chuột;” Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Chào Giáng sinh an lành ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Su hào, cải bắp tại thư viện",
+      "+) Nhận biết một số loài rau ở địa phương ( rau muống, rau cải, rau bắp cải, cà rốt, rau củ cải….)",
+      "+) Tắm nắng",
+      "+) Thăm quan vườn rau trường bé.",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3002,7 +2987,7 @@ window.KHTU_NT = {
    ]
   },
   "1": {
-   "td": "Nhún nhảy theo nhạc \"Em yêu cây xanh\" ; Giơ tay cao như cành cây vươn nắng",
+   "td": "Thứ 3,5 Tập với động tác: “Cây cao, cỏ thấp” Tập với động tác: Cây cao, cỏ thấp - Động tác 1:  Cây cao (tập 2-3 lần):  giơ 2 tay lên cao hạ xuống về tư thế chuẩn bị. -  Động tác 2 : Hái hoa (tập 2-3 lần): Hái hoa cúi khom người về phía trướ",
    "ph": [
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Cây xanh quanh bé” tại nhà mỗi tối nhé.",
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Quả ngon bé thích” tại nhà mỗi tối nhé.",
@@ -3014,42 +2999,41 @@ window.KHTU_NT = {
      "t": "Cây xanh quanh bé",
      "ns": "Cây xanh quanh bé",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Cây xanh quanh bé, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Cây xanh quanh bé)"
+       3,
+       "NT 3.4",
+       "Trò chơi: Gà vào vườn rau"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Cây xanh quanh bé)"
+       "Cho trẻ làm quen với bài hát “ Cây bắp cải”"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Cây xanh quanh bé"
+       3,
+       "NT 3.4",
+       "Dạy trẻ kỹ năng tự xúc ăn."
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Cây xanh quanh bé)"
+       3,
+       "NT 3.4",
+       "Trò chuyện về một số món ăn được chế biến từ rau"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Cây xanh quanh bé)"
+       3,
+       "NT 3.4",
+       "Trò chơi: “Mèo đuổi chuột;” Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Cây xanh quanh bé ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Su hào, cải bắp tại thư viện",
+      "+) Nhận biết một số loài rau ở địa phương ( rau muống, rau cải, rau bắp cải, cà rốt, rau củ cải….)",
+      "+) Tắm nắng",
+      "+) Thăm quan vườn rau trường bé.",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3070,42 +3054,41 @@ window.KHTU_NT = {
      "t": "Quả ngon bé thích",
      "ns": "Quả ngon bé thích",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Quả ngon bé thích, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Quả ngon bé thích)"
+       3,
+       "NT 3.4",
+       "Tô màu quả táo"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Quả ngon bé thích)"
+       "Trò chơi thổi bong bóng"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Quả ngon bé thích"
+       3,
+       "NT 3.4",
+       "Nhận biết hành vi đúng sai"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Quả ngon bé thích)"
+       3,
+       "NT 3.4",
+       "Đọc đồng dao cùng cô “ Một tay đẹp”"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Quả ngon bé thích)"
+       3,
+       "NT 3.4",
+       "Ôn bài hát “ Quả” Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Quả ngon bé thích ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) *NBTN: Quả cam, quả chuối tại thư viện",
+      "+) Ôn nhận biết một - nhiều tại nhà đa năng",
+      "+) Tắm nắng",
+      "+) Trò chơi: “Chi chi chành chành”",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3126,42 +3109,41 @@ window.KHTU_NT = {
      "t": "Hoa nở mùa xuân",
      "ns": "Hoa nở mùa xuân",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Hoa nở mùa xuân, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Hoa nở mùa xuân)"
+       3,
+       "NT 3.4",
+       "Dán lá cho cành hoa"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Hoa nở mùa xuân)"
+       "Nghe hát “ Hoa trong vườn”- Dân ca Thanh Hóa"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Hoa nở mùa xuân"
+       3,
+       "NT 3.4",
+       "Bỏ rác đúng nơi quy định."
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Hoa nở mùa xuân)"
+       3,
+       "NT 3.4",
+       "Trẻ xem một số tranh về các loại hoa"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Hoa nở mùa xuân)"
+       3,
+       "NT 3.4",
+       "Trò chơi: “Chi chi chành chành;” Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Hoa nở mùa xuân ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Nhận biết:màu đỏ - màu xanh - màu vàng",
+      "+) Thăm quan vườn vườn hoa trường bé",
+      "+) Tắm nắng",
+      "+) NBTN: Hoa hồng, hoa cúc tại thư viện",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3182,42 +3164,41 @@ window.KHTU_NT = {
      "t": "Bé tưới cây cùng cô",
      "ns": "Bé tưới cây cùng cô",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Bé tưới cây cùng cô, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ thích tham gia các khu vực chơi: Hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng…trẻ chơi theo ý"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Bé tưới cây cùng cô)"
+       3,
+       "NT 3.4",
+       "+) Trò chơi VĐ “ Kéo cưa lừa xẻ”"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Bé tưới cây cùng cô)"
+       "Cho trẻ xem một số tranh ảnh về cây xanh"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Bé tưới cây cùng cô"
+       3,
+       "NT 3.4",
+       "Dạy trẻ tự đi vệ sinh"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Bé tưới cây cùng cô)"
+       3,
+       "NT 3.4",
+       "+) Cùng cô vệ sinh đồ dùng, đồ chơi"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Bé tưới cây cùng cô)"
+       3,
+       "NT 3.4",
+       "Trò chơi: “Lộn cầu vồng” Thưởng phiếu bé ngoan."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Bé tưới cây cùng cô ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Ôn nhận biết một - Nhiều tại nhà đa năng",
+      "+) Quan sát cây bàng ở sân trường",
+      "+) Tắm nắng",
+      "+) NBTN: Cây phượng, cây bàng tại thư viện",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3415,7 +3396,7 @@ window.KHTU_NT = {
    ]
   },
   "3": {
-   "td": "Bắt chước dáng đi của bạn thú ; Vỗ tay, dậm chân vui nhộn theo nhịp",
+   "td": "Thứ 2,4,6 Tập theo lời ca bài: “Mời anh lên tàu lửa” - ĐT1: Trẻ đứng tự nhiên 1 tay đưa thẳng lên cao rồi hạ xuống: “Nào mời anh lên tàu lửa chúng mình đi”. - ĐT2: Trẻ đứng tự nhiên, 2 tay đưa phía trước, đầu gối khụy: “Đi đi khắp nơi mà kh",
    "ph": [
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Chú mèo & cún con” tại nhà mỗi tối nhé.",
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Gà con & vịt bầu” tại nhà mỗi tối nhé.",
@@ -3427,42 +3408,41 @@ window.KHTU_NT = {
      "t": "Chú mèo & cún con",
      "ns": "Chú mèo & cún con",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Chú mèo & cún con, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô hôm nay ai đưa con đi học và đi bằng phương tiện gì? - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các khu "
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Chú mèo & cún con)"
+       3,
+       "NT 3.4",
+       "Trò chơi: Chim và ô tô"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Chú mèo & cún con)"
+       "Thực hành sách “Bé làm quen với toán qua hình vẽ”"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Chú mèo & cún con"
+       3,
+       "NT 3.4",
+       "Kỹ năng: Dạy trẻ biết cách cài khóa mũ bảo hiểm khi đi xe máy, xe đạp điện"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Chú mèo & cún con)"
+       3,
+       "NT 3.4",
+       "Xem tranh một số PTGT đường bộ Trò chơi: Ô tô về bến"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Chú mèo & cún con)"
+       3,
+       "NT 3.4",
+       "Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Chú mèo & cún con ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Xe máy, xe đạp tại thư viện",
+      "+) KPKH: Trò chuyện về 1 số PTGT đường bộ : Xe đạp, xe máy, xích lô, ô tô",
+      "+) Tắm nắng",
+      "+) Quan sát thời tiết",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3483,42 +3463,41 @@ window.KHTU_NT = {
      "t": "Gà con & vịt bầu",
      "ns": "Gà con & vịt bầu",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Gà con & vịt bầu, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô về tên các phương tiện giao thông đường thủy? - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các khu vực chơ"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Gà con & vịt bầu)"
+       3,
+       "NT 3.4",
+       "Trò chơi: Ai tinh mắt hơn"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Gà con & vịt bầu)"
+       "Xem hình ảnh và trò chuyện PTGT mà bé biết"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Gà con & vịt bầu"
+       3,
+       "NT 3.4",
+       "Kỹ năng: Bé vâng lời người lớn"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Gà con & vịt bầu)"
+       3,
+       "NT 3.4",
+       "Lau dọn giá đồ chơi cùng cô."
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Gà con & vịt bầu)"
+       3,
+       "NT 3.4",
+       "Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Gà con & vịt bầu ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Tàu thủy, thuyền buồm tại thư viện",
+      "+) Vận động theo nhạc một",
+      "+) Tắm nắng số bài hát.",
+      "+) Xem tranh về các phương tiện giao thông.",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3539,42 +3518,41 @@ window.KHTU_NT = {
      "t": "Bạn cá bơi dưới nước",
      "ns": "Bạn cá bơi dưới nước",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Bạn cá bơi dưới nước, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ,  trẻ biết  đổi dép đi trong lớp. - Trẻ biết vào các khu vực chơi mà trẻ yêu thích trong lớp để chơi. - Trẻ tham gia chơi các khu vực chơ"
      ],
      "hh": [
       [
+       3,
+       "NT 3.4",
+       "Dán hình máy bay."
+      ],
+      [
        0,
        "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Bạn cá bơi dưới nước)"
+       "Trò chơi vận động: Máy bay."
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Bạn cá bơi dưới nước)"
+       "Dạy trẻ kỹ năng xếp hàng và chờ đến lượt."
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Bạn cá bơi dưới nước"
+       3,
+       "NT 3.4",
+       "Nghe cô kể chuyện: Chuyến du lịch của gà trống choai Trò chơi: Chú lính chì"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Bạn cá bơi dưới nước)"
-      ],
-      [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Bạn cá bơi dưới nước)"
+       3,
+       "NT 3.4",
+       "Trò chơi “ Bong bóng xà phòng”. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Bạn cá bơi dưới nước ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Máy bay, khinh khí cầu tại thư viện",
+      "+) KPKH: Trò chuyện về 1 số đặc điểm, công dụng của máy bay",
+      "+) Tắm nắng",
+      "Xem tranh ảnh về PTGT đường hàng không",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3595,42 +3573,41 @@ window.KHTU_NT = {
      "t": "Chúc mừng bà và mẹ 8/3",
      "ns": "Chúc mừng bà và mẹ 8/3",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Chúc mừng bà và mẹ 8/3, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, biết đổi dép đi trong lớp. - Trẻ biết vào các khu vực chơi mà trẻ yêu thích trong lớp để chơi."
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Chúc mừng bà và mẹ 8/3)"
+       3,
+       "NT 3.4",
+       "Di màu đoàn tàu"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Chúc mừng bà và mẹ 8/3)"
-      ],
-      [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Chúc mừng bà và mẹ 8/3"
-      ],
-      [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Chúc mừng bà và mẹ 8/3)"
+       "Dạy trẻ kỹ năng đi dép Trò chơi: Thượng đế cần."
       ],
       [
        1,
        "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Chúc mừng bà và mẹ 8/3)"
+       "Tình cảm: Cảm xúc vui, buồn, tức giận"
+      ],
+      [
+       2,
+       "NN 2.5",
+       "Ôn bài thơ: Con tàu. Trò chơi:Đoán tên các PTGT."
+      ],
+      [
+       3,
+       "NT 3.4",
+       "Trò chơi “ Ngã tư đường phố”. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Chúc mừng bà và mẹ 8/3 ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Tàu hỏa tại thư viện",
+      "+) LQVT: Ôn Nhận biết Phía trên – phía dưới so với bản thân trẻ.",
+      "+) Tắm nắng",
+      "+ Chơi trò chơi âm nhạc: Các bài hát trẻ yêu thích trong chủ đề.",
+      "+) Chơi với đồ chơi."
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3650,7 +3627,7 @@ window.KHTU_NT = {
    ]
   },
   "4": {
-   "td": "Làm máy bay dang tay chạy nhẹ ; Bắt chước tiếng còi tàu, ô tô vui tai",
+   "td": "Tập theo lời ca bài: “Bé yêu biển lắm”. 1. Khởi động: - Trẻ đi các kiểu đi, chạy các kiểu 2. Trọng động - Tập BTPTC theo lời ca - Hô hấp: Tập hít vào, thở ra - Cơ tay – bả vai: + 2 tay giơ lên cao, hạ xuống. - Cơ bụng – cơ lưng: + Cúi ng",
    "ph": [
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Ô tô & xe đạp của bé” tại nhà mỗi tối nhé.",
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Đoàn tàu xình xịch” tại nhà mỗi tối nhé.",
@@ -3662,42 +3639,41 @@ window.KHTU_NT = {
      "t": "Ô tô & xe đạp của bé",
      "ns": "Ô tô & xe đạp của bé",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Ô tô & xe đạp của bé, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô về tên, họ và tuổi, công việc của mẹ? - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các khu vực chơi: hoạt "
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Ô tô & xe đạp của bé)"
+       3,
+       "NT 3.4",
+       "Vẽ các tia nắng"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Ô tô & xe đạp của bé)"
+       "Kỹ năng cầm thìa xúc ăn bằng tay phải"
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Ô tô & xe đạp của bé"
+       3,
+       "NT 3.4",
+       "Ôn bài hát: “ Mùa hè đến” Trẻ tập nhảy dân vũ"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Ô tô & xe đạp của bé)"
+       3,
+       "NT 3.4",
+       "Đọc các câu đố về mùa hè Trò chơi: Mèo đuổi chuột"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Ô tô & xe đạp của bé)"
+       3,
+       "NT 3.4",
+       "Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Ô tô & xe đạp của bé ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Cái ô, áo mưa tại nhà đa năng",
+      "+) KPKH: Trò chuyện tìm hiểu về mùa hè",
+      "+) Tắm nắng",
+      "+) Chơi với cát +) Chơi theo ý thích",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3718,42 +3694,41 @@ window.KHTU_NT = {
      "t": "Đoàn tàu xình xịch",
      "ns": "Đoàn tàu xình xịch",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Đoàn tàu xình xịch, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô về tên, họ và tuổi, công việc của mẹ? - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các khu vực chơi: hoạt "
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Đoàn tàu xình xịch)"
+       3,
+       "NT 3.4",
+       "Di màu ông mặt trời"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Đoàn tàu xình xịch)"
+       "Chơi trò chơi: “Tìm về đúng nhà”."
+      ],
+      [
+       3,
+       "NT 3.4",
+       "Bé vâng lời người lớn. Trẻ nhận biết ký hiệu"
       ],
       [
        2,
        "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Đoàn tàu xình xịch"
+       "Ôn truyện: Cóc gọi trời mưa"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Đoàn tàu xình xịch)"
-      ],
-      [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Đoàn tàu xình xịch)"
+       3,
+       "NT 3.4",
+       "Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Đoàn tàu xình xịch ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Thời tiết mùa hè",
+      "+) LQVT: Ôn nhận biết phía trước, phía sau so với bản thân trẻ",
+      "+) Tắm nắng",
+      "+) Quan sát thời tiết +) TCDG: Chi chi chành chành",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3774,42 +3749,41 @@ window.KHTU_NT = {
      "t": "Chơi cùng nước mát",
      "ns": "Chơi cùng nước mát",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Chơi cùng nước mát, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô về tên, họ và tuổi, công việc của mẹ? - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các khu vực chơi: hoạt "
      ],
      "hh": [
       [
+       3,
+       "NT 3.4",
+       "Trẻ tập gấp quần áo"
+      ],
+      [
        0,
        "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Chơi cùng nước mát)"
+       "Hát và vận động đơn giản theo nhạc bài hát: mùa hè đến"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Chơi cùng nước mát)"
+       "Dạy trẻ kỹ năng đi dép."
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Chơi cùng nước mát"
+       3,
+       "NT 3.4",
+       "Vẽ mưa rơi"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Chơi cùng nước mát)"
-      ],
-      [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Chơi cùng nước mát)"
+       3,
+       "NT 3.4",
+       "Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Chơi cùng nước mát ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Áo cộc tay, quần đùi.",
+      "+) Trò chơi ôn nhận biết : Màu đỏ - màu vàng - màu xanh.",
+      "+) Tắm nắng",
+      "+) Quan sát một số trang phục mùa hè",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3830,42 +3804,41 @@ window.KHTU_NT = {
      "t": "Nắng và mưa quanh bé",
      "ns": "Nắng và mưa quanh bé",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Nắng và mưa quanh bé, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các khu vực chơi: hoạt động với đồ vật, góc cảm giác, phân vai, xây dựng,….. cho trẻ "
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Nắng và mưa quanh bé)"
+       3,
+       "NT 3.4",
+       "Di màu chiếc ô"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Nắng và mưa quanh bé)"
+       "Dạy trẻ đọc đồng dao: Gánh gánh gồng gồng."
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Nắng và mưa quanh bé"
+       3,
+       "NT 3.4",
+       "Kỹ năng: Dạy trẻ tránh xa những nơi nguy hiểm."
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Nắng và mưa quanh bé)"
+       3,
+       "NT 3.4",
+       "Các bài hát trẻ yêu thích trong chủ đề."
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Nắng và mưa quanh bé)"
+       3,
+       "NT 3.4",
+       "Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Nắng và mưa quanh bé ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Phao bơi, kính bơi",
+      "+) Trò chơi ôn nhận biết một- nhiều",
+      "+) Tắm nắng",
+      "+) Quan sát cảnh vật sân trường vào hè.",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3885,7 +3858,7 @@ window.KHTU_NT = {
    ]
   },
   "5": {
-   "td": "Thể dục buổi sáng vui tươi chào hè ; Đi đều, lắc hông theo bài hát \"Cháu lên ba\"",
+   "td": "Tập theo lời ca bài: “Cháu đi mẫu giáo” 1.Khởi động: Trẻ đi các kiểu đi, chạy theo hiệu lệnh của cô 2.Trọng động BTPTC: Tập theo lời ca - Hô hấp: Tập hít vào, thở ra - Cơ tay – bả vai: + 1 tay đưa về phía trước, 1 tay đưa về phía sau. - Cơ ",
    "ph": [
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Trang phục mùa hè” tại nhà mỗi tối nhé.",
     "Ba mẹ khuyến khích con tự phục vụ và kể về chủ đề “Hoa quả giải nhiệt” tại nhà mỗi tối nhé.",
@@ -3897,42 +3870,41 @@ window.KHTU_NT = {
      "t": "Trang phục mùa hè",
      "ns": "Trang phục mùa hè",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Trang phục mùa hè, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô về tên, địa chỉ, các khu vực của lớp 3 tuổi? - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các khu vực chơi"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Trang phục mùa hè)"
+       3,
+       "NT 3.4",
+       "Nặn đồ chơi theo ý thích"
       ],
       [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Trang phục mùa hè)"
+       "Kỹ năng: Bé cất đồ chơi đúng nơi quy định."
       ],
       [
-       2,
-       "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Trang phục mùa hè"
+       3,
+       "NT 3.4",
+       "Ôn bài hát: “Cháu đi mẫu giáo” Trẻ tập nhảy dân vũ"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Trang phục mùa hè)"
+       3,
+       "NT 3.4",
+       "Dạy trẻ đọc đồng dao: Đi cầu đi quán"
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Trang phục mùa hè)"
+       3,
+       "NT 3.4",
+       "Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Trang phục mùa hè ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) Kể chuyện: “Bé Mai ở nhà”",
+      "+) KPKH: Trò chuyện về tên, địa chỉ, các khu vực của lớp 3 tuổi",
+      "+) Tắm nắng",
+      "+) Cho trẻ đi thăm quan lớp mẫu giáo 3 tuổi",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
@@ -3953,42 +3925,41 @@ window.KHTU_NT = {
      "t": "Hoa quả giải nhiệt",
      "ns": "Hoa quả giải nhiệt",
      "dt": [
-      "Đón trẻ Leaf (24–36 tháng): chào cô bằng nụ cười, tự cất ba lô và giày dép đúng chỗ.",
-      "Góc khám phá: xem vật thật, tranh chủ đề Hoa quả giải nhiệt, khuyến khích bé nói câu ngắn 3–4 từ."
+      "- Trẻ trò chuyện với cô về tên, địa chỉ, các khu vực của lớp 3 tuổi? - Trẻ biết chào cô, chào bố, mẹ (ông, bà, anh chị), vui vẻ đến lớp. - Trẻ biết cất đồ vào đúng ngăn tủ, trẻ biết đổi dép đi trong lớp. - Trẻ tham gia chơi các khu vực chơi"
      ],
      "hh": [
       [
-       0,
-       "TC 3.1",
-       "Vận động: Đi, bật nhảy qua vạch và giữ thăng bằng (Hoa quả giải nhiệt)"
-      ],
-      [
        3,
        "NT 3.4",
-       "Nhận biết phân biệt: Tìm hiểu đặc điểm, màu sắc, to – nhỏ (Hoa quả giải nhiệt)"
+       "Tô màu bánh ga tô"
       ],
       [
        2,
        "NN 2.5",
-       "Ngôn ngữ & Thơ truyện: Đọc thơ/nghe truyện ngắn về Hoa quả giải nhiệt"
+       "Ôn bài thơ: Chúng ta đều là bạn"
       ],
       [
-       4,
-       "NgT 1.1",
-       "Âm nhạc & Tạo hình: Hát vận động minh họa / nặn – dán (Hoa quả giải nhiệt)"
+       3,
+       "NT 3.4",
+       "Kỹ năng: Dạy trẻ biết nói lời cảm ơn và xin lỗi."
       ],
       [
-       1,
-       "TX 3.3",
-       "Kỹ năng sống & Biết ơn: Rèn tự lập, chờ đến lượt, chia sẻ (Hoa quả giải nhiệt)"
+       0,
+       "TC 3.1",
+       "Hát và vận động đơn giản theo nhạc bài hát: về lớp mẫu giáo: Cháu đi mẫu giáo, Vui đến trường…."
+      ],
+      [
+       3,
+       "NT 3.4",
+       "Nhận xét cuối tuần. Bình bầu bé ngoan. Liên hoan văn nghệ cuối tuần."
       ]
      ],
      "o": [
-      "Quan sát thiên nhiên, trò chuyện mở về Hoa quả giải nhiệt ; Trò chơi vận động: Dung dăng dung dẻ",
-      "Đi dích dắc qua chướng ngại vật mềm ; Chơi ném bóng vào rổ",
-      "Khám phá góc thiên nhiên, tưới cây nhỏ ; Trò chơi: Trời nắng – trời mưa",
-      "Đi trên ghế thể dục thấp có cô quan sát ; Chơi kéo co vui nhẹ với bạn",
-      "Dạo sân trường thu gom lá rụng ; Thực hành 3 hồi chuông tỉnh thức cuối tuần"
+      "+) NBTN: Bút chì, quyển sách",
+      "+) LQVT: Ôn nhận biết phân biệt to – nhỏ",
+      "+) Tắm nắng",
+      "+) Quan sát vườn trường",
+      "+) Chơi với đồ chơi"
      ],
      "g": [
       "Đóng vai gia đình, nấu ăn, chăm sóc em bé, đi chợ nhỏ",
