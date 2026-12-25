@@ -66,62 +66,23 @@ export function SproutSvg({ className = 'w-12 h-12', delay = '0s' }) {
 }
 
 /**
- * Vườn mầm xanh mọc dọc 2 khoảng trống bên trái & bên phải trên màn hình rộng (2xl+).
- */
-export function SproutSideGardens() {
-  const spots = [
-    { delay: '0s', size: 'w-14 h-14 min-[1720px]:w-20 min-[1720px]:h-20' },
-    { delay: '-2.2s', size: 'w-16 h-16 min-[1720px]:w-24 min-[1720px]:h-24' },
-    { delay: '-4.4s', size: 'w-14 h-14 min-[1720px]:w-20 min-[1720px]:h-20' },
-  ];
-
-  return (
-    <div
-      aria-hidden="true"
-      className="no-print hidden 2xl:block pointer-events-none select-none"
-    >
-      {/* Mảng bên trái */}
-      <div className="fixed left-3 min-[1720px]:left-8 top-28 bottom-20 z-10 flex flex-col justify-between items-center opacity-75">
-        {spots.map((s, idx) => (
-          <div key={`l-${idx}`} className="flex flex-col items-center gap-1">
-            <SproutSvg className={s.size} delay={s.delay} />
-          </div>
-        ))}
-      </div>
-
-      {/* Mảng bên phải */}
-      <div className="fixed right-3 min-[1720px]:right-8 top-28 bottom-24 z-10 flex flex-col justify-between items-center opacity-75">
-        {spots.map((s, idx) => (
-          <div key={`r-${idx}`} className="flex flex-col items-center gap-1">
-            <SproutSvg className={s.size} delay={`${-1.1 - idx * 2.1}s`} />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/**
  * Huy hiệu Mầm Xanh mọc lớn dần ở góc phải dưới màn hình (không che nội dung).
  */
 export default function SproutCornerBadge() {
   return (
-    <>
-      <SproutSideGardens />
-      <div
-        aria-hidden="true"
-        className="no-print fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 pointer-events-none select-none flex items-center gap-2 rounded-2xl border border-emerald-200 bg-white/90 px-2.5 py-1.5 shadow-sm"
-      >
-        <SproutSvg className="w-9 h-9 shrink-0" />
-        <div className="hidden sm:block leading-tight pr-1">
-          <span className="block text-[11px] font-extrabold text-emerald-800">
-            Ươm mầm lớn khôn
-          </span>
-          <span className="block text-[10px] font-semibold text-orange-600">
-            Mầm Xanh Preschool
-          </span>
-        </div>
+    <div
+      aria-hidden="true"
+      className="no-print fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 pointer-events-none select-none flex items-center gap-2 rounded-2xl border border-emerald-200 bg-white/90 px-2.5 py-1.5 shadow-sm"
+    >
+      <SproutSvg className="w-9 h-9 shrink-0" />
+      <div className="hidden sm:block leading-tight pr-1">
+        <span className="block text-[11px] font-extrabold text-emerald-800">
+          Ươm mầm lớn khôn
+        </span>
+        <span className="block text-[10px] font-semibold text-orange-600">
+          Mầm Xanh Preschool
+        </span>
       </div>
-    </>
+    </div>
   );
 }
