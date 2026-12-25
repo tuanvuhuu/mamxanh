@@ -5,7 +5,13 @@ import { NAV_MENU } from '../../data/menu';
 import PageWatermark from '../common/PageWatermark';
 import NoelEffects from '../common/NoelEffects';
 import SproutCornerBadge from '../common/SproutEffect';
-import { startNoelMusic, stopNoelMusic } from '../../utils/noelMusic';
+import {
+  getCurrentNoelTrack,
+  nextNoelTrack,
+  startNoelMusic,
+  stopNoelMusic,
+  subscribeNoelTrack,
+} from '../../utils/noelMusic';
 
 function DynIcon({ name, className = 'w-4 h-4' }) {
   const Comp = Icons[name] || Icons.FileText;
@@ -24,7 +30,15 @@ export default function AppLayout({ children, user, onLogout }) {
       return true;
     }
   });
-  const [musicOn, setMusicOn] = useState(false);
+  const [musicOn, setMusicOn] = useState(() => {
+    try {
+      const saved = localStorage.getItem('mx-noel-music-v1');
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+  const [trackTitle, setTrackTitle] = useState(() => getCurrentNoelTrack().title);
 
   useEffect(() => {
     try {
@@ -33,17 +47,45 @@ export default function AppLayout({ children, user, onLogout }) {
   }, [noelOn]);
 
   useEffect(() => {
-    return () => stopNoelMusic();
-  }, []);
+    try {
+      localStorage.setItem('mx-noel-music-v1', musicOn ? '1' : '0');
+    } catch {}
+  }, [musicOn]);
+
+  useEffect(() => {
+    const unsub = subscribeNoelTrack((t) => setTrackTitle(t.title));
+    if (!musicOn) {
+      stopNoelMusic();
+      return () => {
+        unsub();
+        stopNoelMusic();
+      };
+    }
+
+    // Tự phát mặc định; nếu trình duyệt chặn autoplay trước khi chạm, phát ngay ở lần chạm đầu tiên
+    startNoelMusic();
+    const unlock = () => {
+      startNoelMusic();
+    };
+    window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+
+    return () => {
+      unsub();
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+      stopNoelMusic();
+    };
+  }, [musicOn]);
 
   const toggleMusic = () => {
     if (musicOn) {
       stopNoelMusic();
       setMusicOn(false);
     } else {
-      const ok = startNoelMusic();
-      setMusicOn(ok);
-      if (ok && !noelOn) setNoelOn(true);
+      startNoelMusic();
+      setMusicOn(true);
+      if (!noelOn) setNoelOn(true);
     }
   };
 
@@ -56,7 +98,7 @@ export default function AppLayout({ children, user, onLogout }) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 relative">
       <PageWatermark />
-      <NoelEffects enabled={noelOn} musicOn={musicOn} />
+      <NoelEffects enabled={noelOn} musicOn={musicOn} trackTitle={trackTitle} />
       <SproutCornerBadge />
       <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -195,23 +237,36 @@ export default function AppLayout({ children, user, onLogout }) {
 
           {/* Desktop Noel Toggle + User + Logout & Mobile Menu Toggle */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={toggleMusic}
-              title={musicOn ? 'Tắt nhạc Noel' : 'Bật nhạc Noel'}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold transition cursor-pointer ${
-                musicOn
-                  ? 'bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100'
-                  : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
-              }`}
-            >
-              {musicOn ? (
-                <Icons.Volume2 className="w-3.5 h-3.5" />
-              ) : (
-                <Icons.Music className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center rounded-full border border-slate-200 bg-white overflow-hidden">
+              <button
+                type="button"
+                onClick={toggleMusic}
+                title={musicOn ? `Đang phát: ${trackTitle} (bấm để tắt)` : 'Bật nhạc Noel'}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  musicOn
+                    ? 'bg-orange-50 text-orange-700 hover:bg-orange-100'
+                    : 'bg-white text-slate-500 hover:bg-slate-50'
+                }`}
+              >
+                {musicOn ? (
+                  <Icons.Volume2 className="w-3.5 h-3.5" />
+                ) : (
+                  <Icons.Music className="w-3.5 h-3.5" />
+                )}
+                <span className="hidden sm:inline">Nhạc</span>
+              </button>
+              {musicOn && (
+                <button
+                  type="button"
+                  onClick={() => nextNoelTrack()}
+                  title={`Chuyển bài tiếp theo (đang phát: ${trackTitle})`}
+                  className="px-2 py-1.5 border-l border-orange-200 bg-orange-50/70 text-orange-700 hover:bg-orange-100 cursor-pointer transition"
+                  aria-label="Chuyển bài Noel tiếp theo"
+                >
+                  <Icons.SkipForward className="w-3.5 h-3.5" />
+                </button>
               )}
-              <span className="hidden sm:inline">Nhạc</span>
-            </button>
+            </div>
 
             <button
               type="button"

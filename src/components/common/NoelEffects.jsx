@@ -29,7 +29,7 @@ const LIGHTS = Array.from({ length: 16 }, (_, i) => ({
 /**
  * Hiệu ứng Giáng sinh (Noel) tối ưu GPU 60fps cho cả mobile và desktop.
  */
-export default function NoelEffects({ enabled = true, musicOn = false }) {
+export default function NoelEffects({ enabled = true, musicOn = false, trackTitle = '' }) {
   if (!enabled) return null;
 
   return (
@@ -59,8 +59,8 @@ export default function NoelEffects({ enabled = true, musicOn = false }) {
             Giáng sinh an lành
           </span>
           {musicOn && (
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-200">
-              ♪ Đang phát nhạc
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-200 max-w-[190px] truncate">
+              ♪ {trackTitle || 'Nhạc Noel'}
             </span>
           )}
         </div>
