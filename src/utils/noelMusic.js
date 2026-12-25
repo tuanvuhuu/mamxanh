@@ -178,16 +178,16 @@ const ODE_TO_JOY = [
 ];
 
 export const NOEL_PLAYLIST = [
-  { id: 'jingle-bells', title: 'Jingle Bells (Full)', cat: 'Nhạc Noel', tempoMs: 330, notes: [...JINGLE_VERSE, ...JINGLE_CHORUS] },
-  { id: 'silent-night', title: 'Silent Night · Đêm Thánh Vô Cùng', cat: 'Nhạc Noel', tempoMs: 420, notes: [...SILENT_NIGHT_VERSE, ...SILENT_NIGHT_VERSE] },
-  { id: 'we-wish', title: 'We Wish You a Merry Christmas', cat: 'Nhạc Noel', tempoMs: 360, notes: [...WE_WISH_FULL, ...WE_WISH_FULL] },
-  { id: 'deck-the-halls', title: 'Deck the Halls (Full)', cat: 'Nhạc Noel', tempoMs: 325, notes: [...DECK_THE_HALLS_FULL] },
-  { id: 'joy-to-the-world', title: 'Joy to the World (Full)', cat: 'Nhạc Noel', tempoMs: 355, notes: [...JOY_FULL, ...JOY_FULL] },
-  { id: 'twinkle', title: 'Twinkle Twinkle Little Star', cat: 'Không lời · Ru bé', tempoMs: 400, notes: [...TWINKLE_FULL, ...TWINKLE_FULL] },
-  { id: 'brahms-lullaby', title: "Brahms' Lullaby (Khúc hát ru)", cat: 'Không lời · Giờ ngủ', tempoMs: 430, notes: [...BRAHMS_LULLABY, ...BRAHMS_LULLABY] },
-  { id: 'canon-in-d', title: 'Canon in D (Pachelbel)', cat: 'Không lời · Cổ điển', tempoMs: 420, notes: [...CANON_IN_D, ...CANON_IN_D] },
-  { id: 'fur-elise', title: 'Für Elise (Beethoven)', cat: 'Không lời · Cổ điển', tempoMs: 390, notes: [...FUR_ELISE, ...FUR_ELISE] },
-  { id: 'ode-to-joy', title: 'Ode to Joy (Khúc hân hoan)', cat: 'Không lời · Vui tươi', tempoMs: 360, notes: [...ODE_TO_JOY, ...ODE_TO_JOY] },
+  { id: 'jingle-bells', title: 'Jingle Bells', cat: 'Christmas · Instrumental', tempoMs: 330, notes: [...JINGLE_VERSE, ...JINGLE_CHORUS] },
+  { id: 'silent-night', title: 'Silent Night', cat: 'Christmas · Instrumental', tempoMs: 420, notes: [...SILENT_NIGHT_VERSE, ...SILENT_NIGHT_VERSE] },
+  { id: 'we-wish', title: 'We Wish You a Merry Christmas', cat: 'Christmas · Instrumental', tempoMs: 360, notes: [...WE_WISH_FULL, ...WE_WISH_FULL] },
+  { id: 'deck-the-halls', title: 'Deck the Halls', cat: 'Christmas · Instrumental', tempoMs: 325, notes: [...DECK_THE_HALLS_FULL] },
+  { id: 'joy-to-the-world', title: 'Joy to the World', cat: 'Christmas · Instrumental', tempoMs: 355, notes: [...JOY_FULL, ...JOY_FULL] },
+  { id: 'twinkle', title: 'Twinkle Twinkle Little Star', cat: 'Lullaby · Instrumental', tempoMs: 400, notes: [...TWINKLE_FULL, ...TWINKLE_FULL] },
+  { id: 'brahms-lullaby', title: "Brahms' Lullaby", cat: 'Lullaby · Instrumental', tempoMs: 430, notes: [...BRAHMS_LULLABY, ...BRAHMS_LULLABY] },
+  { id: 'canon-in-d', title: 'Canon in D (Pachelbel)', cat: 'Classical · Instrumental', tempoMs: 420, notes: [...CANON_IN_D, ...CANON_IN_D] },
+  { id: 'fur-elise', title: 'Für Elise (Beethoven)', cat: 'Classical · Instrumental', tempoMs: 390, notes: [...FUR_ELISE, ...FUR_ELISE] },
+  { id: 'ode-to-joy', title: 'Ode to Joy', cat: 'Classical · Instrumental', tempoMs: 360, notes: [...ODE_TO_JOY, ...ODE_TO_JOY] },
 ];
 
 let ctx = null;
