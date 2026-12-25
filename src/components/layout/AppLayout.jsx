@@ -286,7 +286,10 @@ export default function AppLayout({ children, user, onLogout }) {
         )}
       </header>
 
-      <main className="relative z-10 flex-1 mx-auto w-full max-w-[1380px] px-4 sm:px-6 py-6 sm:py-8">
+      <main
+        key={pathname}
+        className="mx-page-enter relative z-10 flex-1 mx-auto w-full max-w-[1380px] px-4 sm:px-6 py-6 sm:py-8"
+      >
         {children}
       </main>
 

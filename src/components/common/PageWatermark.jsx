@@ -7,6 +7,9 @@ export default function PageWatermark() {
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden flex items-center justify-center"
     >
+      {/* Ánh sáng nền nhẹ */}
+      <div className="absolute w-[520px] h-[520px] rounded-full bg-gradient-to-br from-emerald-100/25 via-transparent to-orange-100/25 blur-3xl" />
+
       {/* Watermark trung tâm */}
       <div className="flex flex-col items-center justify-center opacity-[0.045] -rotate-12">
         <img
