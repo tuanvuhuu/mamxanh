@@ -283,7 +283,7 @@ export default function CurriculumFilterBar({
             </div>
 
             {/* Chọn nhanh 9 tháng học */}
-            <div className="grid grid-cols-9 gap-1">
+            <div className="grid grid-cols-5 sm:grid-cols-9 gap-1.5">
               {SCHOOL_MONTHS.map((m) => (
                 <button
                   key={m}
