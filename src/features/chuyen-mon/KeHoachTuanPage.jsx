@@ -112,8 +112,14 @@ export default function KeHoachTuanPage() {
   const renderTable = () => (
     <div
       style={{ fontSize: `${zoom}%` }}
-      className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-6 shadow-sm space-y-4"
+      className="relative overflow-hidden rounded-2xl border border-emerald-100 bg-white p-4 sm:p-6 shadow-sm space-y-4"
     >
+      <img
+        src="/logo/logo.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 m-auto w-64 h-64 object-contain opacity-[0.045]"
+      />
       {/* Header bảng */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div className="flex items-center gap-3">

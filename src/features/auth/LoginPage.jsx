@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Eye, EyeOff, Lock, LogIn, ShieldCheck, User } from 'lucide-react';
 import { authenticate } from '../../data/auth';
+import PageWatermark from '../../components/common/PageWatermark';
+import NoelEffects from '../../components/common/NoelEffects';
 
 export default function LoginPage({ onSuccess }) {
   const [username, setUsername] = useState('');
@@ -27,8 +29,10 @@ export default function LoginPage({ onSuccess }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-orange-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-3xl border border-emerald-100 bg-white p-6 sm:p-8 shadow-xl space-y-6">
+    <div className="relative min-h-screen bg-gradient-to-br from-emerald-50 via-white to-orange-50 flex items-center justify-center p-4">
+      <PageWatermark />
+      <NoelEffects enabled />
+      <div className="relative z-10 w-full max-w-md rounded-3xl border border-emerald-100 bg-white/95 backdrop-blur p-6 sm:p-8 shadow-xl space-y-6">
         {/* Thương hiệu Mầm Xanh Preschool */}
         <div className="text-center space-y-2">
           <img

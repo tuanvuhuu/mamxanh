@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import * as Icons from 'lucide-react';
 import { NAV_MENU } from '../../data/menu';
+import PageWatermark from '../common/PageWatermark';
+import NoelEffects from '../common/NoelEffects';
 
 function DynIcon({ name, className = 'w-4 h-4' }) {
   const Comp = Icons[name] || Icons.FileText;
@@ -12,6 +14,20 @@ export default function AppLayout({ children, user, onLogout }) {
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
+  const [noelOn, setNoelOn] = useState(() => {
+    try {
+      const saved = localStorage.getItem('mx-noel-effect-v1');
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('mx-noel-effect-v1', noelOn ? '1' : '0');
+    } catch {}
+  }, [noelOn]);
 
   const isActiveGroup = (item) => {
     if (item.to === pathname) return true;
@@ -20,7 +36,9 @@ export default function AppLayout({ children, user, onLogout }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 relative">
+      <PageWatermark />
+      <NoelEffects enabled={noelOn} />
       <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
@@ -156,8 +174,22 @@ export default function AppLayout({ children, user, onLogout }) {
             })}
           </nav>
 
-          {/* Desktop User + Logout & Mobile Menu Toggle */}
+          {/* Desktop Noel Toggle + User + Logout & Mobile Menu Toggle */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setNoelOn((v) => !v)}
+              title={noelOn ? 'Tắt hiệu ứng Noel' : 'Bật hiệu ứng Noel'}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                noelOn
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
+                  : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
+              }`}
+            >
+              <Icons.Snowflake className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Noel</span>
+            </button>
+
             {user && (
               <div className="hidden lg:flex items-center gap-2 pl-2 border-l border-slate-200">
                 <div className="text-right leading-tight">
@@ -254,7 +286,7 @@ export default function AppLayout({ children, user, onLogout }) {
         )}
       </header>
 
-      <main className="flex-1 mx-auto w-full max-w-[1380px] px-4 sm:px-6 py-6 sm:py-8">
+      <main className="relative z-10 flex-1 mx-auto w-full max-w-[1380px] px-4 sm:px-6 py-6 sm:py-8">
         {children}
       </main>
 
