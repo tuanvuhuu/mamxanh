@@ -34,7 +34,7 @@ export default function VanHoaQuyTrinhPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="no-print inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm cursor-pointer transition"
+            className="no-print inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm cursor-pointer transition"
           >
             <Printer className="w-4 h-4" />
             In / Lưu PDF họp đội ngũ
@@ -43,14 +43,21 @@ export default function VanHoaQuyTrinhPage() {
       />
 
       {/* Meta info */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
         {[
           ['Tên trường', CULTURE_INFO.school],
           ['Địa điểm', CULTURE_INFO.address],
           ['Người phụ trách', CULTURE_INFO.manager],
           ['Ngày hoàn thiện dự kiến', CULTURE_INFO.dueDate],
-        ].map(([k, v]) => (
-          <div key={k} className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
+        ].map(([k, v], i) => (
+          <div
+            key={k}
+            className={`rounded-3xl border bg-gradient-to-br p-4 shadow-xs ${
+              i % 2 === 0
+                ? 'from-emerald-50/60 via-white to-teal-50/30 border-emerald-100'
+                : 'from-orange-50/60 via-white to-amber-50/30 border-orange-100'
+            }`}
+          >
             <small className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">{k}</small>
             <b className="text-sm sm:text-base font-extrabold text-slate-900">{v}</b>
           </div>
@@ -83,7 +90,7 @@ export default function VanHoaQuyTrinhPage() {
       {/* TAB A */}
       {tab === 'a' && (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-orange-50/70 p-6 sm:p-8 text-center">
+          <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-orange-50/70 p-6 sm:p-8 text-center shadow-xs">
             <small className="text-xs font-extrabold uppercase tracking-widest text-orange-600">
               A1 · Khẩu hiệu
             </small>
@@ -93,21 +100,21 @@ export default function VanHoaQuyTrinhPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/30 p-5 sm:p-6 shadow-xs">
               <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">
                 A2 · Tầm nhìn (5 – 10 năm)
               </p>
               <p className="text-slate-700 leading-relaxed">{CULTURE_INFO.vision}</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">
+            <div className="rounded-3xl border border-orange-100 bg-gradient-to-br from-orange-50/50 via-white to-amber-50/30 p-5 sm:p-6 shadow-xs">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-orange-700 mb-2">
                 A3 · Sứ mệnh
               </p>
               <p className="text-slate-700 leading-relaxed">{CULTURE_INFO.mission}</p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 sm:p-6 shadow-xs">
             <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">
               A5 · Triết lý giáo dục
             </p>
@@ -118,9 +125,16 @@ export default function VanHoaQuyTrinhPage() {
 
           <div>
             <h3 className="text-lg font-extrabold text-slate-900 mb-3">A4 · Năm giá trị cốt lõi</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               {CULTURE_INFO.values.map((v, i) => (
-                <div key={v.name} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                <div
+                  key={v.name}
+                  className={`rounded-3xl border bg-gradient-to-br p-4 shadow-xs ${
+                    i % 2 === 0
+                      ? 'from-emerald-50/60 via-white to-teal-50/30 border-emerald-100'
+                      : 'from-orange-50/60 via-white to-amber-50/30 border-orange-100'
+                  }`}
+                >
                   <b className="font-display text-lg font-extrabold text-emerald-700 block mb-1">
                     {i + 1}. {v.name}
                   </b>
@@ -136,7 +150,7 @@ export default function VanHoaQuyTrinhPage() {
               {CULTURE_INFO.rules.map((r, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs"
+                  className="flex items-start gap-3 rounded-2xl border border-emerald-100/80 bg-white/95 p-4 shadow-xs"
                 >
                   <span className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0">
                     {i + 1}
@@ -184,7 +198,7 @@ export default function VanHoaQuyTrinhPage() {
           </div>
 
           {ROLE_DETAILS.map((role) => (
-            <div key={role.code} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+            <div key={role.code} className="rounded-3xl border border-emerald-100 bg-white/95 p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <h3 className="text-xl font-extrabold text-emerald-800">
                   {role.code} · {role.name}
@@ -228,7 +242,7 @@ export default function VanHoaQuyTrinhPage() {
 
       {/* TAB C */}
       {tab === 'c' && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+        <div className="rounded-3xl border border-emerald-100 bg-white/95 p-6 shadow-xs space-y-4">
           <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
             C · Kiểm tra trước khi hoàn thiện &amp; ban hành
           </p>

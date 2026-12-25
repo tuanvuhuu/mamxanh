@@ -66,7 +66,7 @@ export default function GiaoAnPage() {
             <button
               type="button"
               onClick={() => downloadWord([safeW], `Giao-an-T${month}-Tuan${safeW + 1}-${ageInfo.code}.doc`)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm cursor-pointer transition"
             >
               <FileDown className="w-4 h-4" />
               Tải Word tuần này
@@ -74,7 +74,7 @@ export default function GiaoAnPage() {
             <button
               type="button"
               onClick={() => downloadWord(weeks.map((_, i) => i), `Giao-an-Thang${month}-${ageInfo.code}.doc`)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer transition"
             >
               <FileDown className="w-4 h-4" />
               Tải Word cả tháng
@@ -82,7 +82,7 @@ export default function GiaoAnPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer transition"
             >
               <Printer className="w-4 h-4" />
               In giáo án
@@ -111,7 +111,14 @@ export default function GiaoAnPage() {
           const out = wk.o?.[i] ? pickAgeValue(wk.o[i], ageIdx).replace(/ ; /g, ' · ') : '';
           const ch = wk.c?.[i] ? pickAgeValue(wk.c[i], ageIdx) : '';
           return (
-            <div key={i} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2">
+            <div
+              key={i}
+              className={`rounded-3xl border bg-gradient-to-br p-5 sm:p-6 shadow-xs space-y-2.5 ${
+                i % 2 === 0
+                  ? 'from-emerald-50/50 via-white to-teal-50/30 border-emerald-100'
+                  : 'from-orange-50/50 via-white to-amber-50/30 border-orange-100'
+              }`}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-extrabold text-emerald-800">
                   {THU[i]} · [{LV[h[0]] || 'Hoạt động'}] {title}
@@ -140,11 +147,11 @@ export default function GiaoAnPage() {
           );
         })}
 
-        <div className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-5">
-          <h4 className="font-bold text-emerald-900 mb-2">Hoạt động góc trong tuần</h4>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm text-slate-700">
+        <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 p-5 sm:p-6 shadow-xs">
+          <h4 className="font-bold text-emerald-900 mb-3">Hoạt động góc trong tuần</h4>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm text-slate-700">
             {(wk.g || []).map((g, k) => (
-              <li key={k} className="rounded-xl bg-white p-3 border border-emerald-100">
+              <li key={k} className="rounded-2xl bg-white/95 p-3.5 border border-emerald-100 shadow-xs">
                 <b className="block text-emerald-800 text-xs mb-1">{GOC[k]}</b>
                 {pickAgeValue(g, ageIdx)}
               </li>

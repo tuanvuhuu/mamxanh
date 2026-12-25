@@ -142,7 +142,7 @@ export default function CurriculumFilterBar({
   const activeTheme = activeWeekObj ? pickAgeValue(activeWeekObj.t, ageIdx) : '';
 
   return (
-    <div className="no-print rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-xs space-y-4">
+    <div className="no-print rounded-3xl border border-emerald-100 bg-white/95 p-4 sm:p-5 shadow-xs space-y-4">
       {/* 1. Chọn nhóm lớp (5 lớp chuẩn Mầm Xanh) */}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">

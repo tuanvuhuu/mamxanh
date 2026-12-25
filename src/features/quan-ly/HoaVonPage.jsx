@@ -20,7 +20,7 @@ export default function HoaVonPage() {
       />
 
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs">
+        <div className="rounded-3xl border border-emerald-100 bg-white/95 p-6 space-y-4 shadow-xs">
           <label className="block text-sm font-bold text-slate-700">
             Tổng chi phí cố định / tháng (thuê nhà, lương cứng, điện nước...)
             <input
@@ -28,7 +28,7 @@ export default function HoaVonPage() {
               step={1000000}
               value={fixedCost}
               onChange={(e) => setFixedCost(Number(e.target.value) || 0)}
-              className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono"
+              className="mt-1.5 w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:outline-none font-mono"
             />
           </label>
           <label className="block text-sm font-bold text-slate-700">
@@ -38,7 +38,7 @@ export default function HoaVonPage() {
               step={100000}
               value={tuition}
               onChange={(e) => setTuition(Number(e.target.value) || 0)}
-              className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono"
+              className="mt-1.5 w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:outline-none font-mono"
             />
           </label>
           <label className="block text-sm font-bold text-slate-700">
@@ -48,12 +48,12 @@ export default function HoaVonPage() {
               step={100000}
               value={varCost}
               onChange={(e) => setVarCost(Number(e.target.value) || 0)}
-              className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono"
+              className="mt-1.5 w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:outline-none font-mono"
             />
           </label>
         </div>
 
-        <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-orange-50/50 p-6 flex flex-col justify-center gap-4">
+        <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 via-white to-orange-50/60 p-6 sm:p-8 flex flex-col justify-center gap-4 shadow-xs">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">
               Số trẻ hòa vốn ước tính

@@ -81,23 +81,23 @@ export default function BangLuongPage() {
       />
 
       {/* KPIs */}
-      <div className="grid sm:grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-slate-200 bg-emerald-50/50 p-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 p-5 shadow-xs">
           <span className="text-xs font-bold text-slate-500">Nhân sự</span>
           <b className="block font-display text-2xl font-extrabold text-emerald-800">{st.rows.length} người</b>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-emerald-50/50 p-4">
+        <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 p-5 shadow-xs">
           <span className="text-xs font-bold text-slate-500">Tổng bảo hiểm ({st.tyLeBH}%)</span>
           <b className="block font-display text-2xl font-extrabold text-emerald-800">{fmt(totals.bh)}</b>
         </div>
-        <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4">
+        <div className="rounded-3xl border border-orange-100 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/40 p-5 shadow-xs">
           <span className="text-xs font-bold text-orange-700">Tổng quỹ thực lĩnh</span>
           <b className="block font-display text-2xl font-extrabold text-orange-700">{fmt(totals.quy)}</b>
         </div>
       </div>
 
       {/* Config & Actions */}
-      <div className="no-print flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div className="no-print flex flex-wrap items-center gap-3 rounded-3xl border border-emerald-100 bg-white/95 p-4 sm:p-5 shadow-xs">
         <label className="text-xs font-bold text-slate-600 flex items-center gap-2">
           Tháng lương
           <input
@@ -167,7 +167,7 @@ export default function BangLuongPage() {
       </div>
 
       {/* Table */}
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-x-auto">
+      <div className="rounded-3xl border border-emerald-100 bg-white/95 shadow-xs overflow-x-auto">
         <table className="w-full text-sm border-collapse min-w-[920px]">
           <thead>
             <tr className="bg-emerald-50 text-slate-800 border-b border-slate-200">
