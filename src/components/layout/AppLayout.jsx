@@ -5,8 +5,9 @@ import { NAV_MENU } from '../../data/menu';
 import PageWatermark from '../common/PageWatermark';
 import NoelEffects from '../common/NoelEffects';
 import SproutCornerBadge from '../common/SproutEffect';
+import MusicPlayerPopover from '../common/MusicPlayerPopover';
 import {
-  getCurrentNoelTrack,
+  getNoelPlayerState,
   nextNoelTrack,
   startNoelMusic,
   stopNoelMusic,
@@ -38,7 +39,9 @@ export default function AppLayout({ children, user, onLogout }) {
       return true;
     }
   });
-  const [trackTitle, setTrackTitle] = useState(() => getCurrentNoelTrack().title);
+  const [playerState, setPlayerState] = useState(() => getNoelPlayerState());
+  const [musicMenuOpen, setMusicMenuOpen] = useState(false);
+  const trackTitle = playerState.track?.title || '';
 
   useEffect(() => {
     try {
@@ -53,7 +56,7 @@ export default function AppLayout({ children, user, onLogout }) {
   }, [musicOn]);
 
   useEffect(() => {
-    const unsub = subscribeNoelTrack((t) => setTrackTitle(t.title));
+    const unsub = subscribeNoelTrack((st) => setPlayerState(st));
     if (!musicOn) {
       stopNoelMusic();
       return () => {
@@ -237,12 +240,12 @@ export default function AppLayout({ children, user, onLogout }) {
 
           {/* Desktop Noel Toggle + User + Logout & Mobile Menu Toggle */}
           <div className="flex items-center gap-2 shrink-0">
-            <div className="inline-flex items-center rounded-full border border-slate-200 bg-white overflow-hidden">
+            <div className="relative inline-flex items-center rounded-full border border-slate-200 bg-white">
               <button
                 type="button"
-                onClick={toggleMusic}
-                title={musicOn ? `Đang phát: ${trackTitle} (bấm để tắt)` : 'Bật nhạc Noel'}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+                onClick={() => setMusicMenuOpen((v) => !v)}
+                title="Mở danh sách nhạc Noel & không lời"
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-l-full text-xs font-bold transition cursor-pointer ${
                   musicOn
                     ? 'bg-orange-50 text-orange-700 hover:bg-orange-100'
                     : 'bg-white text-slate-500 hover:bg-slate-50'
@@ -254,18 +257,28 @@ export default function AppLayout({ children, user, onLogout }) {
                   <Icons.Music className="w-3.5 h-3.5" />
                 )}
                 <span className="hidden sm:inline">Nhạc</span>
+                <Icons.ChevronDown className="w-3 h-3 opacity-70" />
               </button>
-              {musicOn && (
-                <button
-                  type="button"
-                  onClick={() => nextNoelTrack()}
-                  title={`Chuyển bài tiếp theo (đang phát: ${trackTitle})`}
-                  className="px-2 py-1.5 border-l border-orange-200 bg-orange-50/70 text-orange-700 hover:bg-orange-100 cursor-pointer transition"
-                  aria-label="Chuyển bài Noel tiếp theo"
-                >
-                  <Icons.SkipForward className="w-3.5 h-3.5" />
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  if (!musicOn) setMusicOn(true);
+                  nextNoelTrack();
+                }}
+                title={`Chuyển bài tiếp theo (đang phát: ${trackTitle})`}
+                className="px-2 py-1.5 rounded-r-full border-l border-orange-200/80 bg-orange-50/70 text-orange-700 hover:bg-orange-100 cursor-pointer transition"
+                aria-label="Chuyển bài nhạc tiếp theo"
+              >
+                <Icons.SkipForward className="w-3.5 h-3.5" />
+              </button>
+
+              <MusicPlayerPopover
+                open={musicMenuOpen}
+                onClose={() => setMusicMenuOpen(false)}
+                playerState={playerState}
+                musicOn={musicOn}
+                onTogglePlay={toggleMusic}
+              />
             </div>
 
             <button

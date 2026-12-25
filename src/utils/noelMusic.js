@@ -1,5 +1,5 @@
 /**
- * Playlist nhạc Noel hộp nhạc đầy đủ (Full Verse + Chorus + Hòa âm) bằng Web Audio API.
+ * Playlist nhạc Noel & Nhạc không lời hộp nhạc (Full + Hòa âm) bằng Web Audio API.
  */
 
 const NOTES = {
@@ -12,6 +12,7 @@ const NOTES = {
   B3: 246.94,
   C4: 261.63,
   D4: 293.66,
+  Ds4: 311.13,
   E4: 329.63,
   F4: 349.23,
   Fs4: 369.99,
@@ -21,7 +22,9 @@ const NOTES = {
   Bb4: 466.16,
   B4: 493.88,
   C5: 523.25,
+  Cs5: 554.37,
   D5: 587.33,
+  Ds5: 622.25,
   E5: 659.25,
   F5: 698.46,
   Fs5: 739.99,
@@ -29,7 +32,6 @@ const NOTES = {
   A5: 880.0,
 };
 
-// Mỗi nốt: [melodyNote, beats, optionalBassNote]
 const JINGLE_VERSE = [
   ['G4', 1, 'C4'], ['E5', 1], ['D5', 1], ['C5', 1],
   ['G4', 3, 'C4'], ['G4', 0.5], ['G4', 0.5],
@@ -86,7 +88,6 @@ const WE_WISH_FULL = [
   ['D4', 1, 'B3'], ['B4', 1], ['B4', 0.5], ['C5', 0.5], ['B4', 0.5], ['A4', 0.5],
   ['G4', 1, 'E4'], ['E4', 1], ['D4', 0.5], ['D4', 0.5],
   ['E4', 1, 'C4'], ['A4', 1, 'D4'], ['Fs4', 1], ['G4', 2, 'G3'],
-  // Bridge ("Good tidings we bring...")
   ['D4', 1, 'G3'], ['G4', 1, 'G3'], ['G4', 1], ['G4', 1], ['Fs4', 2, 'D4'],
   ['Fs4', 1, 'D4'], ['G4', 1], ['Fs4', 1], ['E4', 1], ['D4', 2, 'G3'],
   ['A4', 1, 'D4'], ['B4', 1], ['A4', 1], ['G4', 1], ['D5', 1, 'G3'], ['D4', 1],
@@ -124,37 +125,69 @@ const JOY_FULL = [
   ['G4', 1.5, 'G3'], ['F4', 0.5], ['E4', 1], ['F4', 1], ['E4', 1], ['D4', 1, 'G3'], ['C4', 4, 'C3'],
 ];
 
+const TWINKLE_FULL = [
+  ['C4', 1, 'C3'], ['C4', 1], ['G4', 1, 'G3'], ['G4', 1], ['A4', 1, 'F3'], ['A4', 1], ['G4', 2, 'C4'],
+  ['F4', 1, 'F3'], ['F4', 1], ['E4', 1, 'C4'], ['E4', 1], ['D4', 1, 'G3'], ['D4', 1], ['C4', 2, 'C3'],
+  ['G4', 1, 'G3'], ['G4', 1], ['F4', 1, 'F3'], ['F4', 1], ['E4', 1, 'C4'], ['E4', 1], ['D4', 2, 'G3'],
+  ['G4', 1, 'G3'], ['G4', 1], ['F4', 1, 'F3'], ['F4', 1], ['E4', 1, 'C4'], ['E4', 1], ['D4', 2, 'G3'],
+  ['C4', 1, 'C3'], ['C4', 1], ['G4', 1, 'G3'], ['G4', 1], ['A4', 1, 'F3'], ['A4', 1], ['G4', 2, 'C4'],
+  ['F4', 1, 'F3'], ['F4', 1], ['E4', 1, 'C4'], ['E4', 1], ['D4', 1, 'G3'], ['D4', 1], ['C4', 3, 'C3'],
+];
+
+const BRAHMS_LULLABY = [
+  ['E4', 0.5, 'C4'], ['E4', 0.5], ['G4', 2, 'C4'], ['E4', 0.5], ['E4', 0.5], ['G4', 2, 'C4'],
+  ['E4', 0.5, 'C4'], ['G4', 0.5], ['C5', 1], ['B4', 1], ['A4', 1, 'F3'], ['A4', 1], ['G4', 1, 'G3'],
+  ['D4', 0.5, 'G3'], ['E4', 0.5], ['F4', 1], ['D4', 1, 'G3'], ['D4', 0.5], ['E4', 0.5], ['F4', 2, 'G3'],
+  ['D4', 0.5, 'G3'], ['F4', 0.5], ['B4', 0.5], ['A4', 0.5], ['G4', 1, 'C4'], ['B4', 1], ['C5', 2, 'C4'],
+  ['C4', 0.5, 'F3'], ['C4', 0.5], ['C5', 2, 'F3'], ['A4', 0.5], ['F4', 0.5], ['G4', 2, 'C4'],
+  ['E4', 0.5, 'C4'], ['C4', 0.5], ['F4', 1], ['G4', 1], ['A4', 1, 'F3'], ['G4', 2, 'C4'],
+  ['C4', 0.5, 'F3'], ['C4', 0.5], ['C5', 2, 'F3'], ['A4', 0.5], ['F4', 0.5], ['G4', 2, 'C4'],
+  ['E4', 0.5, 'C4'], ['C4', 0.5], ['F4', 1, 'G3'], ['E4', 1], ['D4', 1], ['C4', 3, 'C3'],
+];
+
+const CANON_IN_D = [
+  ['Fs5', 2, 'D4'], ['E5', 2, 'A3'], ['D5', 2, 'B3'], ['Cs5', 2, 'Fs3'],
+  ['B4', 2, 'G3'], ['A4', 2, 'D3'], ['B4', 2, 'G3'], ['Cs5', 2, 'A3'],
+  ['D5', 1, 'D4'], ['Fs5', 1], ['A5', 1], ['G5', 1, 'A3'], ['Fs5', 1, 'B3'], ['D5', 1], ['Fs5', 1], ['E5', 1, 'Fs3'],
+  ['D5', 1, 'G3'], ['B4', 1], ['D5', 1], ['A4', 1, 'D3'], ['G4', 1, 'G3'], ['B4', 1], ['A4', 1, 'A3'], ['G4', 1],
+  ['Fs4', 1, 'D4'], ['D4', 1], ['E4', 1, 'A3'], ['Cs4', 1], ['D4', 1, 'B3'], ['Fs4', 1], ['A4', 1], ['A4', 1, 'Fs3'],
+  ['B4', 1, 'G3'], ['G4', 1], ['Fs4', 1, 'D3'], ['A4', 1], ['G4', 1, 'G3'], ['B4', 1], ['A4', 2, 'A3'],
+  ['D5', 3, 'D4'],
+];
+
+const FUR_ELISE = [
+  ['E5', 0.5, 'A3'], ['Ds5', 0.5], ['E5', 0.5], ['Ds5', 0.5], ['E5', 0.5], ['B4', 0.5], ['D5', 0.5], ['C5', 0.5],
+  ['A4', 1.5, 'A3'], ['C4', 0.5], ['E4', 0.5], ['A4', 0.5],
+  ['B4', 1.5, 'E3'], ['E4', 0.5], ['Gs4', 0.5], ['B4', 0.5],
+  ['C5', 1.5, 'A3'], ['E4', 0.5],
+  ['E5', 0.5, 'A3'], ['Ds5', 0.5], ['E5', 0.5], ['Ds5', 0.5], ['E5', 0.5], ['B4', 0.5], ['D5', 0.5], ['C5', 0.5],
+  ['A4', 1.5, 'A3'], ['C4', 0.5], ['E4', 0.5], ['A4', 0.5],
+  ['B4', 1.5, 'E3'], ['E4', 0.5], ['C5', 0.5], ['B4', 0.5],
+  ['A4', 2.5, 'A3'],
+];
+
+const ODE_TO_JOY = [
+  ['E4', 1, 'C4'], ['E4', 1], ['F4', 1], ['G4', 1],
+  ['G4', 1, 'G3'], ['F4', 1], ['E4', 1], ['D4', 1],
+  ['C4', 1, 'C4'], ['C4', 1], ['D4', 1], ['E4', 1],
+  ['E4', 1.5, 'G3'], ['D4', 0.5], ['D4', 2, 'G3'],
+  ['E4', 1, 'C4'], ['E4', 1], ['F4', 1], ['G4', 1],
+  ['G4', 1, 'G3'], ['F4', 1], ['E4', 1], ['D4', 1],
+  ['C4', 1, 'C4'], ['C4', 1], ['D4', 1], ['E4', 1],
+  ['D4', 1.5, 'G3'], ['C4', 0.5], ['C4', 3, 'C3'],
+];
+
 export const NOEL_PLAYLIST = [
-  {
-    id: 'jingle-bells',
-    title: 'Jingle Bells (Full)',
-    tempoMs: 330,
-    notes: [...JINGLE_VERSE, ...JINGLE_CHORUS],
-  },
-  {
-    id: 'silent-night',
-    title: 'Silent Night (Full)',
-    tempoMs: 420,
-    notes: [...SILENT_NIGHT_VERSE, ...SILENT_NIGHT_VERSE],
-  },
-  {
-    id: 'we-wish',
-    title: 'We Wish You a Merry Christmas (Full)',
-    tempoMs: 360,
-    notes: [...WE_WISH_FULL, ...WE_WISH_FULL],
-  },
-  {
-    id: 'deck-the-halls',
-    title: 'Deck the Halls (Full)',
-    tempoMs: 325,
-    notes: [...DECK_THE_HALLS_FULL],
-  },
-  {
-    id: 'joy-to-the-world',
-    title: 'Joy to the World (Full)',
-    tempoMs: 355,
-    notes: [...JOY_FULL, ...JOY_FULL],
-  },
+  { id: 'jingle-bells', title: 'Jingle Bells (Full)', cat: 'Nhạc Noel', tempoMs: 330, notes: [...JINGLE_VERSE, ...JINGLE_CHORUS] },
+  { id: 'silent-night', title: 'Silent Night · Đêm Thánh Vô Cùng', cat: 'Nhạc Noel', tempoMs: 420, notes: [...SILENT_NIGHT_VERSE, ...SILENT_NIGHT_VERSE] },
+  { id: 'we-wish', title: 'We Wish You a Merry Christmas', cat: 'Nhạc Noel', tempoMs: 360, notes: [...WE_WISH_FULL, ...WE_WISH_FULL] },
+  { id: 'deck-the-halls', title: 'Deck the Halls (Full)', cat: 'Nhạc Noel', tempoMs: 325, notes: [...DECK_THE_HALLS_FULL] },
+  { id: 'joy-to-the-world', title: 'Joy to the World (Full)', cat: 'Nhạc Noel', tempoMs: 355, notes: [...JOY_FULL, ...JOY_FULL] },
+  { id: 'twinkle', title: 'Twinkle Twinkle Little Star', cat: 'Không lời · Ru bé', tempoMs: 400, notes: [...TWINKLE_FULL, ...TWINKLE_FULL] },
+  { id: 'brahms-lullaby', title: "Brahms' Lullaby (Khúc hát ru)", cat: 'Không lời · Giờ ngủ', tempoMs: 430, notes: [...BRAHMS_LULLABY, ...BRAHMS_LULLABY] },
+  { id: 'canon-in-d', title: 'Canon in D (Pachelbel)', cat: 'Không lời · Cổ điển', tempoMs: 420, notes: [...CANON_IN_D, ...CANON_IN_D] },
+  { id: 'fur-elise', title: 'Für Elise (Beethoven)', cat: 'Không lời · Cổ điển', tempoMs: 390, notes: [...FUR_ELISE, ...FUR_ELISE] },
+  { id: 'ode-to-joy', title: 'Ode to Joy (Khúc hân hoan)', cat: 'Không lời · Vui tươi', tempoMs: 360, notes: [...ODE_TO_JOY, ...ODE_TO_JOY] },
 ];
 
 let ctx = null;
@@ -162,24 +195,30 @@ let timerId = null;
 let trackIdx = 0;
 let noteIdx = 0;
 let playing = false;
+let masterVolume = 0.7; // 0..1
+let shuffle = false;
+let repeatOne = false;
 const listeners = new Set();
 
 function notify() {
   const track = NOEL_PLAYLIST[trackIdx];
-  listeners.forEach((fn) => fn(track, trackIdx));
+  listeners.forEach((fn) =>
+    fn({ track, trackIdx, playing, volume: masterVolume, shuffle, repeatOne })
+  );
 }
 
-function playTone(freq, durationSec, peakGain = 0.075, type = 'sine') {
-  if (!ctx || ctx.state !== 'running') return;
+function playTone(freq, durationSec, baseGain, type = 'sine') {
+  if (!ctx || ctx.state !== 'running' || masterVolume <= 0.01) return;
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
+  const peak = Math.max(0.002, baseGain * masterVolume);
 
   osc.type = type;
   osc.frequency.setValueAtTime(freq, now);
 
   gain.gain.setValueAtTime(0.001, now);
-  gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.025);
+  gain.gain.exponentialRampToValueAtTime(peak, now + 0.025);
   gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.2, durationSec * 0.94));
 
   osc.connect(gain);
@@ -192,7 +231,17 @@ function scheduleNext() {
   if (!playing) return;
   const track = NOEL_PLAYLIST[trackIdx];
   if (noteIdx >= track.notes.length) {
-    trackIdx = (trackIdx + 1) % NOEL_PLAYLIST.length;
+    if (!repeatOne) {
+      if (shuffle && NOEL_PLAYLIST.length > 1) {
+        let next = trackIdx;
+        while (next === trackIdx) {
+          next = Math.floor(Math.random() * NOEL_PLAYLIST.length);
+        }
+        trackIdx = next;
+      } else {
+        trackIdx = (trackIdx + 1) % NOEL_PLAYLIST.length;
+      }
+    }
     noteIdx = 0;
     notify();
   }
@@ -203,10 +252,10 @@ function scheduleNext() {
   const durSec = ms / 1000;
 
   if (melody && NOTES[melody]) {
-    playTone(NOTES[melody], durSec, 0.072, 'sine');
+    playTone(NOTES[melody], durSec, 0.09, 'sine');
   }
   if (bass && NOTES[bass]) {
-    playTone(NOTES[bass], Math.max(0.55, durSec * 1.4), 0.032, 'triangle');
+    playTone(NOTES[bass], Math.max(0.55, durSec * 1.4), 0.04, 'triangle');
   }
 
   timerId = window.setTimeout(scheduleNext, ms);
@@ -215,12 +264,8 @@ function scheduleNext() {
 export function startNoelMusic() {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!AudioCtx) return false;
-  if (!ctx) {
-    ctx = new AudioCtx();
-  }
-  if (ctx.state === 'suspended') {
-    ctx.resume().catch(() => {});
-  }
+  if (!ctx) ctx = new AudioCtx();
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   if (!playing) {
     playing = true;
     notify();
@@ -235,17 +280,56 @@ export function stopNoelMusic() {
     window.clearTimeout(timerId);
     timerId = null;
   }
+  notify();
+}
+
+export function playNoelTrack(index) {
+  trackIdx = ((index % NOEL_PLAYLIST.length) + NOEL_PLAYLIST.length) % NOEL_PLAYLIST.length;
+  noteIdx = 0;
+  if (timerId) window.clearTimeout(timerId);
+  startNoelMusic();
+  notify();
+  scheduleNext();
+  return NOEL_PLAYLIST[trackIdx];
 }
 
 export function nextNoelTrack() {
-  trackIdx = (trackIdx + 1) % NOEL_PLAYLIST.length;
-  noteIdx = 0;
+  const next = shuffle && NOEL_PLAYLIST.length > 1
+    ? (trackIdx + 1 + Math.floor(Math.random() * (NOEL_PLAYLIST.length - 1))) % NOEL_PLAYLIST.length
+    : (trackIdx + 1) % NOEL_PLAYLIST.length;
+  return playNoelTrack(next);
+}
+
+export function prevNoelTrack() {
+  return playNoelTrack(trackIdx - 1);
+}
+
+export function setNoelVolume(v) {
+  masterVolume = Math.max(0, Math.min(1, Number(v)));
   notify();
-  if (playing) {
-    if (timerId) window.clearTimeout(timerId);
-    scheduleNext();
-  }
-  return NOEL_PLAYLIST[trackIdx];
+}
+
+export function toggleNoelShuffle() {
+  shuffle = !shuffle;
+  notify();
+  return shuffle;
+}
+
+export function toggleNoelRepeatOne() {
+  repeatOne = !repeatOne;
+  notify();
+  return repeatOne;
+}
+
+export function getNoelPlayerState() {
+  return {
+    track: NOEL_PLAYLIST[trackIdx],
+    trackIdx,
+    playing,
+    volume: masterVolume,
+    shuffle,
+    repeatOne,
+  };
 }
 
 export function getCurrentNoelTrack() {
