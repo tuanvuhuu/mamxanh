@@ -38,11 +38,22 @@ export function installClientProtection(onDevToolsDetected) {
   document.addEventListener('contextmenu', onContextMenu, true);
 
   let intervalId = null;
-  if (import.meta.env.PROD && typeof onDevToolsDetected === 'function') {
+  const isMobileOrTouch =
+    typeof window !== 'undefined' &&
+    (window.innerWidth < 1024 ||
+      window.matchMedia?.('(pointer: coarse)')?.matches ||
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''));
+
+  if (import.meta.env.PROD && !isMobileOrTouch && typeof onDevToolsDetected === 'function') {
     intervalId = window.setInterval(() => {
+      // Bỏ qua nếu đang mở bàn phím ảo hoặc focus vào ô nhập liệu trên thiết bị cảm ứng
+      if (window.innerWidth < 1024) {
+        onDevToolsDetected(false);
+        return;
+      }
       const widthGap = window.outerWidth - window.innerWidth;
       const heightGap = window.outerHeight - window.innerHeight;
-      if (widthGap > 200 || heightGap > 200) {
+      if (widthGap > 240 || heightGap > 240) {
         onDevToolsDetected(true);
       } else {
         onDevToolsDetected(false);
