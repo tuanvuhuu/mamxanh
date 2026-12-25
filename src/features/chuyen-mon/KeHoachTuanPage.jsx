@@ -2,7 +2,11 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ZoomIn, ZoomOut, Maximize2, RotateCcw, Printer, X } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
-import { MAM_XANH_CLASSES, SCHOOL_MONTHS } from '../../data/classes';
+import CurriculumFilterBar, {
+  formatShortDate,
+  getMonthWeekRanges,
+} from '../../components/common/CurriculumFilterBar';
+import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getKHN, getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBridge';
 
 const LV = [
@@ -62,6 +66,9 @@ export default function KeHoachTuanPage() {
     });
   };
 
+  const weekRanges = getMonthWeekRanges(month, weeks.length || 4);
+  const activeRange = weekRanges[safeW] || weekRanges[0];
+
   const renderTable = () => (
     <div
       style={{ fontSize: `${zoom}%` }}
@@ -96,12 +103,17 @@ export default function KeHoachTuanPage() {
           <thead>
             <tr>
               <th className="w-36 p-2"></th>
-              {THU.map((t) => (
+              {THU.map((t, idx) => (
                 <th
                   key={t}
                   className="p-2.5 bg-emerald-100 text-emerald-900 font-extrabold border border-emerald-200 rounded-t-lg text-center"
                 >
-                  {t}
+                  <span className="block">{t}</span>
+                  {activeRange?.days?.[idx] && (
+                    <small className="block font-mono text-[11px] font-semibold text-emerald-700">
+                      {formatShortDate(activeRange.days[idx])}
+                    </small>
+                  )}
                 </th>
               ))}
             </tr>
@@ -222,87 +234,19 @@ export default function KeHoachTuanPage() {
         description="Bấm vào ô bất kỳ trên bảng để chỉnh sửa theo lớp mình; dữ liệu tự động lưu trên trình duyệt."
       />
 
-      {/* Bộ lọc 5 lớp / tháng / tuần */}
-      <div className="no-print rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-extrabold uppercase text-slate-400 w-full sm:w-20">Độ tuổi</span>
-          {MAM_XANH_CLASSES.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => {
-                setAgeIdx(c.id);
-                setWeekIdx(0);
-              }}
-              className={`px-3.5 py-2 rounded-xl border text-center transition cursor-pointer ${
-                ageIdx === c.id
-                  ? 'bg-emerald-700 border-emerald-700 text-white'
-                  : 'bg-white border-slate-200 text-slate-800 hover:border-emerald-500'
-              }`}
-            >
-              <b className="block text-sm">{c.short}</b>
-              <small className={`block text-[11px] ${ageIdx === c.id ? 'text-emerald-100' : 'text-slate-500'}`}>
-                {c.age}
-              </small>
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-extrabold uppercase text-slate-400 w-full sm:w-20">Tháng</span>
-          {SCHOOL_MONTHS.map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => {
-                setMonth(m);
-                setWeekIdx(0);
-              }}
-              className={`px-3 py-1.5 rounded-full border text-sm font-bold cursor-pointer transition ${
-                month === m
-                  ? 'bg-emerald-700 border-emerald-700 text-white'
-                  : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-500'
-              }`}
-            >
-              Tháng {m}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-extrabold uppercase text-slate-400 w-full sm:w-20">Tuần</span>
-          {weeks.map((w, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setWeekIdx(i)}
-              className={`px-3.5 py-2 rounded-xl border text-left cursor-pointer transition ${
-                safeW === i
-                  ? 'bg-emerald-700 border-emerald-700 text-white'
-                  : 'bg-white border-slate-200 text-slate-800 hover:border-emerald-500'
-              }`}
-            >
-              <b className="block text-sm">Tuần {i + 1}</b>
-              <small className={`block text-[11px] ${safeW === i ? 'text-emerald-100' : 'text-slate-500'}`}>
-                {pickAgeValue(w.t, ageIdx)}
-              </small>
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="text-xs font-extrabold uppercase text-slate-400 w-full sm:w-20" htmlFor="mx-lop">
-            Tên lớp
-          </label>
-          <input
-            id="mx-lop"
-            value={className}
-            onChange={(e) => setClassName(e.target.value)}
-            placeholder="Ví dụ: Dew 1, Leaf 2, Cloud 1, River, Mountain"
-            className="flex-1 max-w-md px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600"
-          />
-        </div>
-      </div>
+      {/* Bộ lọc 5 lớp / chọn theo lịch hoặc tháng-tuần */}
+      <CurriculumFilterBar
+        ageIdx={ageIdx}
+        onChangeAge={setAgeIdx}
+        month={month}
+        onChangeMonth={setMonth}
+        weekIdx={safeW}
+        onChangeWeek={setWeekIdx}
+        weeks={weeks}
+        showClassName
+        classNameValue={className}
+        onChangeClassName={setClassName}
+      />
 
       {/* Thanh Zoom & Công cụ */}
       <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-emerald-50/50 px-4 py-2.5">

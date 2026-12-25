@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { FileDown, Printer } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
-import { MAM_XANH_CLASSES, SCHOOL_MONTHS } from '../../data/classes';
+import CurriculumFilterBar from '../../components/common/CurriculumFilterBar';
+import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBridge';
 
 const LV = ['Thể chất', 'Tình cảm – xã hội', 'Ngôn ngữ', 'Nhận thức', 'Nghệ thuật'];
@@ -90,65 +91,16 @@ export default function GiaoAnPage() {
         }
       />
 
-      {/* Bộ chọn */}
-      <div className="no-print rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-3">
-        <div className="flex flex-wrap gap-2">
-          {MAM_XANH_CLASSES.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => {
-                setAgeIdx(c.id);
-                setWeekIdx(0);
-              }}
-              className={`px-3.5 py-2 rounded-xl border text-center cursor-pointer ${
-                ageIdx === c.id
-                  ? 'bg-emerald-700 border-emerald-700 text-white'
-                  : 'bg-white border-slate-200 text-slate-800 hover:border-emerald-500'
-              }`}
-            >
-              <b className="block text-sm">{c.short}</b>
-              <small className={`block text-[11px] ${ageIdx === c.id ? 'text-emerald-100' : 'text-slate-500'}`}>
-                {c.age}
-              </small>
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {SCHOOL_MONTHS.map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => {
-                setMonth(m);
-                setWeekIdx(0);
-              }}
-              className={`px-3 py-1 rounded-full border text-xs font-bold cursor-pointer ${
-                month === m ? 'bg-emerald-700 border-emerald-700 text-white' : 'bg-white border-slate-200 text-slate-700'
-              }`}
-            >
-              Tháng {m}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {weeks.map((w, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setWeekIdx(i)}
-              className={`px-3 py-1.5 rounded-xl border text-left cursor-pointer ${
-                safeW === i ? 'bg-emerald-700 border-emerald-700 text-white' : 'bg-white border-slate-200 text-slate-800'
-              }`}
-            >
-              <b className="text-xs block">Tuần {i + 1}</b>
-              <small className={`text-[11px] ${safeW === i ? 'text-emerald-100' : 'text-slate-500'}`}>
-                {pickAgeValue(w.t, ageIdx)}
-              </small>
-            </button>
-          ))}
-        </div>
-      </div>
+      {/* Bộ chọn theo Lịch hoặc Tháng-Tuần */}
+      <CurriculumFilterBar
+        ageIdx={ageIdx}
+        onChangeAge={setAgeIdx}
+        month={month}
+        onChangeMonth={setMonth}
+        weekIdx={safeW}
+        onChangeWeek={setWeekIdx}
+        weeks={weeks}
+      />
 
       {/* Chi tiết giáo án T2-T6 */}
       <div className="space-y-4">
