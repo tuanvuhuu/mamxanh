@@ -167,7 +167,7 @@ export default function KeHoachNamPage() {
                   {DOMAINS[idx] || `Lĩnh vực ${idx + 1}`}
                 </p>
                 <ul className="list-disc pl-4 space-y-1.5 text-sm text-slate-600">
-                  {items.map((it, j) => (
+                  {(Array.isArray(items) ? items : [items].filter(Boolean)).map((it, j) => (
                     <li key={j}>{it}</li>
                   ))}
                 </ul>
