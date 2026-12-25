@@ -9,15 +9,8 @@ import {
   Utensils,
   LayoutGrid,
   ArrowRight,
-  Droplets,
-  Sprout,
-  Cloud,
-  Waves,
-  Mountain,
 } from 'lucide-react';
 import { MAM_XANH_CLASSES } from '../../data/classes';
-
-const STAGE_ICONS = [Droplets, Sprout, Cloud, Waves, Mountain];
 
 const QUICK_TOOLS = [
   {
@@ -193,7 +186,6 @@ export default function HomePage() {
 
           <div className="grid grid-cols-5 gap-4 -mt-20 relative z-10">
             {MAM_XANH_CLASSES.map((c, idx) => {
-              const Icon = STAGE_ICONS[idx] || Sprout;
               const isLow = idx % 2 === 0;
               return (
                 <div
@@ -202,16 +194,13 @@ export default function HomePage() {
                 >
                   {/* Điểm mốc tròn trên đường uốn lượn */}
                   <div
-                    className={`w-12 h-12 rounded-full border-4 border-white shadow-md flex items-center justify-center relative ${
+                    className={`w-11 h-11 rounded-full border-2 ring-4 ring-white shadow-sm flex items-center justify-center font-mono text-sm font-extrabold ${
                       c.tone === 'warm'
-                        ? 'bg-orange-600 text-white'
-                        : 'bg-emerald-700 text-white'
+                        ? 'bg-gradient-to-br from-orange-50 to-orange-100 border-orange-300 text-orange-700'
+                        : 'bg-gradient-to-br from-emerald-50 to-emerald-100 border-emerald-300 text-emerald-700'
                     }`}
                   >
-                    <Icon className="w-5 h-5" />
-                    <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-white border border-slate-200 text-[10px] font-mono font-extrabold text-slate-700 flex items-center justify-center shadow-xs">
-                      {idx + 1}
-                    </span>
+                    0{idx + 1}
                   </div>
                   <div
                     className={`w-0.5 h-4 ${
@@ -252,17 +241,17 @@ export default function HomePage() {
             className="absolute left-[19px] top-4 bottom-4 w-1 rounded-full bg-gradient-to-b from-orange-500 via-emerald-500 to-emerald-700"
           />
           {MAM_XANH_CLASSES.map((c, idx) => {
-            const Icon = STAGE_ICONS[idx] || Sprout;
+            const isWarm = c.tone === 'warm';
             return (
               <div key={c.id} className="relative pl-5">
                 <span
-                  className={`absolute -left-6 top-4 w-10 h-10 rounded-full border-4 border-white shadow-sm flex items-center justify-center ${
-                    c.tone === 'warm'
-                      ? 'bg-orange-600 text-white'
-                      : 'bg-emerald-700 text-white'
+                  className={`absolute -left-6 top-4 w-9 h-9 rounded-full border-2 ring-4 ring-white shadow-xs flex items-center justify-center font-mono text-xs font-extrabold ${
+                    isWarm
+                      ? 'bg-orange-50 border-orange-300 text-orange-700'
+                      : 'bg-emerald-50 border-emerald-300 text-emerald-700'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  0{idx + 1}
                 </span>
                 <Link
                   to={`/ke-hoach-tuan?age=${c.id}`}

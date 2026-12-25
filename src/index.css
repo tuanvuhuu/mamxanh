@@ -134,42 +134,25 @@
   }
 }
 
-.mx-sprout-stem {
-  transform-origin: 50px 82px;
-  will-change: transform, opacity;
-  animation: mx-sprout-stem 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  animation-delay: var(--sdelay, 0s);
+@keyframes mx-logo-grow {
+  0%, 100% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.08);
+  }
 }
 
-.mx-sprout-leaf-l {
-  transform-origin: 50px 56px;
-  will-change: transform, opacity;
-  animation: mx-sprout-leaf-l 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  animation-delay: var(--sdelay, 0s);
-}
-
-.mx-sprout-leaf-r {
-  transform-origin: 50px 50px;
-  will-change: transform, opacity;
-  animation: mx-sprout-leaf-r 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  animation-delay: var(--sdelay, 0s);
-}
-
-.mx-sprout-bud {
-  transform-origin: 50px 34px;
-  will-change: transform, opacity;
-  animation: mx-sprout-bud 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  animation-delay: var(--sdelay, 0s);
+.mx-logo-grow {
+  will-change: transform;
+  animation: mx-logo-grow 4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mx-page-enter,
   .mx-snowflake,
   .mx-twinkle-dot,
-  .mx-sprout-stem,
-  .mx-sprout-leaf-l,
-  .mx-sprout-leaf-r,
-  .mx-sprout-bud {
+  .mx-logo-grow {
     animation: none !important;
   }
 }
