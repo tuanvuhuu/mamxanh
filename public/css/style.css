@@ -1790,16 +1790,17 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kt-fs-top b{font-family:var(--display);font-size:1.1rem}
 .kt-fs-body{flex:1;overflow:auto;background:#fff;border-radius:14px;padding:12px;-webkit-overflow-scrolling:touch}
 .kt-fs-body .poster{transform:none !important;margin:0 auto}
-/* Đổi tông bảng kế hoạch tuần sang Xanh lá đậm (#15803D) + Cam ấm (#EA580C) đồng bộ logo Mầm Xanh */
-.poster.kt .kt-t thead th{background:#15803D !important;color:#fff !important}
-.poster.kt .kt-t thead th.kt-c0{background:transparent !important}
-.poster.kt .kt-badge{background:linear-gradient(135deg,#EA580C,#F97316) !important;color:#fff !important}
-.poster.kt .kt-t tbody tr.rt-s th,.poster.kt .kt-t tbody tr.rt-o th{background:#16A34A !important;color:#fff !important}
-.poster.kt .kt-t tbody tr.rt-c th{background:#EA580C !important;color:#fff !important}
-.poster.kt .kt-t tbody tr.rt-d th{background:#7C2D12 !important;color:#fff !important}
-.poster.kt .kt-t tbody tr.kt-hh th{background:#15803D !important;color:#fff !important}
-.poster.kt .ps-logo{border-color:#BBF7D0 !important;border-radius:18px !important}
-.poster.kt .ps-title h3{color:#14532D !important}
-.poster.kt::before{background:radial-gradient(circle,#ECFDF5 0,#ECFDF5 60%,transparent 61%) !important}
+/* Tông Pastel Mầm Non dịu mắt cho bảng kế hoạch tuần (Sage Green + Soft Peach + Warm Cream) */
+.poster.kt .kt-t thead th{background:#DCFCE7 !important;color:#166534 !important;border:1px solid #BBF7D0 !important}
+.poster.kt .kt-t thead th small{color:#15803D !important}
+.poster.kt .kt-t thead th.kt-c0{background:transparent !important;border:0 !important}
+.poster.kt .kt-badge{background:linear-gradient(135deg,#FDBA74,#FB923C) !important;color:#fff !important;box-shadow:0 4px 12px rgba(251,146,60,.25) !important}
+.poster.kt .kt-t tbody tr.rt-s th,.poster.kt .kt-t tbody tr.rt-o th{background:#E6F4EA !important;color:#1E5631 !important;border:1px solid #CBE8D4 !important}
+.poster.kt .kt-t tbody tr.kt-hh th{background:#DCFCE7 !important;color:#14532D !important;border:1px solid #BBF7D0 !important}
+.poster.kt .kt-t tbody tr.rt-c th{background:#FFEDD5 !important;color:#9A3412 !important;border:1px solid #FED7AA !important}
+.poster.kt .kt-t tbody tr.rt-d th{background:#FEF3C7 !important;color:#92400E !important;border:1px solid #FDE68A !important}
+.poster.kt .ps-logo{border-color:#DCFCE7 !important;border-radius:18px !important}
+.poster.kt .ps-title h3{color:#1E5631 !important}
+.poster.kt::before{background:radial-gradient(circle,#F0FDF4 0,#F0FDF4 60%,transparent 61%) !important}
 .poster.kt::after{background:radial-gradient(circle,#FFF7ED 0,#FFF7ED 60%,transparent 61%) !important}
 @media (max-width:600px){.z-btn.z-fs{margin-left:0;flex:1 1 100%}}

@@ -4,7 +4,7 @@
   var $ = function(i){ return document.getElementById(i); }, po = $('poster');
   var SPK = 'ke-hoach-tuan', KS = 'rmonos-ke-hoach-tuan', W = 1754, H = 1240;
   var CT = 'Chương trình GDMN thí điểm 2026 – 2027 (QĐ 388/QĐ-BGDĐT)';
-  var LV = [['Thể chất', '#15803D'], ['Tình cảm – xã hội', '#EA580C'], ['Ngôn ngữ', '#D97706'], ['Nhận thức', '#0F766E'], ['Nghệ thuật', '#C2410C']];
+  var LV = [['Thể chất', '#3E9B6C'], ['Tình cảm – xã hội', '#E07A5F'], ['Ngôn ngữ', '#C9973E'], ['Nhận thức', '#4A919E'], ['Nghệ thuật', '#D97757']];
   var GOC = ['Góc phân vai', 'Góc xây dựng – lắp ghép', 'Góc nghệ thuật', 'Góc học tập – sách', 'Góc thiên nhiên – khám phá'];
   var THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
   var MS = [9, 10, 11, 12, 1, 2, 3, 4, 5], mNow = new Date().getMonth() + 1;
