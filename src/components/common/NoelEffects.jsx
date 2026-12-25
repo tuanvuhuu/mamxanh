@@ -1,32 +1,35 @@
-const FLAKES = Array.from({ length: 22 }, (_, i) => ({
+const FLAKES = Array.from({ length: 24 }, (_, i) => ({
   id: i,
-  mobile: i % 2 === 0, // Chỉ hiển thị 11 bông tuyết nhẹ trên mobile, 22 trên desktop
-  left: `${(i * 4.5 + (i % 3) * 1.4) % 96}%`,
+  mobile: i % 2 === 0, // 12 bông tuyết nhẹ trên mobile, 24 trên desktop
+  left: `${(i * 4.1 + (i % 3) * 1.3) % 96}%`,
   size: 11 + (i % 4) * 3,
-  dur: `${11 + (i % 5) * 2.5}s`,
-  delay: `${-((i * 1.4) % 12)}s`,
+  dur: `${10 + (i % 5) * 2.4}s`,
+  delay: `${-((i * 1.35) % 12)}s`,
   sway: `${(i % 2 === 0 ? 1 : -1) * (14 + (i % 4) * 5)}px`,
-  opacity: i % 3 === 0 ? 0.55 : 0.35,
-  glyph: i % 5 === 0 ? '✦' : i % 2 === 0 ? '❄' : '•',
+  opacity: i % 3 === 0 ? 0.65 : 0.38,
+  color: i % 6 === 0 ? 'text-amber-400/85' : 'text-sky-400/80',
+  glyph: i % 6 === 0 ? '✦' : i % 4 === 0 ? '❅' : i % 2 === 0 ? '❄' : '•',
 }));
 
-const LIGHTS = Array.from({ length: 14 }, (_, i) => ({
+const LIGHTS = Array.from({ length: 16 }, (_, i) => ({
   id: i,
   mobile: i % 2 === 0,
   color:
-    i % 3 === 0
+    i % 4 === 0
       ? 'bg-emerald-500'
-      : i % 3 === 1
+      : i % 4 === 1
       ? 'bg-orange-500'
-      : 'bg-amber-400',
-  dur: `${1.8 + (i % 3) * 0.5}s`,
-  delay: `${(i % 4) * 0.35}s`,
+      : i % 4 === 2
+      ? 'bg-amber-400'
+      : 'bg-rose-400',
+  dur: `${1.7 + (i % 3) * 0.45}s`,
+  delay: `${(i % 4) * 0.3}s`,
 }));
 
 /**
  * Hiệu ứng Giáng sinh (Noel) tối ưu GPU 60fps cho cả mobile và desktop.
  */
-export default function NoelEffects({ enabled = true }) {
+export default function NoelEffects({ enabled = true, musicOn = false }) {
   if (!enabled) return null;
 
   return (
@@ -35,7 +38,7 @@ export default function NoelEffects({ enabled = true }) {
       style={{ contain: 'strict' }}
       className="no-print fixed inset-0 z-30 pointer-events-none select-none overflow-hidden"
     >
-      {/* Dải đèn Noel nhẹ nhàng */}
+      {/* Dải đèn Noel 4 màu dịu mắt */}
       <div className="w-full flex items-center justify-around px-3 pt-0.5">
         {LIGHTS.map((l) => (
           <span
@@ -48,15 +51,22 @@ export default function NoelEffects({ enabled = true }) {
         ))}
       </div>
 
-      {/* Badge Noel góc dưới (chỉ hiện trên màn hình vừa/lớn) */}
-      <div className="hidden md:flex items-center gap-1.5 fixed bottom-4 left-4 opacity-80">
-        <span className="text-lg">🎄</span>
-        <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/90 border border-emerald-200 text-emerald-800 shadow-xs">
-          Giáng sinh an lành · Mầm Xanh
-        </span>
+      {/* Trang trí góc trái dưới (desktop/tablet) */}
+      <div className="hidden md:flex items-center gap-2 fixed bottom-4 left-4">
+        <div className="flex items-center gap-1.5 rounded-full bg-white/95 border border-emerald-200 px-3 py-1.5 shadow-xs">
+          <span className="text-base">🎄</span>
+          <span className="text-[11px] font-extrabold text-emerald-800">
+            Giáng sinh an lành
+          </span>
+          {musicOn && (
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-200">
+              ♪ Đang phát nhạc
+            </span>
+          )}
+        </div>
       </div>
 
-      {/* Tuyết rơi tối ưu GPU (không dùng blur/drop-shadow để tránh giật trên mobile) */}
+      {/* Tuyết rơi & sao vàng tối ưu GPU */}
       {FLAKES.map((f) => (
         <span
           key={f.id}
@@ -69,7 +79,7 @@ export default function NoelEffects({ enabled = true }) {
             '--delay': f.delay,
             '--sway': f.sway,
           }}
-          className={`mx-snowflake absolute text-sky-400/80 ${
+          className={`mx-snowflake absolute ${f.color} ${
             f.mobile ? 'inline-block' : 'hidden md:inline-block'
           }`}
         >
