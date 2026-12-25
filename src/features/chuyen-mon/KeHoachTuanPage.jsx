@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { FileDown, Maximize2, Printer, RotateCcw, Upload, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { FileDown, Maximize2, Printer, Sparkles, Upload, X, ZoomIn, ZoomOut } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import CurriculumFilterBar, {
   formatShortDate,
@@ -20,7 +20,6 @@ const LV = [
 const GOC = ['Góc phân vai', 'Góc xây dựng – lắp ghép', 'Góc nghệ thuật', 'Góc học tập – sách', 'Góc thiên nhiên – khám phá'];
 const THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
 const EDIT_KEY = 'mx-khtuan-edits-v1';
-const UPLOADED_KEY = 'mx-khtuan-uploaded-v1';
 
 export default function KeHoachTuanPage() {
   const [params] = useSearchParams();
@@ -47,20 +46,6 @@ export default function KeHoachTuanPage() {
     } catch {}
   }, [edits]);
 
-  const [uploadedWeeks, setUploadedWeeks] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem(UPLOADED_KEY) || '{}') || {};
-    } catch {
-      return {};
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(UPLOADED_KEY, JSON.stringify(uploadedWeeks));
-    } catch {}
-  }, [uploadedWeeks]);
-
   const khn = getKHN();
   const ageInfo = MAM_XANH_CLASSES[ageIdx] || MAM_XANH_CLASSES[0];
   const monthObj = getMonthData(ageIdx, month);
@@ -70,7 +55,13 @@ export default function KeHoachTuanPage() {
   const yearPlan = (khn.AGES?.[ageIdx]?.plan || []).find((p) => p.m === month);
 
   const weekKey = `${ageIdx}-${month}-${safeW}`;
-  const isUploadedWeek = Boolean(uploadedWeeks[weekKey]);
+  const hasWeekEdits = Object.keys(edits).some((k) => k.startsWith(`${weekKey}-`));
+  const hasWeekData =
+    hasWeekEdits ||
+    (wk.hh && wk.hh.length > 0) ||
+    (wk.dt && wk.dt.length > 0) ||
+    (wk.o && wk.o.length > 0) ||
+    (wk.c && wk.c.length > 0);
   const cellKey = (slot) => `${weekKey}-${slot}`;
   const getVal = (slot, fallback) => (cellKey(slot) in edits ? edits[cellKey(slot)] : fallback);
   const setVal = (slot, val) => setEdits((p) => ({ ...p, [cellKey(slot)]: val }));
@@ -88,7 +79,6 @@ export default function KeHoachTuanPage() {
         });
         return next;
       });
-      setUploadedWeeks((prev) => ({ ...prev, [weekKey]: true }));
       setNotice({
         type: 'ok',
         text: `Đã nạp nội dung từ "${file.name}" vào ${ageInfo.name} · Tháng ${month} · Tuần ${safeW + 1}.`,
@@ -98,16 +88,22 @@ export default function KeHoachTuanPage() {
     }
   };
 
-  const resetWeek = () => {
-    const prefix = `${ageIdx}-${month}-${safeW}-`;
-    setEdits((p) => {
-      const next = { ...p };
-      Object.keys(next).forEach((k) => {
-        if (k.startsWith(prefix)) delete next[k];
-      });
-      return next;
+  const applySuggestion = () => {
+    const label = pickAgeValue(wk.t, ageIdx) || `Chủ đề tháng ${month}`;
+    setEdits((prev) => ({
+      ...prev,
+      [cellKey('dt')]: `Đón trẻ, điểm danh, trò chuyện nhẹ nhàng về chủ đề "${label}".`,
+      [cellKey('td')]: 'Hít thở nhẹ nhàng · Vươn tay · Cúi gập người · Bật nhảy tại chỗ',
+      [cellKey('hh-0')]: `Vận động: Trò chơi vận động theo chủ đề "${label}"`,
+      [cellKey('hh-1')]: `Nhận thức: Khám phá đồ vật / hiện tượng gần gũi (${label})`,
+      [cellKey('hh-2')]: `Ngôn ngữ: Nghe kể chuyện / đọc thơ chủ đề "${label}"`,
+      [cellKey('hh-3')]: `Tình cảm – kỹ năng: Thực hành thói quen nề nếp lớp ${ageInfo.short}`,
+      [cellKey('hh-4')]: `Nghệ thuật: Vẽ / nặn / hát múa theo chủ đề "${label}"`,
+    }));
+    setNotice({
+      type: 'ok',
+      text: `Đã tạo gợi ý khung tuần mẫu cho ${ageInfo.name} · Tháng ${month} · Tuần ${safeW + 1}.`,
     });
-    setNotice({ type: 'ok', text: `Đã khôi phục gợi ý mặc định cho Tuần ${safeW + 1} · Tháng ${month}.` });
   };
 
   const weekRanges = getMonthWeekRanges(month, weeks.length || 4);
@@ -379,14 +375,14 @@ export default function KeHoachTuanPage() {
             <Printer className="w-3.5 h-3.5" />
             In / PDF
           </button>
-          {!isUploadedWeek && (
+          {!hasWeekData && (
             <button
               type="button"
-              onClick={resetWeek}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 cursor-pointer"
+              onClick={applySuggestion}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 text-xs font-bold hover:bg-orange-100 cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Khôi phục gợi ý
+              <Sparkles className="w-3.5 h-3.5" />
+              Gợi ý
             </button>
           )}
         </div>
