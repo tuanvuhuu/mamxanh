@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, FileDown, RotateCcw, Printer, Trash2 } from 'lucide-react';
+import { Plus, FileDown, Sparkles, Printer, Trash2 } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 
 const KEY = 'rmonos-payroll-v1';
@@ -154,14 +154,16 @@ export default function BangLuongPage() {
           <FileDown className="w-4 h-4" />
           Xuất Excel (.csv)
         </button>
-        <button
-          type="button"
-          onClick={() => setSt(DEFAULTS)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          Khôi phục mẫu
-        </button>
+        {st.rows.length === 0 && (
+          <button
+            type="button"
+            onClick={() => setSt(DEFAULTS)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-orange-200 bg-orange-50 text-orange-700 text-xs font-bold cursor-pointer hover:bg-orange-100"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            Gợi ý
+          </button>
+        )}
       </div>
 
       {/* Table */}
