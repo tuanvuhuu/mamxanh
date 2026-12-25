@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ZoomIn, ZoomOut, Maximize2, RotateCcw, Printer, X } from 'lucide-react';
+import { FileDown, Maximize2, Printer, RotateCcw, Upload, X, ZoomIn, ZoomOut } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import CurriculumFilterBar, {
   formatShortDate,
@@ -8,6 +8,7 @@ import CurriculumFilterBar, {
 } from '../../components/common/CurriculumFilterBar';
 import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getKHN, getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBridge';
+import { downloadWeekPlanTemplate, parseWeekPlanUpload } from '../../utils/planTemplate';
 
 const LV = [
   ['Thể chất', 'bg-emerald-50 text-emerald-800 border-emerald-200'],
@@ -29,6 +30,8 @@ export default function KeHoachTuanPage() {
   const [className, setClassName] = useState('');
   const [zoom, setZoom] = useState(100);
   const [fullscreen, setFullscreen] = useState(false);
+  const [notice, setNotice] = useState(null);
+  const fileRef = useRef(null);
   const [edits, setEdits] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(EDIT_KEY) || '{}') || {};
@@ -55,6 +58,28 @@ export default function KeHoachTuanPage() {
   const getVal = (slot, fallback) => (cellKey(slot) in edits ? edits[cellKey(slot)] : fallback);
   const setVal = (slot, val) => setEdits((p) => ({ ...p, [cellKey(slot)]: val }));
 
+  const handleUploadWeek = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const updates = await parseWeekPlanUpload(file);
+      setEdits((prev) => {
+        const next = { ...prev };
+        Object.entries(updates).forEach(([slot, val]) => {
+          next[cellKey(slot)] = val;
+        });
+        return next;
+      });
+      setNotice({
+        type: 'ok',
+        text: `Đã nạp nội dung từ "${file.name}" vào ${ageInfo.name} · Tháng ${month} · Tuần ${safeW + 1}.`,
+      });
+    } catch (err) {
+      setNotice({ type: 'err', text: err.message || 'Không đọc được file Excel/CSV.' });
+    }
+  };
+
   const resetWeek = () => {
     const prefix = `${ageIdx}-${month}-${safeW}-`;
     setEdits((p) => {
@@ -64,6 +89,7 @@ export default function KeHoachTuanPage() {
       });
       return next;
     });
+    setNotice({ type: 'ok', text: `Đã khôi phục gợi ý mặc định cho Tuần ${safeW + 1} · Tháng ${month}.` });
   };
 
   const weekRanges = getMonthWeekRanges(month, weeks.length || 4);
@@ -155,20 +181,27 @@ export default function KeHoachTuanPage() {
                 const lv = LV[h[0]] || LV[0];
                 const code = pickAgeValue(h[1], ageIdx);
                 const title = pickAgeValue(h[2], ageIdx);
+                const editedText = cellKey(`hh-${i}`) in edits ? edits[cellKey(`hh-${i}`)] : null;
                 return (
                   <td
                     key={i}
                     contentEditable
                     suppressContentEditableWarning
                     onBlur={(e) => setVal(`hh-${i}`, e.currentTarget.innerText)}
-                    className="p-2.5 border border-slate-200 align-top bg-white space-y-1 focus:outline-emerald-600"
+                    className="p-2.5 border border-slate-200 align-top bg-white space-y-1 focus:outline-emerald-600 whitespace-pre-line"
                   >
-                    <span className={`inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${lv[1]}`}>
-                      {lv[0]}
-                    </span>
-                    <div className="font-bold text-slate-900">{title}</div>
-                    <div className="text-[11px] font-semibold text-orange-700">YCCĐ {code}</div>
-                    <div className="text-[11px] text-slate-500">{getYCText(code, ageIdx).slice(0, 90)}</div>
+                    {editedText !== null ? (
+                      <div className="font-semibold text-slate-900">{editedText}</div>
+                    ) : (
+                      <>
+                        <span className={`inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${lv[1]}`}>
+                          {lv[0]}
+                        </span>
+                        <div className="font-bold text-slate-900">{title}</div>
+                        <div className="text-[11px] font-semibold text-orange-700">YCCĐ {code}</div>
+                        <div className="text-[11px] text-slate-500">{getYCText(code, ageIdx).slice(0, 90)}</div>
+                      </>
+                    )}
                   </td>
                 );
               })}
@@ -198,7 +231,9 @@ export default function KeHoachTuanPage() {
                   {(wk.g || []).map((g, i) => (
                     <div key={i} className="text-xs">
                       <b className="block text-emerald-800">{GOC[i]}</b>
-                      <span className="text-slate-600">{pickAgeValue(g, ageIdx)}</span>
+                      <span className="text-slate-600">
+                        {getVal(`g-${i}`, pickAgeValue(g, ageIdx))}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -279,8 +314,41 @@ export default function KeHoachTuanPage() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => setFullscreen(true)}
+            onClick={() =>
+              downloadWeekPlanTemplate({
+                ageInfo,
+                ageIdx,
+                month,
+                weekIdx: safeW,
+                wk,
+                monthObj,
+                getVal,
+              })
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 bg-white text-emerald-800 text-xs font-bold hover:bg-emerald-50 cursor-pointer"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            Tải Template (.xlsx)
+          </button>
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 cursor-pointer"
+          >
+            <Upload className="w-3.5 h-3.5" />
+            Upload kế hoạch
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept=".xlsx,.xls,.csv"
+            onChange={handleUploadWeek}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={() => setFullscreen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer"
           >
             <Maximize2 className="w-3.5 h-3.5" />
             Toàn màn hình
@@ -303,6 +371,18 @@ export default function KeHoachTuanPage() {
           </button>
         </div>
       </div>
+
+      {notice && (
+        <div
+          className={`no-print rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-semibold ${
+            notice.type === 'ok'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-red-50 border-red-200 text-red-700'
+          }`}
+        >
+          {notice.text}
+        </div>
+      )}
 
       {renderTable()}
 

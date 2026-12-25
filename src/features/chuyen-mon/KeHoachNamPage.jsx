@@ -1,14 +1,72 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { FileDown, RotateCcw, Upload } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getKHN } from '../../data/curriculumBridge';
+import { downloadYearPlanTemplate, parseYearPlanUpload } from '../../utils/planTemplate';
 
 const DOMAINS = ['Phát triển thể chất', 'Tình cảm – kỹ năng xã hội', 'Phát triển ngôn ngữ', 'Phát triển nhận thức', 'Phát triển thẩm mỹ / nghệ thuật'];
+const OVERRIDE_KEY = 'mx-khnam-overrides-v1';
 
 export default function KeHoachNamPage() {
   const [ageIdx, setAgeIdx] = useState(0);
+  const [notice, setNotice] = useState(null);
+  const fileRef = useRef(null);
+  const [overrides, setOverrides] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || '{}') || {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(OVERRIDE_KEY, JSON.stringify(overrides));
+    } catch {}
+  }, [overrides]);
+
   const khn = getKHN();
-  const ageData = khn.AGES?.[ageIdx] || khn.AGES?.[0];
+  const ageInfo = MAM_XANH_CLASSES[ageIdx] || MAM_XANH_CLASSES[0];
+  const rawAgeData = khn.AGES?.[ageIdx] || khn.AGES?.[0];
+  const ageOverrides = overrides[ageIdx] || {};
+  const hasOverrides = Object.keys(ageOverrides).length > 0;
+  const ageData = rawAgeData
+    ? {
+        ...rawAgeData,
+        plan: (rawAgeData.plan || []).map((p) =>
+          ageOverrides[p.m] ? { ...p, ...ageOverrides[p.m] } : p
+        ),
+      }
+    : null;
+
+  const handleUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const parsed = await parseYearPlanUpload(file);
+      setOverrides((prev) => ({
+        ...prev,
+        [ageIdx]: { ...(prev[ageIdx] || {}), ...parsed },
+      }));
+      setNotice({
+        type: 'ok',
+        text: `Đã cập nhật ${Object.keys(parsed).length} tháng từ file "${file.name}" cho ${ageInfo.name}.`,
+      });
+    } catch (err) {
+      setNotice({ type: 'err', text: err.message || 'Không đọc được file.' });
+    }
+  };
+
+  const resetAgePlan = () => {
+    setOverrides((prev) => {
+      const next = { ...prev };
+      delete next[ageIdx];
+      return next;
+    });
+    setNotice({ type: 'ok', text: `Đã khôi phục kế hoạch năm mặc định cho ${ageInfo.name}.` });
+  };
 
   return (
     <div className="space-y-6">
@@ -16,7 +74,56 @@ export default function KeHoachNamPage() {
         eyebrow="Chuyên môn · Mầm Xanh Preschool"
         title="Kế hoạch giáo dục năm học (9 tháng)"
         description="Phân phối chủ đề, sự kiện và mục tiêu 5 lĩnh vực phát triển cho đủ 5 nhóm lớp: Dew 1–2, Leaf 1–2, Cloud 1–2, River và Mountain."
+        actions={
+          <div className="no-print flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => ageData && downloadYearPlanTemplate(ageInfo, ageData)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer"
+            >
+              <FileDown className="w-4 h-4" />
+              Tải Template (.xlsx)
+            </button>
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
+            >
+              <Upload className="w-4 h-4" />
+              Upload kế hoạch
+            </button>
+            {hasOverrides && (
+              <button
+                type="button"
+                onClick={resetAgePlan}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-bold cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                Khôi phục
+              </button>
+            )}
+            <input
+              ref={fileRef}
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              onChange={handleUpload}
+              className="hidden"
+            />
+          </div>
+        }
       />
+
+      {notice && (
+        <div
+          className={`no-print rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-semibold ${
+            notice.type === 'ok'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-red-50 border-red-200 text-red-700'
+          }`}
+        >
+          {notice.text}
+        </div>
+      )}
 
       {/* Chọn 5 nhóm lớp */}
       <div className="flex flex-wrap gap-2">
