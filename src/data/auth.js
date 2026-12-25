@@ -9,13 +9,13 @@ const ACCOUNTS = [
     username: 'admin',
     name: 'Ms. Trang Vũ',
     role: 'Quản lý chuyên môn',
-    hash: 'd74ff137937e8fa3757e2b9f79545a1fdfb24678cee16d71133c212246635604',
+    hash: '4b67bcf7abf8bf2cb54d89f7f80ea26d766fa70b3777b01b8b0275b7ada79347',
   },
   {
     username: 'giaovien',
     name: 'Giáo viên Mầm Xanh',
     role: 'Giáo viên chủ nhiệm',
-    hash: 'aab1a0e6a121f607261eff3c27141aa8d8643c0a941a7a95e123df74b2be53da',
+    hash: '2abfd421735f1e0e5b0f6c468cbbb6a35a9cc1d889b2ddc6306e967fafd4d479',
   },
 ];
 
@@ -93,8 +93,9 @@ export async function authenticate(username, password, remember = false) {
   }
 
   const normalizedUser = String(username || '').trim().toLowerCase();
+  const normalizedPwd = String(password || '').trim().toLowerCase();
   const acc = ACCOUNTS.find((a) => a.username === normalizedUser);
-  const digest = await sha256Hex(`${AUTH_SALT}${password || ''}`);
+  const digest = await sha256Hex(`${AUTH_SALT}${normalizedPwd}`);
 
   if (!acc || acc.hash !== digest) {
     recordFailure();
