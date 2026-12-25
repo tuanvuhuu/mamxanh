@@ -4,7 +4,7 @@
   var $ = function(i){ return document.getElementById(i); }, po = $('poster');
   var SPK = 'ke-hoach-tuan', KS = 'rmonos-ke-hoach-tuan', W = 1754, H = 1240;
   var CT = 'Chương trình GDMN thí điểm 2026 – 2027 (QĐ 388/QĐ-BGDĐT)';
-  var LV = [['Thể chất', '#4ab1bb'], ['Tình cảm – xã hội', '#e5802f'], ['Ngôn ngữ', '#d9a43a'], ['Nhận thức', '#2a7f88'], ['Nghệ thuật', '#b85f17']];
+  var LV = [['Thể chất', '#15803D'], ['Tình cảm – xã hội', '#EA580C'], ['Ngôn ngữ', '#D97706'], ['Nhận thức', '#0F766E'], ['Nghệ thuật', '#C2410C']];
   var GOC = ['Góc phân vai', 'Góc xây dựng – lắp ghép', 'Góc nghệ thuật', 'Góc học tập – sách', 'Góc thiên nhiên – khám phá'];
   var THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
   var MS = [9, 10, 11, 12, 1, 2, 3, 4, 5], mNow = new Date().getMonth() + 1;
@@ -225,6 +225,54 @@
   }
 
   pickers(); draw(); gate();
+  /* Thanh Zoom & Toàn màn hình cho bảng kế hoạch tuần */
+  (function initZoom(){
+    var zb = $('kt-zoom-bar'), wrap = $('ly-wrap'), zv = $('z-val');
+    if (!zb || !wrap || !po) return;
+    var mode = 'fit', pct = 100;
+    function applyZoom(){
+      if (mode === 'fit') {
+        wrap.classList.remove('is-zoomed');
+        var k = Math.min(1, wrap.clientWidth / W);
+        po.style.transform = 'scale(' + k + ')';
+        wrap.style.height = Math.ceil(H * k) + 'px';
+        zv.textContent = Math.round(k * 100) + '%';
+      } else {
+        wrap.classList.add('is-zoomed');
+        var z = pct / 100;
+        po.style.transform = 'scale(' + z + ')';
+        wrap.style.height = Math.min(Math.ceil(H * z) + 12, Math.round(window.innerHeight * 0.8)) + 'px';
+        zv.textContent = pct + '%';
+      }
+    }
+    $('z-fit').onclick = function(){ mode = 'fit'; applyZoom(); };
+    $('z-100').onclick = function(){ mode = 'custom'; pct = 100; applyZoom(); };
+    $('z-in').onclick = function(){
+      if (mode === 'fit') pct = Math.round(Math.min(1, wrap.clientWidth / W) * 100);
+      mode = 'custom'; pct = Math.min(180, pct + 15); applyZoom();
+    };
+    $('z-out').onclick = function(){
+      if (mode === 'fit') pct = Math.round(Math.min(1, wrap.clientWidth / W) * 100);
+      mode = 'custom'; pct = Math.max(45, pct - 15); applyZoom();
+    };
+    $('z-fs').onclick = function(){
+      var ov = document.createElement('div'); ov.className = 'kt-fs-ov';
+      ov.innerHTML = '<div class="kt-fs-top"><b>Kế hoạch tuần · ' + e(age().ten) + ' · Tháng ' + S.m + ' – Tuần ' + (S.w + 1) + '</b><button type="button" class="btn cta small" id="kt-fs-x">Đóng (Esc)</button></div>' +
+        '<div class="kt-fs-body"></div>';
+      var clone = po.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.transform = 'none';
+      ov.querySelector('.kt-fs-body').appendChild(clone);
+      function close(){ ov.remove(); document.removeEventListener('keydown', onKey); }
+      function onKey(ev){ if (ev.key === 'Escape') close(); }
+      ov.querySelector('#kt-fs-x').onclick = close;
+      ov.addEventListener('click', function(ev){ if (ev.target === ov) close(); });
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(ov);
+    };
+    window.addEventListener('resize', function(){ if (mode === 'fit') applyZoom(); });
+    setTimeout(applyZoom, 80);
+  })();
   /* nhúng trong trang kế hoạch tháng: báo chiều cao cho khung cha */
   if (document.documentElement.classList.contains('nhung') && window.parent !== window) {
     var cao = function(){ window.parent.postMessage({ khTuanCao: document.documentElement.scrollHeight }, location.origin); };

@@ -166,6 +166,15 @@ html.nhung .wrap{padding:0;max-width:none}html.nhung .tool-section{margin:0;padd
         <div class="kt-row"><label class="kt-l" for="kt-lop">Lớp</label><input id="kt-lop" class="kt-in" type="text" placeholder="Ví dụ: Dew 1, Leaf 1, Cloud 1, River, Mountain" maxlength="30"></div>
       </div>
       <p class="ly-tip">✎ Bấm vào ô bất kỳ trên bảng để sửa theo lớp mình. Máy tự lưu, chuyển tuần không mất.</p>
+      <div class="zoom-bar" id="kt-zoom-bar" role="toolbar" aria-label="Phóng to thu nhỏ kế hoạch tuần">
+        <span class="zoom-lbl">Xem bảng:</span>
+        <button type="button" class="z-btn" id="z-out" aria-label="Thu nhỏ">−</button>
+        <span class="z-val" id="z-val">Vừa khung</span>
+        <button type="button" class="z-btn" id="z-in" aria-label="Phóng to">+</button>
+        <button type="button" class="z-btn z-txt" id="z-fit">Vừa khung</button>
+        <button type="button" class="z-btn z-txt" id="z-100">100%</button>
+        <button type="button" class="z-btn z-txt z-fs" id="z-fs">⛶ Toàn màn hình</button>
+      </div>
       <div class="ly-wrap" id="ly-wrap"><div class="poster kt" id="poster"></div></div>
       <div class="kt-hl-box" id="kt-hl-box" hidden></div>
       <div class="toolbar ly-bar">
