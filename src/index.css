@@ -148,11 +148,38 @@
   animation: mx-logo-grow 4s ease-in-out infinite;
 }
 
+@keyframes mx-santa-fly {
+  0% {
+    transform: translate3d(-220px, 10px, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(50vw, -12px, 0);
+    opacity: 0.95;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(108vw, 8px, 0);
+    opacity: 0;
+  }
+}
+
+.mx-santa-fly {
+  will-change: transform, opacity;
+  animation: mx-santa-fly 24s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mx-page-enter,
   .mx-snowflake,
   .mx-twinkle-dot,
-  .mx-logo-grow {
+  .mx-logo-grow,
+  .mx-santa-fly {
     animation: none !important;
   }
 }
