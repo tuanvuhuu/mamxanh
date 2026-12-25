@@ -225,7 +225,7 @@ export default function KeHoachTuanPage() {
       {/* Bộ lọc 5 lớp / tháng / tuần */}
       <div className="no-print rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-extrabold uppercase text-slate-400 w-20">Độ tuổi</span>
+          <span className="text-xs font-extrabold uppercase text-slate-400 w-full sm:w-20">Độ tuổi</span>
           {MAM_XANH_CLASSES.map((c) => (
             <button
               key={c.id}
@@ -249,7 +249,7 @@ export default function KeHoachTuanPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-extrabold uppercase text-slate-400 w-20">Tháng</span>
+          <span className="text-xs font-extrabold uppercase text-slate-400 w-full sm:w-20">Tháng</span>
           {SCHOOL_MONTHS.map((m) => (
             <button
               key={m}
@@ -270,7 +270,7 @@ export default function KeHoachTuanPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-extrabold uppercase text-slate-400 w-20">Tuần</span>
+          <span className="text-xs font-extrabold uppercase text-slate-400 w-full sm:w-20">Tuần</span>
           {weeks.map((w, i) => (
             <button
               key={i}
@@ -291,7 +291,7 @@ export default function KeHoachTuanPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="text-xs font-extrabold uppercase text-slate-400 w-20" htmlFor="mx-lop">
+          <label className="text-xs font-extrabold uppercase text-slate-400 w-full sm:w-20" htmlFor="mx-lop">
             Tên lớp
           </label>
           <input
