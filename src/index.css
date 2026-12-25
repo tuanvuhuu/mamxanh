@@ -150,28 +150,49 @@
 
 @keyframes mx-santa-fly {
   0% {
-    transform: translate3d(-220px, 10px, 0);
+    transform: translate3d(-240px, 14px, 0) rotate(-2deg);
     opacity: 0;
   }
   8% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate3d(50vw, -12px, 0);
     opacity: 0.95;
   }
+  25% {
+    transform: translate3d(22vw, -10px, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(50vw, 10px, 0) rotate(-2deg);
+    opacity: 0.98;
+  }
+  75% {
+    transform: translate3d(78vw, -12px, 0) rotate(2deg);
+  }
   92% {
-    opacity: 0.9;
+    opacity: 0.95;
   }
   100% {
-    transform: translate3d(108vw, 8px, 0);
+    transform: translate3d(108vw, 6px, 0) rotate(-1deg);
     opacity: 0;
+  }
+}
+
+@keyframes mx-tree-sway {
+  0%, 100% {
+    transform: rotate(-1.2deg) scale(1);
+  }
+  50% {
+    transform: rotate(1.2deg) scale(1.015);
   }
 }
 
 .mx-santa-fly {
   will-change: transform, opacity;
-  animation: mx-santa-fly 24s linear infinite;
+  animation: mx-santa-fly 22s ease-in-out infinite;
+}
+
+.mx-tree-sway {
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: mx-tree-sway 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -179,7 +200,8 @@
   .mx-snowflake,
   .mx-twinkle-dot,
   .mx-logo-grow,
-  .mx-santa-fly {
+  .mx-santa-fly,
+  .mx-tree-sway {
     animation: none !important;
   }
 }

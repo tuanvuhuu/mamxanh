@@ -44,17 +44,26 @@ export default function NoelEffects({ enabled = true, musicOn = false, trackTitl
       {/* Nền tuyết phủ chân trang nhẹ nhàng */}
       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-emerald-50/50 via-sky-50/20 to-transparent" />
 
-      {/* Cây thông Noel màu nước chìm hai góc dưới */}
-      <img
-        src="/images/christmas-tree.jpg"
-        alt=""
-        className="absolute -bottom-2 -left-4 w-36 sm:w-52 h-auto object-contain mix-blend-multiply opacity-20"
-      />
-      <img
-        src="/images/christmas-tree.jpg"
-        alt=""
-        className="hidden md:block absolute -bottom-2 right-10 w-44 h-auto object-contain mix-blend-multiply opacity-[0.16]"
-      />
+      {/* Cây thông Noel màu nước đung đưa nhẹ + đèn sao lấp lánh hai góc dưới */}
+      <div className="mx-tree-sway absolute -bottom-2 -left-4 w-36 sm:w-52">
+        <img
+          src="/images/christmas-tree.jpg"
+          alt=""
+          className="w-full h-auto object-contain mix-blend-multiply opacity-25"
+        />
+        <span className="mx-twinkle-dot absolute top-3 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-amber-400" />
+        <span className="mx-twinkle-dot absolute top-1/3 left-1/3 w-2 h-2 rounded-full bg-orange-400" style={{ '--tdelay': '0.6s' }} />
+        <span className="mx-twinkle-dot absolute top-1/2 right-1/3 w-2 h-2 rounded-full bg-amber-300" style={{ '--tdelay': '1.2s' }} />
+      </div>
+      <div className="mx-tree-sway hidden md:block absolute -bottom-2 right-10 w-44" style={{ animationDelay: '-3s' }}>
+        <img
+          src="/images/christmas-tree.jpg"
+          alt=""
+          className="w-full h-auto object-contain mix-blend-multiply opacity-20"
+        />
+        <span className="mx-twinkle-dot absolute top-3 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-amber-400" style={{ '--tdelay': '0.4s' }} />
+        <span className="mx-twinkle-dot absolute top-1/2 left-1/3 w-2 h-2 rounded-full bg-orange-400" style={{ '--tdelay': '1.1s' }} />
+      </div>
 
       {/* Dải đèn Noel 4 màu dịu mắt */}
       <div className="w-full flex items-center justify-around px-3 pt-0.5">
@@ -69,12 +78,16 @@ export default function NoelEffects({ enabled = true, musicOn = false, trackTitl
         ))}
       </div>
 
-      {/* Tranh màu nước Ông già Noel & Tuần lộc bay lướt nhẹ phía trên */}
-      <img
-        src="/images/santa-sleigh.jpg"
-        alt=""
-        className="mx-santa-fly absolute top-[62px] left-0 w-36 sm:w-52 h-auto object-contain mix-blend-multiply opacity-90"
-      />
+      {/* Tranh màu nước Ông già Noel & Tuần lộc bay nhấp nhô kèm vệt sao lấp lánh */}
+      <div className="mx-santa-fly absolute top-[62px] left-0 flex items-center gap-1">
+        <span className="mx-twinkle-dot text-amber-400 text-xs">✦</span>
+        <span className="mx-twinkle-dot text-orange-400 text-[10px]" style={{ '--tdelay': '0.5s' }}>✦</span>
+        <img
+          src="/images/santa-sleigh.jpg"
+          alt=""
+          className="w-36 sm:w-52 h-auto object-contain mix-blend-multiply opacity-95"
+        />
+      </div>
 
       {/* Trang trí góc trái dưới (desktop/tablet) */}
       <div className="hidden md:flex items-center gap-2 fixed bottom-4 left-4">
