@@ -121,7 +121,7 @@
 <div class="wrap">
   <header class="nav">
     <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
-    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="van-hoa-quy-trinh.html">Văn hoá &amp; Quy trình</a><a href="giao-an.html">Giáo án</a></nav>
   </header>
 
   <div class="hero simple compact">
@@ -129,10 +129,7 @@
       <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · 99.000đ</p>
       <h1>Kịch bản MC và chương trình sự kiện</h1>
       <p class="lead">10 sự kiện trong năm, có sẵn chương trình từng phút, lời dẫn MC đầy đủ, phân công, lời nhắn phụ huynh. Cô điền tên trường, ngày giờ, MC, lớp biểu diễn là lời dẫn tự điền.</p>
-      <div class="share">
-        <button class="btn light small" type="button" id="share-link" data-copy="https://os.rmon.edu.vn/kich-ban-su-kien">Chép link gửi bạn bè</button>
-        <span id="share-link-msg" aria-live="polite"></span>
-      </div>
+      
     </div>
   </div>
   <section class="tool-section">
@@ -169,24 +166,10 @@
       </div>
     </div>
   </section>
-  <div class="contact" id="lien-he">
-    <div class="stack">
-      <h2>Cần Mầm Xanh Preschool dựng chương trình riêng cho trường?</h2>
-      <p>Nhắn Zalo cho Mầm Xanh Preschool: viết kịch bản theo chủ đề riêng, tập huấn MC cho giáo viên, hoặc tư vấn tổ chức sự kiện cho phụ huynh.</p>
-    </div>
-    <div class="box">
-      <span>Zalo hỗ trợ</span>
-      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
-      <span class="msg" id="z1-msg" aria-live="polite"></span>
-      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
-      <span class="msg" id="z2-msg" aria-live="polite"></span>
-      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
-    </div>
-  </div>
+  
 
   <footer>
-    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
-    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+    <span>Mầm Xanh Preschool · Lạc Đạo – Hưng Yên · Nơi ươm mầm nhân cách và tài năng</span>
   </footer>
 </div>
 <script src="js/copy.js"></script>
@@ -448,7 +431,7 @@
         ] })] }),
         para([], { border: { bottom: { style: Dx.BorderStyle.SINGLE, size: 12, color: C, space: 4 } } })
       ].concat(window.MAU.docxWm(Dx, im) || []) });
-      var footer = new Dx.Footer({ children: [para([run((window.MAU.capPhep() || 'Truy cập os.rmon.edu.vn để có thêm nhiều công cụ hữu dụng') + '    ·    Trang ', { size: 17, color: '777777', font: 'Arial' }), new Dx.TextRun({ children: [Dx.PageNumber.CURRENT], size: 17, color: '777777', font: 'Arial' })], { alignment: Dx.AlignmentType.CENTER })] });
+      var footer = new Dx.Footer({ children: [para([run((window.MAU.capPhep() || 'Truy cập  để có thêm nhiều công cụ hữu dụng') + '    ·    Trang ', { size: 17, color: '777777', font: 'Arial' }), new Dx.TextRun({ children: [Dx.PageNumber.CURRENT], size: 17, color: '777777', font: 'Arial' })], { alignment: Dx.AlignmentType.CENTER })] });
       var body = [
         para([run('KỊCH BẢN CHƯƠNG TRÌNH', { bold: true, size: 20, color: 'E5802F', font: 'Arial' })], { alignment: Dx.AlignmentType.CENTER, spacing: { after: 40 } }),
         para([run(md.title.toUpperCase(), { bold: true, size: 34, color: '10292E' })], { alignment: Dx.AlignmentType.CENTER, spacing: { after: 160 } }),

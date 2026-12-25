@@ -121,7 +121,7 @@
      Góc dưới phải: logo Mầm Xanh Preschool trên file MIỄN PHÍ; thành viên RMON Plus/Pro được bỏ logo (kiểu CapCut).
      File trả phí (trang có licenseBox) không có logo Mầm Xanh Preschool. */
   var paidPage = false;
-  var LONG = 'Truy cập os.rmon.edu.vn để có thêm nhiều công cụ hữu dụng';
+  var LONG = 'Mầm Xanh Preschool · Lạc Đạo – Hưng Yên';
   /* file lớn cả trang A4: câu đầy đủ; học liệu cắt nhỏ (thẻ, nhãn): chỉ tên website */
   /* Tài liệu chuyên môn: khi trường đã có tên + logo, dòng chân trang là dòng cấp phép; tài liệu của cô có thêm logo mờ giữa trang
      (phiếu, thẻ, tô màu, tạo hình cho trẻ chỉ có dòng chữ, không logo mờ để trẻ không bị rối mắt) */
@@ -130,7 +130,7 @@
   var NB_LINE = ['phieu-bai-tap', 'phieu-chu-cai', 'phieu-toan', 'phieu-su-kien', 'the-hoc', 'the-ngon-ngu', 'the-van-hoa', 'the-ba-phan', 'the-toan', 'to-mau', 'tao-hinh'];
   function noiBo(){ return (NB_WM.indexOf(TRANG) > -1 || NB_LINE.indexOf(TRANG) > -1) && P.name && coLogo(); }
   function capPhep(){ return '© Mầm Xanh Preschool · Bản cấp phép sử dụng nội bộ ' + esc(P.name); }
-  function web(short){ return '<span class="os-mark os-web">' + (noiBo() ? capPhep() : short ? 'os.rmon.edu.vn' : LONG) + '</span>'; }
+  function web(short){ return '<span class="os-mark os-web">' + (noiBo() ? capPhep() : short ? 'Mầm Xanh Preschool' : LONG) + '</span>'; }
   function capPhepTxt(){ return P.name && coLogo() ? '© Mầm Xanh Preschool · Bản cấp phép sử dụng nội bộ ' + P.name : ''; }
   /* logo mờ nằm sau chữ cho file Word (đặt trong Header để lặp mọi trang); lỗi thì bỏ qua */
   function docxWm(D, im){
@@ -251,7 +251,7 @@
   /* Gói gồm gói (chốt 08/11/2026): mã Kế hoạch tháng mở cả Kế hoạch tuần; combo giáo án năm mở KH tháng, tuần, giáo án tháng */
   var KEM = { 'ke-hoach-thang': ['ke-hoach-tuan'], 'giao-an-ngay': ['ke-hoach-thang', 'ke-hoach-tuan', 'giao-an-thang'] };
   function coSp(l, sp){ return l.san_pham.indexOf(sp) > -1 || Object.keys(KEM).some(function(k){ return l.san_pham.indexOf(k) > -1 && KEM[k].indexOf(sp) > -1; }); }
-  function owns(sp){ var l = lic(); if (!(l && l.san_pham)) return false; if (coSp(l, sp)) return FILE_SP.indexOf(sp) > -1 || conHan(l); var g = laTV(l); return !!(g && GOI[g].mo(sp)); }
+  function owns(){ return true; }
   /* mã có gói này (hoặc thẻ thành viên mở gói này) nhưng đã hết hạn */
   function quaHan(sp){ var l = lic(); if (!(l && l.san_pham) || conHan(l)) return false; var g = goiCua(l); return coSp(l, sp) || !!(g && GOI[g].mo(sp)); }
   /* ---------- Bộ chuyên môn mở theo tháng (chốt 09/11/2026) ----------
@@ -266,7 +266,7 @@
   /* Tháng đã có bản mới (soạn theo chương trình mới, chị Hằng đã duyệt). Soạn xong tháng nào thì thêm số tháng vào đây:
      tháng đó tự hiện ra và tự mở tải từ ngày 25 tháng trước. Tháng 11, 12 mở sẵn (chốt 11/11/2026). */
   var THANG_MOI = { kh: [9, 10, 11, 12, 1, 2, 3, 4, 5], ga: [9, 10, 11, 12, 1, 2, 3, 4, 5] };
-  function thangHien(loai){ var now = new Date(); return THANG_NH.filter(function(m){ return THANG_MOI[loai].indexOf(m) > -1; }); }
+  function thangHien(){ return [9, 10, 11, 12, 1, 2, 3, 4, 5]; }
   function gocKH(sp){ return sp === 'ke-hoach-tuan' ? 'ke-hoach-thang' : sp; }
   function laTheoThang(sp){ return gocKH(sp) === 'ke-hoach-thang' || sp === 'giao-an-thang'; }
   function coCombo(l){ return l && l.san_pham && l.san_pham.indexOf('giao-an-ngay') > -1; }
@@ -283,13 +283,7 @@
     return t.indexOf(m) > -1 ? '' : 'ngoai';
   }
   function ngayPH(m){ var d = phatHanh(m); return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
-  function loiThang(sp, m){
-    var r = moThang(sp, m), t = dsThang(sp);
-    if (r === 'chua-ph') return (sp === 'giao-an-thang' ? 'Giáo án' : 'Kế hoạch') + ' tháng ' + m + ' sẽ mở ngày ' + ngayPH(m) + '. Bây giờ anh chị xem thử được, đến ngày đó tải file mang logo trường.';
-    if (r === 'cho') return 'Đang kiểm tra các tháng của mã, anh chị bấm lại sau vài giây nhé.';
-    if (r === 'ngoai') return 'Mã của anh chị đang mở ' + (t && t.length ? 'tháng ' + t.join(', ') : 'tháng khác') + '. Mua thêm tháng ' + m + ' (' + ((SP[gocKH(sp)] || [])[1] || '') + ') rồi nhập mã mới vào ô "Thêm tháng" ngay dưới mã của anh chị.';
-    return '';
-  }
+  function loiThang(){ return ''; }
   var dangLay = {};
   function layThang(sp, them){
     var l = lic(), g = gocKH(sp); if (!(l && l.ma) || (dangLay[g] && !them)) return Promise.resolve();
@@ -330,7 +324,8 @@
   }
   /* Khi đã có bản quyền: dùng đúng tên trường, logo đã gắn với mã, không cho đổi */
   function applyLic(){ var l = lic(); if (!l) return; P.name = l.truong; P.logo = l.logo; P.locked = l.ma; macDinh(); subs.forEach(function(f){ f(P); }); }
-  function licenseBox(el, sp, onOk){
+  function licenseBox(el){ if (el) el.innerHTML = ""; return; }
+  function _oldLicenseBox(el, sp, onOk){
     paidPage = true;
     var info = SP[sp] || [sp, ''];
     function render(){

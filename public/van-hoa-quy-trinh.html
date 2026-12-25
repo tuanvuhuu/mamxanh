@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="apple-touch-icon" href="logo/logo.png">
+<meta name="theme-color" content="#15803D">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bộ Khung Văn Hoá &amp; Quy Trình · Mầm Xanh Preschool</title>
+<meta name="description" content="Bộ khung xây dựng văn hoá nhà trường và quy trình vận hành từng vị trí tại Mầm Xanh Preschool – Lạc Đạo, Hưng Yên.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.vh-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 0}
+.vh-meta div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+.vh-meta small{display:block;font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.vh-meta b{font-size:.98rem;color:var(--ink)}
+.vh-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.vh-tab{min-height:42px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:700 .92rem var(--body);cursor:pointer;transition:all .16s ease}
+.vh-tab:hover{border-color:var(--mint);color:var(--mint-ink)}
+.vh-tab[aria-selected="true"]{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 2px 8px rgba(21,128,61,.2)}
+.vh-pane[hidden]{display:none}
+.vh-slogan{background:linear-gradient(135deg,#F0FDF4 0%,#FFFBF5 100%);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center;margin-bottom:18px}
+.vh-slogan small{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.vh-slogan h2{margin:6px 0 0;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--mint-ink)}
+.vh-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:18px}
+.vh-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.vh-card .eyebrow{margin-bottom:6px;color:var(--mint-ink)}
+.vh-card p{color:var(--ink);font-size:.96rem;line-height:1.6}
+.vh-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0 20px}
+.vh-val{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.vh-val b{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-size:1.1rem;color:var(--mint-ink);margin-bottom:4px}
+.vh-val span{display:block;font-size:.88rem;color:var(--muted);line-height:1.5}
+.vh-rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.vh-rule{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.5}
+.vh-rule i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--mint-soft);color:var(--mint-ink);font-style:normal;font-weight:800;font-size:.84rem;display:grid;place-items:center}
+.vh-role{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:var(--shadow-sm);page-break-inside:avoid}
+.vh-role-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.vh-role-hd h3{font-size:1.25rem;color:var(--mint-ink);margin:0}
+.vh-role-goal{background:var(--band);border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:.94rem}
+.vh-role-cols{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+.vh-role ul{margin:6px 0 0;padding-left:18px;font-size:.9rem;line-height:1.55;color:var(--ink)}
+.vh-role li{margin-bottom:5px}
+.vh-sched{width:100%;border-collapse:collapse;font-size:.88rem}
+.vh-sched th,.vh-sched td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.vh-sched th{background:var(--band);font-weight:700;color:var(--ink)}
+.vh-sched td.t{font-family:var(--mono);font-weight:700;color:var(--mint-ink);white-space:nowrap;width:72px}
+.vh-chk{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.vh-chk label{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;font-size:.95rem}
+.vh-chk input{width:18px;height:18px;accent-color:var(--mint)}
+.vh-signs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px;text-align:center}
+.vh-signs div{border:1px dashed var(--line);border-radius:14px;padding:18px 18px 68px;background:var(--surface)}
+@media (max-width:780px){.vh-grid,.vh-rules,.vh-role-cols,.vh-signs{grid-template-columns:1fr}}
+@media print{.nav,.vh-tabs,.no-print{display:none !important}.vh-pane{display:block !important;margin-bottom:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Trang chủ</a><a href="van-hoa-quy-trinh.html" aria-current="page">Văn hoá &amp; Quy trình</a><a href="ke-hoach-hoc-tap.html">Kế hoạch học</a><a href="giao-an.html">Giáo án</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html">Giáo viên</a></nav>
+  </header>
+
+  <div class="hero simple compact">
+    <div class="stack">
+      <p class="eyebrow">Tài liệu nội bộ · Mầm Xanh Preschool</p>
+      <h1>Bộ khung Văn hoá &amp; Quy trình vận hành</h1>
+      <p class="lead">Bản sắc văn hoá nhà trường, quy tắc ứng xử, mô tả công việc và lịch một ngày của từng vị trí — dùng để họp đội ngũ, đào tạo và vận hành nhất quán.</p>
+      <div class="vh-meta">
+        <div><small>Tên trường</small><b>Mầm Xanh Preschool</b></div>
+        <div><small>Địa điểm</small><b>Lạc Đạo – Hưng Yên</b></div>
+        <div><small>Người phụ trách</small><b>Ms. Trang Vũ</b></div>
+        <div><small>Ngày hoàn thiện dự kiến</small><b>31/12/2026</b></div>
+      </div>
+      <div class="cta-row no-print" style="margin-top:8px">
+        <button type="button" class="btn cta" onclick="window.print()">In / Lưu PDF họp đội ngũ</button>
+        <a class="btn ghost" href="ke-hoach-tuan.html">Xem Kế hoạch tuần (5 nhóm lớp)</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="tool-section">
+    <div class="vh-tabs no-print" role="tablist">
+      <button type="button" class="vh-tab" role="tab" aria-selected="true" data-tab="a">A · Văn hoá nhà trường</button>
+      <button type="button" class="vh-tab" role="tab" aria-selected="false" data-tab="b">B · Quy trình từng vị trí</button>
+      <button type="button" class="vh-tab" role="tab" aria-selected="false" data-tab="c">C · Kiểm tra &amp; Ký duyệt</button>
+    </div>
+
+    <!-- PHẦN A -->
+    <div class="vh-pane" id="pane-a">
+      <div class="vh-slogan">
+        <small>A1 · Khẩu hiệu</small>
+        <h2>“Nơi ươm mầm nhân cách và tài năng.”</h2>
+      </div>
+
+      <div class="vh-grid">
+        <div class="vh-card">
+          <p class="eyebrow">A2 · Tầm nhìn (5 – 10 năm)</p>
+          <p>Trong 5–10 năm tới, Mầm Xanh Preschool hướng tới trở thành một ngôi trường mầm non được ba mẹ tại Lạc Đạo và khu vực lân cận tin yêu, nơi trẻ lớn lên an toàn, hạnh phúc, có nhân cách tốt, năng lực tự lập và nền tảng vững vàng để bước vào tương lai.</p>
+        </div>
+        <div class="vh-card">
+          <p class="eyebrow">A3 · Sứ mệnh</p>
+          <p>Đồng hành cùng mỗi em bé và gia đình bằng sự yêu thương, thấu hiểu và giáo dục cá nhân hóa; nuôi dưỡng trí tuệ, đạo đức, nghị lực để trẻ tự tin, biết ơn, sống tử tế và phát huy tiềm năng riêng.</p>
+        </div>
+      </div>
+
+      <div class="vh-card" style="margin-bottom:18px">
+        <p class="eyebrow">A5 · Triết lý giáo dục</p>
+        <p style="font-size:1.05rem;font-weight:700;color:var(--ink)">Mỗi đứa trẻ là một mầm xanh riêng biệt; trẻ học tốt nhất khi được yêu thương, tôn trọng, trải nghiệm và phát triển theo nhịp độ của mình, từ hai cội nguồn <em>Yêu thương – Biết ơn</em> và ba gốc <em>Trí tuệ – Đạo đức – Nghị lực</em>.</p>
+      </div>
+
+      <h3 style="margin:6px 0 8px;color:var(--ink)">A4 · Năm giá trị cốt lõi</h3>
+      <div class="vh-values">
+        <div class="vh-val"><b>1. Yêu thương</b><span>Lắng nghe, gọi tên cảm xúc của trẻ; chăm sóc nhẹ nhàng, tôn trọng sự khác biệt.</span></div>
+        <div class="vh-val"><b>2. Biết ơn</b><span>Nói lời cảm ơn; cùng trẻ thực hành biết ơn gia đình, thầy cô và những điều nhỏ bé.</span></div>
+        <div class="vh-val"><b>3. Trí tuệ</b><span>Khuyến khích trẻ đặt câu hỏi, trải nghiệm, khám phá; mỗi cô chủ động học hỏi.</span></div>
+        <div class="vh-val"><b>4. Đạo đức</b><span>Trung thực, giữ lời hứa; làm gương bằng lời nói, hành động và ứng xử tử tế.</span></div>
+        <div class="vh-val"><b>5. Nghị lực</b><span>Kiên trì, không làm thay; động viên trẻ tự thử lại, vượt khó ở mức phù hợp lứa tuổi.</span></div>
+      </div>
+
+      <h3 style="margin:12px 0 8px;color:var(--ink)">A6 · 10 quy tắc ứng xử</h3>
+      <div class="vh-rules">
+        <div class="vh-rule"><i>1</i><span>Chào hỏi bằng nụ cười, gọi trẻ bằng tên; nói năng dịu dàng, tôn trọng và lắng nghe.</span></div>
+        <div class="vh-rule"><i>2</i><span>Bảo vệ trẻ: tuyệt đối không dùng lực để kỷ luật, quát mắng, xúc phạm, đe dọa hay bỏ mặc trẻ.</span></div>
+        <div class="vh-rule"><i>3</i><span>Tôn trọng nhịp phát triển riêng; không so sánh, dán nhãn, ép trẻ ăn, ngủ hoặc học.</span></div>
+        <div class="vh-rule"><i>4</i><span>Thực hành hồi chuông tỉnh thức (3 hồi mỗi giờ theo lịch) và lòng biết ơn cùng trẻ.</span></div>
+        <div class="vh-rule"><i>5</i><span>Đón, trả và kiểm đếm trẻ đúng quy trình; báo ngay mọi bất thường, không che giấu sự cố.</span></div>
+        <div class="vh-rule"><i>6</i><span>Giữ tác phong chuẩn mực: đúng giờ, mặc đồng phục và trang phục kín đáo, phù hợp.</span></div>
+        <div class="vh-rule"><i>7</i><span>Cất điện thoại cá nhân trong giờ chăm trẻ; chỉ dùng thiết bị công việc khi được phân công.</span></div>
+        <div class="vh-rule"><i>8</i><span>Trao đổi với ba mẹ chân thành, đúng sự thật; bảo mật hồ sơ, hình ảnh và thông tin của trẻ.</span></div>
+        <div class="vh-rule"><i>9</i><span>Từ chối nhận quà, phong bì của phụ huynh một cách lịch sự; trân trọng tình cảm của ba mẹ.</span></div>
+        <div class="vh-rule"><i>10</i><span>Hợp tác, hỗ trợ đồng nghiệp; góp ý trực tiếp, cầu thị, không nói xấu hay đổ lỗi.</span></div>
+      </div>
+    </div>
+
+    <!-- PHẦN B -->
+    <div class="vh-pane" id="pane-b" hidden>
+      <div class="vh-card" style="margin-bottom:18px">
+        <p class="eyebrow">Danh sách vị trí trong trường (dự thảo)</p>
+        <table class="vh-sched">
+          <thead><tr><th>STT</th><th>Tên vị trí</th><th>Số người</th><th>Phụ trách xây dựng</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>Quản lý cơ sở (Ban lãnh đạo)</b></td><td>01</td><td>Ms. Trang Vũ</td></tr>
+            <tr><td>2</td><td><b>Giáo viên chính (chủ nhiệm)</b></td><td>07*</td><td>Quản lý + GV chính</td></tr>
+            <tr><td>3</td><td><b>Giáo viên phụ</b></td><td>10*</td><td>Quản lý + GV phụ</td></tr>
+            <tr><td>4</td><td><b>Nhân viên bếp (cấp dưỡng)</b></td><td>02*</td><td>Quản lý + NV bếp</td></tr>
+            <tr><td>5</td><td><b>Nhân viên hành chính</b></td><td>01*</td><td>Quản lý + HC</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:8px">* Số người theo phân công tháng 6/2026; mốc đón trẻ 07:45–08:00, ngoài giờ sau 17:30. Tuyển sinh và truyền thông thuộc bộ phận hành chính.</p>
+      </div>
+
+      <div id="vh-roles"></div>
+    </div>
+
+    <!-- PHẦN C -->
+    <div class="vh-pane" id="pane-c" hidden>
+      <div class="vh-card">
+        <p class="eyebrow">C · Kiểm tra trước khi hoàn thiện &amp; ban hành</p>
+        <p>Tích vào các mục đã rà soát trong buổi họp đội ngũ để lưu lại tiến độ trên trình duyệt.</p>
+        <div class="vh-chk">
+          <label><input type="checkbox" id="chk-a1" checked> A1 · Khẩu hiệu</label>
+          <label><input type="checkbox" id="chk-a2" checked> A2 · Tầm nhìn</label>
+          <label><input type="checkbox" id="chk-a3" checked> A3 · Sứ mệnh</label>
+          <label><input type="checkbox" id="chk-a4" checked> A4 · Giá trị cốt lõi (5 giá trị kèm hành vi)</label>
+          <label><input type="checkbox" id="chk-a5" checked> A5 · Triết lý giáo dục</label>
+          <label><input type="checkbox" id="chk-a6" checked> A6 · Quy tắc ứng xử (10 điều)</label>
+          <label><input type="checkbox" id="chk-b"> B · Chốt số người, phân công và lịch làm việc thực tế từng vị trí</label>
+        </div>
+        <div class="vh-signs">
+          <div><b>Người lập</b><br><small>(ký, ghi rõ họ tên)</small></div>
+          <div><b>Ban lãnh đạo duyệt</b><br><small>(ký, ghi rõ họ tên)</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Mầm Xanh Preschool · Lạc Đạo – Hưng Yên · Nơi ươm mầm nhân cách và tài năng</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var ROLES = [
+    {
+      code: 'B1', name: 'Quản lý cơ sở (Ban lãnh đạo)',
+      goal: 'Đảm bảo Mầm Xanh vận hành an toàn, đúng triết lý, có chất lượng chăm sóc – giáo dục nhất quán và đội ngũ tiến bộ.',
+      tasks: [
+        'Kiểm tra an toàn, sĩ số, nhân sự, phân ca và quy trình đón – trả trẻ mỗi ngày.',
+        'Kiểm soát kế hoạch giáo dục, dự giờ, chất lượng học liệu và mức tiến bộ của từng trẻ.',
+        'Giám sát bữa ăn, giấc ngủ, vệ sinh, bếp và việc thực hiện văn hóa của trường.',
+        'Đào tạo, hỗ trợ đội ngũ; đánh giá KPI dựa trên minh chứng và kế hoạch cải thiện.',
+        'Giải quyết phản ánh của ba mẹ; phối hợp hành chính chăm sóc, tuyển sinh và hồ sơ.',
+        'Kiểm soát cơ sở vật chất, học phí, chi phí và báo cáo vận hành theo phân quyền.',
+        'Tiếp nhận và xử lý sự cố kịp thời; bảo vệ trẻ, báo cáo và theo dõi khắc phục.'
+      ],
+      sched: [
+        ['07:30','Kiểm tra cơ sở vật chất, phân ca, đồng phục, tình trạng lớp và bếp.'],
+        ['07:45','Giám sát đón trẻ; hỗ trợ các ca mới, trẻ khó thích nghi.'],
+        ['08:10','Đối chiếu sĩ số, chuyên cần; rà soát công việc trong ngày.'],
+        ['09:00','Dự giờ, kiểm tra giáo án, học liệu và thực hành tỉnh thức.'],
+        ['10:30','Kiểm tra việc giao suất ăn, chăm sóc, vệ sinh và an toàn.'],
+        ['11:30','Kiểm tra giờ ngủ, lịch trực; xử lý hồ sơ và phát sinh.'],
+        ['14:00','Trao đổi, hướng dẫn đội ngũ; rà soát tình hình học sinh.'],
+        ['15:30','Theo dõi hành chính, phụ huynh, tuyển sinh và tài sản.'],
+        ['16:30','Giám sát trả trẻ, xử lý phản ánh; kiểm tra bàn giao.'],
+        ['17:30','Tổng hợp báo cáo, việc tồn đọng và kế hoạch ngày tiếp theo.']
+      ]
+    },
+    {
+      code: 'B2', name: 'Giáo viên chính (chủ nhiệm)',
+      goal: 'Chịu trách nhiệm chính về an toàn, chăm sóc, giáo dục cá nhân hóa và sự phát triển của từng trẻ trong lớp.',
+      tasks: [
+        'Lập và thực hiện kế hoạch giáo dục theo độ tuổi; chuẩn bị giáo án, học liệu đúng hạn.',
+        'Tổ chức học, chơi, trải nghiệm; tiếng Anh 6 tiết/tuần và chuyên đề theo kế hoạch.',
+        'Điều phối giáo viên phụ; kiểm đếm trẻ, bàn giao đúng người, giám sát an toàn.',
+        'Theo dõi ăn, ngủ, vệ sinh, sức khỏe; không ép trẻ, báo ngay mọi bất thường.',
+        'Quan sát, lưu hồ sơ tiến bộ của từng trẻ; điều chỉnh hoạt động theo năng lực.',
+        'Trao đổi với ba mẹ, hỏi thăm trẻ nghỉ không rõ lý do; phối hợp hỗ trợ trẻ.',
+        'Duy trì văn hóa, hồi chuông tỉnh thức, nề nếp lớp; đào tạo và tự đánh giá KPI.'
+      ],
+      sched: [
+        ['07:30','Kiểm tra lớp, giáo án, học liệu; thống nhất phân công với GV phụ.'],
+        ['07:45','Đón trẻ đến 08:00; nhận thông tin sức khỏe từ ba mẹ.'],
+        ['08:00','Điểm danh, báo sĩ số; hỏi thăm trẻ nghỉ, ổn định lớp.'],
+        ['08:30','Tổ chức hoạt động học, chơi, trải nghiệm; kiểm đếm khi chuyển hoạt động.'],
+        ['10:30','Giám sát bữa ăn; rèn tự lập, vệ sinh và không ép trẻ.'],
+        ['11:30','Tổ chức giờ ngủ; phối hợp trực, quan sát an toàn.'],
+        ['14:00','Đón trẻ thức dậy, theo dõi vệ sinh, ăn phụ và sức khỏe.'],
+        ['14:30','Hoạt động chiều: ôn tập, trải nghiệm, tiếng Anh theo lịch.'],
+        ['16:30','Chuẩn bị trả trẻ đúng người; trao đổi tình hình với ba mẹ.'],
+        ['17:30','Bàn giao trẻ còn lại theo phân ca; cập nhật hồ sơ và báo cáo.']
+      ]
+    },
+    {
+      code: 'B3', name: 'Giáo viên phụ',
+      goal: 'Phối hợp cùng giáo viên chính để trẻ luôn được chăm sóc chu đáo, bảo đảm an toàn và tham gia hoạt động tích cực.',
+      tasks: [
+        'Đón, trả và kiểm đếm trẻ theo phân công; luôn giám sát, báo ngay nguy cơ mất an toàn.',
+        'Chăm sóc bữa ăn, hỗ trợ trẻ tự xúc ăn; không ép ăn, theo dõi chế độ ăn riêng.',
+        'Chuẩn bị chỗ ngủ, quan sát và chăm sóc trẻ trong giờ ngủ theo lịch trực.',
+        'Hướng dẫn vệ sinh cá nhân, thay đồ kịp thời; hỗ trợ trẻ tự lập phù hợp lứa tuổi.',
+        'Vệ sinh lớp, đồ chơi, chăn gối, nhà vệ sinh; hoàn thành checklist và bảo quản tài sản.',
+        'Chuẩn bị học liệu, hỗ trợ hoạt động giáo dục, quan sát và báo cáo tiến bộ của trẻ.',
+        'Thực hiện phân công, văn hóa tỉnh thức, đào tạo; giao tiếp đúng mực với ba mẹ.'
+      ],
+      sched: [
+        ['07:30','Vệ sinh, sắp xếp lớp, đồ dùng cá nhân, học liệu và khu vệ sinh.'],
+        ['07:45','Hỗ trợ đón trẻ đến 08:00; cất đồ, quan sát trạng thái của trẻ.'],
+        ['08:00','Phối hợp điểm danh, vệ sinh và ổn định nề nếp.'],
+        ['08:30','Hỗ trợ giờ học, chơi; giám sát trẻ và chuẩn bị học liệu.'],
+        ['10:30','Hỗ trợ bữa ăn, theo dõi khẩu phần; lau dọn và vệ sinh trẻ.'],
+        ['11:30','Chuẩn bị giấc ngủ, trực theo phân ca, quan sát an toàn.'],
+        ['14:00','Vệ sinh sau ngủ, thu chăn gối, hỗ trợ bữa phụ.'],
+        ['14:30','Hỗ trợ hoạt động chiều; vệ sinh, sắp xếp lớp.'],
+        ['16:30','Chuẩn bị đồ cá nhân, hỗ trợ trả trẻ đúng người.'],
+        ['17:30','Bàn giao trẻ còn lại, hoàn tất checklist và báo GV chính.']
+      ]
+    },
+    {
+      code: 'B5', name: 'Nhân viên bếp (cấp dưỡng)',
+      goal: 'Cung cấp bữa ăn an toàn, đủ khẩu phần, phù hợp lứa tuổi, đúng thực đơn và đúng giờ cho trẻ.',
+      tasks: [
+        'Kiểm tra nguồn gốc, chất lượng, số lượng thực phẩm; ghi sổ giao nhận.',
+        'Tuân thủ quy trình bếp một chiều, phân biệt sống/chín; sử dụng bảo hộ đúng quy định.',
+        'Thực hiện kiểm thực ba bước, lưu mẫu và ghi chép hồ sơ theo quy trình của trường.',
+        'Sơ chế, chế biến đúng thực đơn; bảo đảm món ăn phù hợp từng nhóm tuổi.',
+        'Chia suất đúng định lượng, đúng lớp và chế độ ăn riêng; giao đúng giờ.',
+        'Vệ sinh dụng cụ, khu bếp, xử lý rác; kiểm tra và bảo quản nguyên liệu, thiết bị.',
+        'Dừng sử dụng thực phẩm nghi mất an toàn; báo ngay quản lý, phối hợp xử lý.'
+      ],
+      sched: [
+        ['07:00','Kiểm tra bếp, bảo hộ, thiết bị; đối chiếu thực đơn và nguyên liệu.'],
+        ['07:15','Tiếp nhận, kiểm tra thực phẩm; ghi sổ và báo bất thường.'],
+        ['07:45','Chuẩn bị bữa đầu ngày theo thực đơn; vệ sinh khu chế biến.'],
+        ['08:15','Nhận sĩ số, chế độ ăn riêng từ hành chính/giáo viên.'],
+        ['09:00','Sơ chế, chế biến bữa chính; thực hiện kiểm thực theo quy trình.'],
+        ['10:15','Kiểm tra thành phẩm, lưu mẫu, chia suất đúng định lượng.'],
+        ['10:30','Bàn giao suất ăn cho các lớp theo lịch; vệ sinh sau bữa.'],
+        ['13:30','Chuẩn bị và bàn giao bữa phụ theo thực đơn, sĩ số.'],
+        ['15:00','Rửa, vệ sinh dụng cụ, bếp, khu lưu trữ; xử lý rác.'],
+        ['16:30','Kiểm kê, hoàn tất sổ và báo cáo; chuẩn bị nguyên liệu hôm sau.']
+      ]
+    },
+    {
+      code: 'B11', name: 'Nhân viên hành chính',
+      goal: 'Đảm bảo hồ sơ, dịch vụ ba mẹ, tuyển sinh, học phí và hỗ trợ vận hành được xử lý chính xác, kịp thời.',
+      tasks: [
+        'Tiếp nhận, tư vấn và theo dõi nhu cầu tuyển sinh; tổ chức tham quan theo lịch duyệt.',
+        'Chăm sóc phụ huynh, tiếp nhận phản hồi, chuyển đúng người và theo dõi kết quả.',
+        'Cập nhật sĩ số, chuyên cần, hồ sơ trẻ và nhân sự; bảo mật dữ liệu.',
+        'Tổng hợp học phí, đối chiếu thu – chi, công nợ và chứng từ theo phân quyền.',
+        'Theo dõi vật tư, tài sản, công văn, lịch họp và phối hợp tổ chức sự kiện.',
+        'Thực hiện truyền thông đã duyệt; chỉ dùng hình ảnh trẻ đúng phạm vi cho phép.',
+        'Lập báo cáo công việc, hỗ trợ đối chiếu hồ sơ KPI và theo dõi nhiệm vụ được giao.'
+      ],
+      sched: [
+        ['07:30','Mở văn phòng, kiểm tra lịch, tin nhắn, hồ sơ và việc cần xử lý.'],
+        ['07:45','Tiếp đón ba mẹ, khách; hỗ trợ đón trẻ theo phân công.'],
+        ['08:15','Tổng hợp sĩ số, chuyên cần, chế độ ăn riêng; báo quản lý và bếp.'],
+        ['09:00','Tư vấn tuyển sinh, hẹn tham quan; cập nhật danh sách quan tâm.'],
+        ['10:30','Rà soát hồ sơ, học phí, chứng từ và công nợ theo phân quyền.'],
+        ['11:30','Xử lý dữ liệu, thông báo và phản hồi cần bàn giao.'],
+        ['14:00','Theo dõi vật tư, chuẩn bị sự kiện, truyền thông theo kế hoạch duyệt.'],
+        ['15:30','Chăm sóc ba mẹ, theo dõi phản hồi và hồ sơ tuyển sinh.'],
+        ['16:30','Hỗ trợ trả trẻ; ghi nhận ý kiến, tiếp nhận thông tin phát sinh.'],
+        ['17:30','Chốt báo cáo ngày; bàn giao việc tồn, dữ liệu đón ngoài giờ nếu có.']
+      ]
+    }
+  ];
+
+  var box = document.getElementById('vh-roles');
+  box.innerHTML = ROLES.map(function(r){
+    return '<div class="vh-role">' +
+      '<div class="vh-role-hd"><h3>' + r.code + ' · ' + r.name + '</h3><span class="eyebrow">Quy trình chuẩn</span></div>' +
+      '<div class="vh-role-goal"><b>Mục tiêu:</b> ' + r.goal + '</div>' +
+      '<div class="vh-role-cols">' +
+        '<div><b>Nhiệm vụ chính</b><ul>' + r.tasks.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
+        '<div><b>Lịch một ngày làm việc</b><table class="vh-sched" style="margin-top:6px"><tbody>' +
+          r.sched.map(function(s){ return '<tr><td class="t">' + s[0] + '</td><td>' + s[1] + '</td></tr>'; }).join('') +
+        '</tbody></table></div>' +
+      '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('.vh-tab').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.dataset.tab;
+      document.querySelectorAll('.vh-tab').forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.vh-pane').forEach(function(p){ p.hidden = p.id !== 'pane-' + t; });
+    });
+  });
+})();
+</script>
+<script src="js/auto-save.js"></script>
+</body>
+</html>

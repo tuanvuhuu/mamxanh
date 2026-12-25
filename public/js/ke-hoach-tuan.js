@@ -7,23 +7,33 @@
   var LV = [['Thể chất', '#4ab1bb'], ['Tình cảm – xã hội', '#e5802f'], ['Ngôn ngữ', '#d9a43a'], ['Nhận thức', '#2a7f88'], ['Nghệ thuật', '#b85f17']];
   var GOC = ['Góc phân vai', 'Góc xây dựng – lắp ghép', 'Góc nghệ thuật', 'Góc học tập – sách', 'Góc thiên nhiên – khám phá'];
   var THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
-  var MS = M.thangHien('kh'), mNow = new Date().getMonth() + 1;  /* chỉ mở các tháng đã soạn bản mới và duyệt */
-  var S = Object.assign({ a: 2, m: MS.indexOf(mNow) > -1 ? mNow : MS[0], w: 0, lop: '', html: {}, dt: {} }, M.get(KS) || {}, M.get('rmonos-kh-chon') || {});
-  if (!S.html) S.html = {}; if (!S.dt) S.dt = {}; if (MS.indexOf(S.m) < 0) S.m = MS[0]; if (!window.KHTU[S.m] || S.w >= window.KHTU[S.m].w.length) S.w = 0;
+  var MS = [9, 10, 11, 12, 1, 2, 3, 4, 5], mNow = new Date().getMonth() + 1;
+  var S = Object.assign({ a: 0, m: MS.indexOf(mNow) > -1 ? mNow : MS[0], w: 0, lop: '', html: {}, dt: {} }, M.get(KS) || {}, M.get('rmonos-kh-chon') || {});
+  if (S.a < 0 || S.a > 4) S.a = 0;
+  if (!S.html) S.html = {}; if (!S.dt) S.dt = {}; if (MS.indexOf(S.m) < 0) S.m = MS[0];
+  var NT = window.KHTU_NT || { dew: {}, leaf: {} };
+  function moObj(m){ m = m || S.m; if (S.a === 0 && NT.dew[m]) return NT.dew[m]; if (S.a === 1 && NT.leaf[m]) return NT.leaf[m]; return D[m]; }
+  if (!moObj(S.m) || S.w >= moObj(S.m).w.length) S.w = 0;
   function save(){ M.put(KS, S); M.put('rmonos-kh-chon', { m: S.m, a: S.a, lop: S.lop }); M.chonThang(S.m); }
   M.chonThang(S.m);
 
   M.profileForm($('mau-profile'), ['name', 'logo']);
-  M.licenseBox($('lic'), SPK, function(){ draw(); gate(); });
+  if ($('lic')) $('lic').innerHTML = '';
 
-  /* ---------- Dữ liệu theo độ tuổi ---------- */
-  function A(s){ if (typeof s !== 'string') return s; var p = s.split('|'); return p.length === 3 ? p[S.a - 1] : s; }
-  function age(){ return K.AGES[S.a]; }
+  /* ---------- Dữ liệu theo độ tuổi (Mầm Xanh Preschool: 5 nhóm lớp) ---------- */
+  function A(s){
+    if (typeof s !== 'string') return s;
+    var p = s.split('|');
+    if (p.length === 3) { var idx = Math.max(0, Math.min(2, S.a - 2)); return p[idx]; }
+    return s;
+  }
+  function age(){ return K.AGES[S.a] || K.AGES[0]; }
   function plan(m){ return age().plan.filter(function(p){ return p.m === (m || S.m); })[0]; }
-  function weeks(m){ return D[m || S.m].w; }
+  function weeks(m){ return moObj(m).w; }
   function wk(i){ return weeks()[i == null ? S.w : i]; }
   function key(i){ return S.a + '-' + S.m + '-' + (i == null ? S.w : i); }
   function ngan(t){ return t.length > 30 ? t.slice(0, 28) + '…' : t; }
+  function ycMap(){ return S.a === 0 ? (K.YC.nt12 || K.YC.nt) : (S.a === 1 ? K.YC.nt : K.YC.mg); }
 
   /* Ngày trong năm học 2026 – 2027: tuần thứ n tính từ thứ Hai đầu tiên của tháng; tháng 2 bỏ tuần nghỉ Tết (8 – 12/2/2027) */
   function monday(m, i){
@@ -43,17 +53,23 @@
     el.onclick = function(ev){ var b = ev.target.closest('button'); if (!b) return; on(+b.dataset.v); };
   }
   function pickers(){
-    pick($('kt-age'), [[1, '3 – 4 tuổi'], [2, '4 – 5 tuổi'], [3, '5 – 6 tuổi']], S.a, function(v){ S.a = v; save(); pickers(); draw(); });
+    pick($('kt-age'), [
+      [0, 'Dew 1, 2<small>12 – 24 tháng</small>'],
+      [1, 'Leaf 1, 2<small>24 – 36 tháng</small>'],
+      [2, 'Cloud 1, 2<small>3 – 4 tuổi</small>'],
+      [3, 'River<small>4 – 5 tuổi</small>'],
+      [4, 'Mountain<small>5 – 6 tuổi</small>']
+    ], S.a, function(v){ S.a = v; if (S.w >= weeks().length) S.w = 0; save(); pickers(); draw(); });
     pick($('kt-m'), MS.map(function(m){ return [m, 'Tháng ' + m]; }), S.m, function(v){ S.m = v; if (S.w >= weeks().length) S.w = 0; save(); pickers(); draw(); });
     pick($('kt-w'), weeks().map(function(w, i){ return [i, 'Tuần ' + (i + 1) + '<small>' + e(ngan(A(w.t))) + '</small>']; }), S.w, function(v){ S.w = v; save(); pickers(); draw(); });
   }
   $('kt-lop').value = S.lop; $('kt-lop').oninput = function(){ S.lop = this.value; save(); draw(); };
 
   /* ---------- Bảng kế hoạch ---------- */
-  function yShort(c){ var t = K.YC.mg[c] || ''; t = t.split(':')[0]; return t.length > 120 ? t.slice(0, 118).replace(/\s\S*$/, '') + '…' : t; }
+  function yShort(c){ var map = ycMap(); var t = map[c] || K.YC.mg[c] || K.YC.nt[c] || ''; t = t.split(':')[0]; return t.length > 120 ? t.slice(0, 118).replace(/\s\S*$/, '') + '…' : t; }
   function lines(s, first){ return A(s).split(' ; ').map(function(x, j){ return '<div' + (j === 0 && first ? ' class="' + first + '"' : j > 0 ? ' class="kt-sm"' : '') + '>' + e(x) + '</div>'; }).join(''); }
   function table(i){
-    var w = wk(i), mo = D[S.m], ph = T[S.m].ph, ns = A(w.ns || '');
+    var w = wk(i), mo = moObj(S.m), ph = (mo.ph || (T[S.m] && T[S.m].ph) || ['Ba mẹ đồng hành trò chuyện cùng con mỗi ngày nhé.']), ns = A(w.ns || '');
     var head = '<thead><tr><th class="kt-c0"></th>' + THU.map(function(t, k){ return '<th>' + t + '<small>' + dm(dayOf(i, k)) + '</small></th>'; }).join('') + '</tr></thead>';
     function wide(lbl, html, cls, tone){ return '<tr class="' + (cls || 'kt-wide') + ' ' + (tone || 'rt-s') + '"><th>' + lbl + '</th><td colspan="5" contenteditable="true">' + html + '</td></tr>'; }
     var hh = '<tr class="kt-hh"><th>Hoạt động học</th>' + w.hh.map(function(h){
@@ -72,8 +88,8 @@
       wide('Vệ sinh, trả trẻ', vs, '', 'rt-c') + wide('Đánh giá cuối tuần', dg, 'kt-dg', 'rt-d') + '</tbody></table>';
   }
   function header(i, sub){
-    var w = wk(i), p = plan(), own = M.owns(SPK);
-    return (own ? (P.logo ? '<div class="wm-logo"><img src="' + P.logo + '" alt=""></div>' : '') + '<div class="wm-tag"><span>Cấp phép sử dụng nội bộ ' + e(P.name) + '</span></div>' : '<div class="wm no-print"><span>BẢN XEM THỬ</span></div>') +
+    var w = wk(i), p = plan(), own = true;
+    return (P.logo ? '<div class="wm-logo"><img src="' + P.logo + '" alt=""></div>' : '') + '<div class="wm-tag"><span>Lưu hành nội bộ · ' + e(P.name || 'Mầm Xanh Preschool') + '</span></div>' +
       '<div class="ps-head"><div class="ps-logo">' + M.logo() + '</div><div class="ps-title"><p>' + (sub || 'Kế hoạch giáo dục tuần') + ' · Tháng ' + S.m + ' · ' + e(S.lop || 'Lớp ……') + ' · ' + e(age().ten) + '</p>' +
       '<h3>Chủ đề: ' + e(p.cd) + ' · Nhánh: ' + e(A(w.t)) + '</h3>' +
       '<div class="kt-sub"><span>' + e(P.name || 'Mầm Xanh Preschool') + '</span><span contenteditable="true" data-dt="' + key(i) + '">' + e(S.dt[key(i)] || range(i)) + '</span></div></div>' +
@@ -88,16 +104,16 @@
     var out = [];
     [].forEach.call(box.querySelectorAll('tr.kt-hh td'), function(td){
       var nm = td.querySelector('.kt-nm'), yc = td.textContent.match(/(NgT|TC|TX|NN|NT)\s?\d+\.\d+/g) || [];
-      yc.forEach(function(c){ c = c.replace(/^(NgT|TC|TX|NN|NT)\s?/, '$1 '); if (K.YC.mg[c]) out.push([c, nm ? nm.textContent : '']); });
+      yc.forEach(function(c){ c = c.replace(/^(NgT|TC|TX|NN|NT)\s?/, '$1 '); var map = ycMap(); if (map[c] || K.YC.mg[c] || K.YC.nt[c]) out.push([c, nm ? nm.textContent : '']); });
     });
     return out;
   }
   function lvOf(c){ var p = c.split(' ')[0]; return ['TC', 'TX', 'NN', 'NT', 'NgT'].indexOf(p); }
   function page2(i){
-    var cs = codesOf(i), used = cs.map(function(x){ return x[0]; }), focus = [].concat.apply([], plan().yc);
+    var cs = codesOf(i), used = cs.map(function(x){ return x[0]; }), focus = [].concat.apply([], plan().yc), map = ycMap();
     return header(i, 'Yêu cầu cần đạt của tuần') +
       '<table class="kt-yt"><thead><tr><th>Mã</th><th>Yêu cầu cần đạt (Chương trình GDMN thí điểm)</th><th>Hoạt động học trong tuần</th><th class="kt-n">Số trẻ đạt</th><th class="kt-n">Chưa đạt</th></tr></thead><tbody>' +
-      cs.map(function(x){ var l = lvOf(x[0]); return '<tr style="--c:' + LV[l][1] + '"><td>' + x[0] + '</td><td>' + e(K.YC.mg[x[0]]) + '</td><td>' + e(x[1]) + '</td><td class="kt-n"></td><td class="kt-n"></td></tr>'; }).join('') + '</tbody></table>' +
+      cs.map(function(x){ var l = lvOf(x[0]); return '<tr style="--c:' + LV[l][1] + '"><td>' + x[0] + '</td><td>' + e(map[x[0]] || K.YC.mg[x[0]] || K.YC.nt[x[0]] || '') + '</td><td>' + e(x[1]) + '</td><td class="kt-n"></td><td class="kt-n"></td></tr>'; }).join('') + '</tbody></table>' +
       '<div class="kt-fo"><b>Yêu cầu cần đạt trọng tâm của tháng ' + S.m + ' (' + e(age().ten) + '):</b><br>' + focus.map(function(c){ return '<span class="' + (used.indexOf(c) > -1 ? 'on' : '') + '">' + c + '</span>'; }).join('') +
       '<br><small>Ô màu xanh: đã có hoạt động học trong tuần này. Các yêu cầu còn lại được lồng ghép ở các tuần khác và hoạt động góc, ngoài trời.</small></div>' +
       '<div class="kt-nx"><b>Nhận xét của giáo viên sau tuần</b><i></i><i></i><i></i><b>Ý kiến của tổ chuyên môn, ban giám hiệu</b><i></i><i></i></div>' + foot();
@@ -111,7 +127,7 @@
       (h.hat ? '<div><p class="hl-k">Bài hát của tuần</p><p>' + e(A(h.hat)) + '</p></div>' : '') +
       (h.cd ? '<div><p class="hl-k">Câu đố</p><p class="hl-cd">' + h.cd[0].split('|').map(e).join('<br>') + '</p><p class="hl-da">Đáp án: ' + e(h.cd[1]) + '<br>' + (h.cd[2] && h.cd[2] !== 'Mầm Xanh Preschool' ? e(h.cd[2]) : 'Sáng tác: Mầm Xanh Preschool') + '</p></div>' : '') +
       (h.cb ? '<div><p class="hl-k">Chuẩn bị đồ dùng cho tuần</p><p>' + e(h.cb) + '</p></div>' : '') +
-      (h.os ? '<div><p class="hl-k">Dùng ngay trên os.rmon.edu.vn</p><ul>' + h.os.map(function(x){ return '<li>' + e(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (h.os ? '<div><p class="hl-k">Dùng ngay trên Mầm Xanh Preschool</p><ul>' + h.os.map(function(x){ return '<li>' + e(x) + '</li>'; }).join('') + '</ul></div>' : '') +
       '</div></div>';
   }
   function page3(i){ return header(i, 'Học liệu của tuần') + '<div class="kt-hl">' + hlBody(wk(i)) + '</div>' + foot(); }
@@ -201,7 +217,7 @@
       top.push(p([r((S.lop || 'Lớp ……') + ' · ' + age().ten + ' · ' + (S.dt[key()] || range(S.w)), { size: 22 })], { alignment: Dx.AlignmentType.CENTER, spacing: { after: 120 } }));
       function mk(hd){ return new Dx.Document({ sections: [{ properties: { page: { size: { orientation: Dx.PageOrientation.LANDSCAPE, width: 11906, height: 16838 }, margin: { top: 700, bottom: 700, left: 700, right: 700 } } },
         headers: hd.length ? { default: new Dx.Header({ children: hd }) } : undefined,
-        footers: { default: new Dx.Footer({ children: [p([r((M.capPhep() || '© Mầm Xanh Preschool') + ' · ', { size: 16, color: 'B5582A', bold: true, font: 'Arial' }), r('Theo ' + CT + ' · os.rmon.edu.vn', { size: 16, color: '777777', font: 'Arial' })], { alignment: Dx.AlignmentType.CENTER })] }) },
+        footers: { default: new Dx.Footer({ children: [p([r('Mầm Xanh Preschool · Lạc Đạo – Hưng Yên · ', { size: 16, color: '15803D', bold: true, font: 'Arial' }), r('Theo ' + CT, { size: 16, color: '777777', font: 'Arial' })], { alignment: Dx.AlignmentType.CENTER })] }) },
         children: top.concat([new Dx.Table({ width: { size: 14800, type: Dx.WidthType.DXA }, columnWidths: widths, rows: rows })]) }] }); }
       var doc; try { doc = mk(hdr); } catch (er) { doc = mk([]); }
       return Dx.Packer.toBlob(doc).catch(function(){ return Dx.Packer.toBlob(mk([])); });

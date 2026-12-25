@@ -44,7 +44,7 @@
 <div class="wrap">
   <header class="nav">
     <a class="logo" href="index.html" aria-label="Mầm Xanh Preschool – trang chủ"><img src="logo/logo.png" alt="Mầm Xanh Preschool" width="640" height="297"><span class="os">Mầm Xanh</span></a>
-    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="thanh-toan.html">Thanh toán</a><a href="#lien-he">Liên hệ</a></nav>
+    <nav aria-label="Điều hướng chính"><a href="qua-tang.html">Công cụ miễn phí</a><a href="index.html">Chủ trường</a><a href="quan-ly.html">Quản lý</a><a href="giao-vien.html" aria-current="page">Giáo viên</a><a href="van-hoa-quy-trinh.html">Văn hoá &amp; Quy trình</a><a href="giao-an.html">Giáo án</a></nav>
   </header>
 
   
@@ -65,19 +65,17 @@
         <div class="ga-row"><span class="ga-l">Tuần</span><div class="mau-pick ga-wk" id="ga-w"></div></div>
       </div>
       <div class="ga-pv" id="ga-pv"></div>
-      <p class="note">Bản xem thử 3 trang đầu của tuần, có chữ "BẢN XEM THỬ". Bấm vào ảnh để xem to. Một mã giáo án dùng cho cả 3 độ tuổi: chọn độ tuổi để tải từng lớp, hoặc bấm "Tải cả tháng · cả 3 độ tuổi" để tải hết một lần.</p>
+      <p class="note">Giáo án chi tiết đầy đủ Thứ 2 – Thứ 6 cho đủ 5 nhóm lớp Mầm Xanh Preschool: <b>Dew 1, 2 (12–24 tháng)</b>, <b>Leaf 1, 2 (24–36 tháng)</b>, <b>Cloud 1, 2 (3–4 tuổi)</b>, <b>River (4–5 tuổi)</b> và <b>Mountain (5–6 tuổi)</b>.</p>
       <div class="ga-in">
         <div><b>1 trang</b>Kế hoạch tuần khổ ngang, đủ hoạt động từng ngày</div>
-        <div><b>5 ngày</b>Giáo án hoạt động học, ngoài trời, chiều; mỗi ngày trang mới</div>
-        <div><b>Học liệu</b>Thơ, câu đố Mầm Xanh Preschool sáng tác, bài hát, đồ dùng chuẩn bị</div>
-        <div><b>Logo trường</b>Logo mờ, tên trường, dòng cấp phép trên mọi trang</div>
+        <div><b>5 ngày</b>Giáo án hoạt động học, ngoài trời, chiều chi tiết</div>
+        <div><b>5 nhóm lớp</b>Dew · Leaf · Cloud · River · Mountain</div>
+        <div><b>Xuất Word</b>Tải trực tiếp file Word để chỉnh sửa và in họp</div>
       </div>
       <div class="toolbar ly-bar">
         <button class="btn" type="button" id="b-w">Tải file Word tuần này</button>
-        <button class="btn ghost" type="button" id="b-m">Tải cả tháng (độ tuổi này)</button>
-        <button class="btn" type="button" id="b-all">Tải cả tháng · cả 3 độ tuổi</button>
-        <a class="btn light small" href="thanh-toan.html#giao-an-thang">Mua giáo án tháng 199K</a>
-        <a class="btn light small" href="thanh-toan.html#giao-an-ngay">Combo năm 1.990K</a>
+        <button class="btn ghost" type="button" id="b-m">Tải cả tháng (lớp này)</button>
+        <button class="btn cta" type="button" id="b-all">Tải cả tháng · cả 5 nhóm lớp</button>
         <span class="note" id="ly-msg" aria-live="polite"></span>
       </div>
       <div id="lic"></div>
@@ -85,24 +83,10 @@
     </div>
   </section>
 
-  <div class="contact" id="lien-he">
-    <div class="stack">
-      <h2>Cần tư vấn gói giáo án?</h2>
-      <p>Mua lẻ từng tháng 199.000đ, hoặc combo năm 1.990.000đ gồm kế hoạch tháng, tuần và giáo án ngày cả năm học. Nhắn Zalo để Mầm Xanh Preschool hỗ trợ.</p>
-    </div>
-    <div class="box">
-      <span>Zalo hỗ trợ</span>
-      <div class="zalo-row"><span class="phone">0981 810 826</span><button class="btn cta small" type="button" id="z1" data-copy="0981810826" data-show="0981 810 826">Chép số</button></div>
-      <span class="msg" id="z1-msg" aria-live="polite"></span>
-      <div class="zalo-row"><span class="phone">0866 001 588</span><button class="btn cta small" type="button" id="z2" data-copy="0866001588" data-show="0866 001 588">Chép số</button></div>
-      <span class="msg" id="z2-msg" aria-live="polite"></span>
-      <span style="font-size:.9rem">Fanpage: <a href="https://www.facebook.com/RMONcenter" target="_blank" rel="noopener">facebook.com/RMONcenter</a></span>
-    </div>
-  </div>
+  
 
   <footer>
-    <span>Mầm Xanh Preschool · Đơn vị tư vấn và đào tạo vận hành trường mầm non</span>
-    <ul class="addr"><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--mint-ink)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Linh Đàm</b> LK12 TT05, Tây Nam Linh Đàm, Hoàng Liệt, Hà Nội</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--orange)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ecopark</b> THU 85, Aquabay Ecopark, Phụng Công, Hưng Yên</li><li><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--brown)"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><b>Ocean Park 2</b> Cọ Xanh 1301, Vinhomes Ocean Park 2, Nghĩa Trụ, Hưng Yên</li></ul>
+    <span>Mầm Xanh Preschool · Lạc Đạo – Hưng Yên · Nơi ươm mầm nhân cách và tài năng</span>
   </footer>
 </div>
 <script src="js/copy.js"></script>
@@ -111,7 +95,9 @@
 <script src="js/theo-doi.js"></script>
 <script src="js/nhom-zalo.js"></script>
 <script src="js/mau-chung.js"></script>
+<script src="js/ke-hoach-nam-data.js"></script>
 <script src="js/ke-hoach-tuan-data.js"></script>
+<script src="js/ke-hoach-tuan-nhatre.js"></script>
 <script src="js/giao-an.js"></script>
 <script src="js/auto-save.js"></script>
 </body>
