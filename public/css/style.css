@@ -1725,4 +1725,8 @@ td.sp.yes{color:var(--orange-deep)}
 .xv-tab.on{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 2px 6px rgba(21,128,61,.2)}
 .xv-frame{border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-md)}
 .nav nav a{padding:6px 4px;min-height:36px;display:inline-flex;align-items:center;transition:color 160ms ease, border-color 160ms ease}
+/* Nút chọn độ tuổi / tuần có nhãn phụ (<small>) xếp thành 2 dòng rõ ràng */
+#kt-age button,#ga-age button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 16px;border-radius:12px;line-height:1.25;text-align:center}
+#kt-age button small,#ga-age button small{display:block;font-size:.76rem;font-weight:600;opacity:.82}
+#kt-age button[aria-pressed="true"] small,#ga-age button[aria-pressed="true"] small{color:rgba(255,255,255,.92);opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}}
