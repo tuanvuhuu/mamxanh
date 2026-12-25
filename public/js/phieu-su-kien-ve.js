@@ -20,7 +20,7 @@
      dem       Đếm và khoanh số       rows: [['hinh', số], …]  (3–4 hàng, số 1–8)
      bong      Nối hình với bóng      items: ['hinh', …] (4–5 hình)
      me        Mê cung                from: 'hinh', to: 'hinh', cols, rows (mặc định 8 x 10)
-     khac      Tìm điểm khác nhau     bg: 'phong' | 'rung', items: [['hinh', x, y, cỡ], …] (khung 170 x 82), diffs (5 điểm, xem hàm khac)
+     khac      Tìm điểm khác nhau     bg: 'phong' | 'rung', items: [['hinh', x, y, cỡ], …] (khung 170 x 82), diffs
      quyluat   Quy luật               rows: [{ seq: ['a','b','a','b','a'], ans: 'b', alt: 'c' }, …]
      phanloai  Phân loại, nối nhóm    items: [['hinh', 0|1], …] (6 hình), targets: [{ ic, size, label }, { … }]
      tomau     Tô màu theo số         pic: tên tranh trong V.pics, legend: [[số, '#màu', 'tên màu'], …]

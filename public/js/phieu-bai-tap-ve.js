@@ -1,7 +1,7 @@
 /* Bộ vẽ phiếu dùng chung cho phieu-chu-cai.html (kind 'chu') và phieu-toan.html (kind 'toan').
    Cần nạp trước: mau-chung.js, the-hinh-art.js, phieu-bai-tap-art.js, phieu-bai-tap-data.js. */
 window.PBV = function(kind, SPK, tenGoi, ALT, gia){
-  ALT = ALT || ['phieu-bai-tap']; gia = gia || '99.000đ';
+  ALT = ALT || ['phieu-bai-tap']; gia = gia || 'Nội bộ';
   var M = window.MAU, P = M.P, X = window.PBT, e = M.esc, CHU_MODE = kind === 'chu';
   var $ = function(i){ return document.getElementById(i); }, po = $('poster');
   var KS = 'rmonos-' + SPK;

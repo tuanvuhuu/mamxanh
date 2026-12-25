@@ -24,7 +24,7 @@
     { id: 'xoan', ten: 'Xoắn lưỡi', nt: 'Xoắn lưỡi', sub: '20 câu', ic: 'mieng', ul: 'Chọn câu', one: 'Tải PDF thẻ này', all: 'Tải PDF cả 20 câu', per: 4, units: D.XOAN.map(function(x){ return x.s + ' · ' + x.x.split(' ').slice(0, 3).join(' '); }),
       tip: 'Luyện phát âm l/n, s/x, tr/ch, r/d/gi… Đọc chậm 3 lần cho rõ từng tiếng, rồi nhanh dần. Sao càng nhiều càng khó. YCCĐ NN 1.1, NN 2.6.' },
     { id: 'sinh-nhat', ten: 'Sinh nhật Montessori', nt: 'Sinh nhật Montessori', sub: 'Quanh mặt trời', ic: 'mat_troi', ul: 'Chọn phần', one: 'Tải PDF phần này', all: 'Tải PDF trọn bộ', units: window.SNM ? ['Mặt trời', '12 thẻ tháng', '4 mùa, trái đất', 'Giáo án, bài hát', 'Thư gửi bố mẹ'] : ['Mặt trời', '12 thẻ tháng', '4 mùa, trái đất', 'Hướng dẫn, lời kể'],
-      tip: 'Nghi thức Sinh nhật Montessori: bé cầm trái đất đi quanh mặt trời, mỗi vòng là 1 tuổi. Thẻ tháng dọc 8 × 21 cm (4 kiểu) hoặc thẻ ngang 21 × 7,4 cm (tờ A4 dọc chia 4) (màu nước thời tiết, 4 màu mùa Montessori). Khi bày vòng, nên dùng kiểu có màu mùa (mọi kiểu đều theo màu mùa) để trẻ tự kiểm tra. Điền tên bé để in sẵn giáo án, lời kể và thư gửi bố mẹ. YCCĐ NT 4.7, TX 1.1.' }
+      tip: 'Nghi thức Sinh nhật Montessori: bé cầm trái đất đi quanh mặt trời, mỗi vòng là 1 tuổi. Thẻ tháng dọc 8 × 21 cm hoặc thẻ ngang 21 × 7,4 cm (tờ A4 dọc chia 4) (màu nước thời tiết, 4 màu mùa Montessori). Khi bày vòng, nên dùng kiểu có màu mùa (mọi kiểu đều theo màu mùa) để trẻ tự kiểm tra. Điền tên bé để in sẵn giáo án, lời kể và thư gửi bố mẹ. YCCĐ NT 4.7, TX 1.1.' }
   ];
   /* Thẻ 3 phần: tạm ẩn, chờ chị Hằng duyệt bản ảnh thật */
   var NH = C.nhom || ['tho', 'dong-dao', 'xoan', 'sinh-nhat'];

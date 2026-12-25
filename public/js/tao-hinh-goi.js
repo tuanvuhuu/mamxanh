@@ -1,8 +1,8 @@
-/* Tạo hình: chia mẫu MIỄN PHÍ và gói "Tạo hình nâng cao" 99K (mở bằng mã, sản phẩm 'tao-hinh-nang-cao').
+/* Tạo hình: chia mẫu MIỄN PHÍ và gói "Tạo hình nâng cao" Nội bộ (mở bằng mã, sản phẩm 'tao-hinh-nang-cao').
    Quy tắc của chị Hằng (30/10/2026): trong mỗi sự kiện, mỗi DẠNG mẫu (phong bì, hộp quà, thư, rối, dây treo, mặt nạ,
-   lì xì…) chỉ để 3 mẫu miễn phí; từ mẫu thứ 4 cùng dạng trở đi đưa vào gói 99K bằng cách thêm id vào PAID dưới đây.
+   lì xì…) chỉ để 3 mẫu miễn phí; từ mẫu thứ 4 cùng dạng trở đi đưa vào gói Nội bộ bằng cách thêm id vào PAID dưới đây.
    Khi thêm mẫu mới cho trang Tạo hình, nhớ xem dạng đó đã đủ 3 mẫu miễn phí chưa.
-   Trang tao-hinh.html: mặc định chỉ hiện mẫu miễn phí; tao-hinh.html?goi=nang-cao hiện các mẫu 99K. */
+   Trang tao-hinh.html: mặc định chỉ hiện mẫu miễn phí; tao-hinh.html?goi=nang-cao hiện các mẫu Nội bộ. */
 (function(){
   var PAID = {
     'halloween': ['bang-dau-doi', 'day-ma-trang', 'day-bi-ngo-mat-cuoi'],

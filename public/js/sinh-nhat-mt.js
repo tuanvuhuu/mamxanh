@@ -1,4 +1,4 @@
-/* Sinh nhật Montessori: thẻ tháng dài 8 × 21 cm (4 kiểu họa tiết), giáo án chi tiết, bài hát, thư gửi bố mẹ.
+/* Sinh nhật Montessori: thẻ tháng dài 8 × 21 cm, giáo án chi tiết, bài hát, thư gửi bố mẹ.
    Dùng trong the-van-hoa.html, được the-montessori.js gọi qua window.SNM. */
 (function(){
   var EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -198,7 +198,7 @@
         '<div class="snm-2"><div class="mt-box"><h4>8. Câu hỏi gợi mở</h4><ul><li>Trái đất đi một vòng quanh mặt trời hết bao lâu?</li><li>' + e(nm) + ' sinh tháng mấy, mùa nào?</li><li>Bạn đã đi mấy vòng quanh mặt trời?</li><li>Năm sau ' + e(nm) + ' sẽ mấy tuổi?</li><li>Con nhớ điều gì khi con còn bé?</li><li>Tháng sinh của con ở đâu trên vòng?</li></ul></div>' +
           '<div class="mt-box"><h4>9. Điều chỉnh theo độ tuổi</h4><ul><li><b>2 đến 3 tuổi:</b> rút còn 8 đến 10 phút, cô dắt tay bé đi vòng, mỗi năm kể 1 câu kèm ảnh.</li><li><b>3 đến 4 tuổi:</b> đủ các bước, bé tự cầm trái đất, cả lớp đếm vòng.</li><li><b>5 đến 6 tuổi:</b> bé tự kể một điều về mình mỗi năm, các bạn đặt câu hỏi, hát cả lời tiếng Anh.</li></ul></div></div>' +
         '<div class="snm-2"><div class="mt-box"><h4>10. Lưu ý</h4><ul><li>Dùng nến điện, không dùng lửa thật.</li><li>Gia đình chưa có ảnh: dùng tranh bé tự vẽ hoặc chỉ kể.</li><li>Giữ nghi thức trong 15 đến 20 phút.</li><li>Bé ngại thì mời một bạn thân đi cùng.</li><li>Tôn trọng hoàn cảnh riêng của gia đình, chỉ kể điều bố mẹ đã đồng ý.</li></ul></div>' +
-          '<div class="mt-box"><h4>11. Bài trước, bài sau, mở rộng</h4><ul><li><b>Nên học trước:</b> mặt trời và trái đất (quả địa cầu đất, nước), bài hát và lịch 12 tháng của lớp.</li><li><b>Bài tiếp theo:</b> dòng thời gian của bé; ngày và đêm; vì sao có các mùa (5 đến 6 tuổi).</li><li>Để vòng ở góc văn hoá cả tuần cho trẻ tự bày, tự kiểm tra.</li><li>Ghi tên các bạn vào ô “Các bạn sinh tháng…”; bé làm sổ ảnh “Em lớn lên”.</li></ul></div></div>' +
+          '<div class="mt-box"><h4>11. Bài trước, bài sau, mở rộng</h4><ul><li><b>Nên học trước:</b> mặt trời và trái đất (quả địa cầu đất, nước), bài hát và lịch 12 tháng của lớp.</li><li><b>Bài tiếp theo:</b> dòng thời gian của bé; ngày và đêm; vì sao có các mùa.</li><li>Để vòng ở góc văn hoá cả tuần cho trẻ tự bày, tự kiểm tra.</li><li>Ghi tên các bạn vào ô “Các bạn sinh tháng…”; bé làm sổ ảnh “Em lớn lên”.</li></ul></div></div>' +
         '<div class="mt-box"><h4>12. Quan sát sau hoạt động</h4><table class="mt-tb snm-ev"><colgroup><col style="width:52%"><col></colgroup><tr><th>Điều cô quan sát</th><th>Ghi chép của cô</th></tr>' +
           ['Trẻ nói gì về trái đất, mặt trời, một năm', 'Bé sinh nhật đếm vòng, kể về mình ra sao', 'Cả lớp chờ đợi, hát theo, chú ý thế nào', 'Lời chúc trẻ tự nói với bạn'].map(function(x){ return '<tr><td>' + x + '</td><td></td></tr>'; }).join('') + '</table></div>' +
         '</div>'; } };

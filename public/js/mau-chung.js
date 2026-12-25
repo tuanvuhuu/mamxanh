@@ -223,9 +223,9 @@
 
   /* ---------- Gói trả phí: mã kích hoạt, khóa logo ---------- */
   var KL = 'rmonos-ban-quyen', M_CHON = 0;
-  var SP = { 'phieu-su-kien': ['Phiếu học tập theo chủ đề, mùa và sự kiện', '99.000đ'], 'tao-hinh-nang-cao': ['Tạo hình nâng cao', '99.000đ'], 'ke-hoach-thang': ['Kế hoạch tháng và tuần', '99.000đ/tháng'], 'chung-nhan': ['Chứng nhận cho bé có ảnh', '99.000đ'], 'ke-hoach-tuan': ['Kế hoạch tuần', '99.000đ'], 'giao-an-thang': ['Giáo án chi tiết 1 tháng', '199.000đ/tháng'], 'giao-an-ngay': ['Combo giáo án năm trọn gói', '1.990.000đ'], 'theo-doi-hoc-phi': ['Bảng tính học phí tự động', '999.000đ'], 'khung-luong': ['Bảng tính lương tự động', '680.000đ'], 'nhan-xet-be': ['Phiếu nhận xét bé', '99.000đ'], 'the-hoc': ['Bộ thẻ học theo chủ đề', '99.000đ'], 'kich-ban-mc': ['Kịch bản MC sự kiện', '99.000đ'], 'phieu-bai-tap': ['Phiếu bé làm quen chữ cái và toán', '99.000đ'], 'phieu-chu-cai': ['Phiếu bé làm quen chữ cái', '99.000đ'], 'phieu-toan': ['Phiếu bé làm quen với toán', '99.000đ'], 'the-ba-phan': ['Bộ thẻ Montessori', '199.000đ'], 'the-ngon-ngu': ['Bộ Thẻ Ngôn Ngữ', '199.000đ'], 'the-toan': ['Bộ Thẻ Toán', '99.000đ'], 'the-van-hoa': ['Sinh nhật Montessori', '99.000đ'], 'thanh-vien-gv': ['RMON Plus 1 năm', '299.000đ'], 'thanh-vien-vang': ['RMON Pro 1 năm', '599.000đ'] };
+  var SP = { 'phieu-su-kien': ['Phiếu học tập theo chủ đề, mùa và sự kiện', 'Nội bộ'], 'tao-hinh-nang-cao': ['Tạo hình nâng cao', 'Nội bộ'], 'ke-hoach-thang': ['Kế hoạch tháng và tuần', 'Nội bộ'], 'chung-nhan': ['Chứng nhận cho bé có ảnh', 'Nội bộ'], 'ke-hoach-tuan': ['Kế hoạch tuần', 'Nội bộ'], 'giao-an-thang': ['Giáo án chi tiết 1 tháng', 'Nội bộ'], 'giao-an-ngay': ['Combo giáo án năm trọn gói', '1.Nội bộ'], 'theo-doi-hoc-phi': ['Bảng tính học phí tự động', 'Nội bộ'], 'khung-luong': ['Bảng tính lương tự động', 'Nội bộ'], 'nhan-xet-be': ['Phiếu nhận xét bé', 'Nội bộ'], 'the-hoc': ['Bộ thẻ học theo chủ đề', 'Nội bộ'], 'kich-ban-mc': ['Kịch bản MC sự kiện', 'Nội bộ'], 'phieu-bai-tap': ['Phiếu bé làm quen chữ cái và toán', 'Nội bộ'], 'phieu-chu-cai': ['Phiếu bé làm quen chữ cái', 'Nội bộ'], 'phieu-toan': ['Phiếu bé làm quen với toán', 'Nội bộ'], 'the-ba-phan': ['Bộ thẻ Montessori', 'Nội bộ'], 'the-ngon-ngu': ['Bộ Thẻ Ngôn Ngữ', 'Nội bộ'], 'the-toan': ['Bộ Thẻ Toán', 'Nội bộ'], 'the-van-hoa': ['Sinh nhật Montessori', 'Nội bộ'], 'thanh-vien-gv': ['RMON Plus 1 năm', 'Nội bộ'], 'thanh-vien-vang': ['RMON Pro 1 năm', 'Nội bộ'] };
   /* Thẻ thành viên 1 năm (sửa danh sách tại đây):
-     RMON Plus 299K mở mọi công cụ giá dưới 100K; RMON Pro 599K mở mọi công cụ của giáo viên (và cả công cụ dưới 100K) */
+     RMON Plus Nội bộ mở mọi công cụ giá dưới Nội bộ; RMON Pro Nội bộ mở mọi công cụ của giáo viên (và cả công cụ dưới Nội bộ) */
   /* Bộ chuyên môn (KH_SP: kế hoạch tháng, tuần, giáo án) bán riêng, KHÔNG nằm trong RMON Plus/Pro (chốt 09/11/2026) */
   var KH_SP = ['ke-hoach-thang', 'ke-hoach-tuan', 'giao-an-thang', 'giao-an-ngay'];
   var GV_SP = ['phieu-su-kien', 'tao-hinh-nang-cao', 'chung-nhan', 'nhan-xet-be', 'the-hoc', 'kich-ban-mc', 'phieu-bai-tap', 'phieu-chu-cai', 'phieu-toan', 'the-ba-phan', 'the-ngon-ngu', 'the-toan', 'the-van-hoa'];
@@ -251,7 +251,7 @@
   function quaHan(sp){ var l = lic(); if (!(l && l.san_pham) || conHan(l)) return false; var g = goiCua(l); return coSp(l, sp) || !!(g && GOI[g].mo(sp)); }
   /* ---------- Bộ chuyên môn mở theo tháng (chốt 09/11/2026) ----------
      - Kế hoạch tháng mới phát hành ngày 25 của tháng trước (tháng 9 mở 25/8).
-     - Mã Kế hoạch tháng và tuần (99K) và Giáo án tháng (199K): mỗi lần mua mở 1 tháng, vẫn dùng 1 mã chính;
+     - Mã Kế hoạch tháng và tuần và Giáo án tháng: mỗi lần mua mở 1 tháng, vẫn dùng 1 mã chính;
        mua tháng sau thì nhập mã mới vào ô "Thêm tháng", tháng đó được cộng vào mã chính (bảng os_ma_thang).
      - Combo giáo án năm (giao-an-ngay): 1 mã mở mọi tháng của năm học, tháng nào phát hành thì tải được tháng đó.
      - Kế hoạch tuần đi cùng Kế hoạch tháng. Mã cũ bán trước 09/11/2026 được giữ quyền cả năm (đánh dấu ca-nam). */
@@ -365,7 +365,7 @@
       el.className = 'lic-box';
       el.innerHTML = '<div><b>Bản xem trực tiếp</b><span>Gói <b>' + info[0] + ' ' + info[1] + '</b>: chuyển khoản, Mầm Xanh Preschool gửi mã về số điện thoại của anh chị. Nhập mã để tải file đầy đủ mang logo trường.</span></div>' +
         '<a class="btn cta small" href="van-hoa-quy-trinh.html#' + sp + '">Mua gói ' + info[1] + '</a>' +
-        (goiMo(sp) === 'thanh-vien-gv' ? '<a class="btn ghost small" href="van-hoa-quy-trinh.html#thanh-vien-gv">RMON Plus 299K/năm: mở mọi công cụ dưới 100K</a>' : goiMo(sp) ? '<a class="btn ghost small" href="van-hoa-quy-trinh.html#thanh-vien-vang">RMON Pro 599K/năm: mở mọi công cụ giáo viên</a>' : '') +
+        (goiMo(sp) === 'thanh-vien-gv' ? '<a class="btn ghost small" href="van-hoa-quy-trinh.html#thanh-vien-gv">RMON Plus Nội bộ: mở mọi công cụ dưới Nội bộ</a>' : goiMo(sp) ? '<a class="btn ghost small" href="van-hoa-quy-trinh.html#thanh-vien-vang">RMON Pro Nội bộ: mở mọi công cụ giáo viên</a>' : '') +
         '<form class="lic-form" novalidate><input id="lic-ma" placeholder="Mã kích hoạt RM-…" autocomplete="off"><input id="lic-sdt" type="tel" inputmode="numeric" placeholder="Số điện thoại đã đăng ký"><button class="btn small" type="submit">Kích hoạt</button><p class="lic-msg" aria-live="polite"></p></form>';
       var pre = get('rmonos-ma-cho'); if (pre) { el.querySelector('#lic-ma').value = pre.ma || ''; el.querySelector('#lic-sdt').value = pre.sdt || ''; }
       var tl = get('rmonos-tb-loi'); if (tl && tl.loi) { el.querySelector('.lic-msg').textContent = tl.loi; try { localStorage.removeItem('rmonos-tb-loi'); } catch (e) {} }

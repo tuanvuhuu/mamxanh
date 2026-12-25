@@ -169,7 +169,7 @@
     var h1 = document.querySelector('.hero h1'), ld = document.querySelector('.hero .lead'), ey = document.querySelector('.hero .eyebrow');
     if (h1) h1.textContent = 'Tạo hình nâng cao';
     if (ld) ld.textContent = 'Các mẫu tạo hình độc đáo theo sự kiện: phong bì, hộp quà, thư Noel, rối, đồ chơi cử động. Tải về mang logo trường.';
-    if (ey) ey.innerHTML = '<a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · 99K';
+    if (ey) ey.innerHTML = '<a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · Nội bộ';
     $('th-nc').hidden = false;
   }
   var S = Object.assign({ ev: 0, t: 0, m: 'line', pg: 0 }, M.get(KS) || {});
@@ -190,7 +190,7 @@
     g.innerHTML = ev().tpls.map(function(t, i){
       var im = TH[t.id] || (TH[t.id] = D.thumb(t));
       return '<button type="button" class="th-card" data-i="' + i + '" aria-pressed="' + (i === S.t) + '"><span class="th-im">' + im + '</span><b>' + t.name + '</b><span class="tg">' + t.tag + '</span></button>';
-    }).join('') + (!NC && D.them[ev().id] ? '<a class="th-card th-more" href="tao-hinh.html?goi=nang-cao#' + ev().id + '"><span class="mo-ic" aria-hidden="true">✨</span><b>Thêm nhiều mẫu độc đáo</b><span class="tg">+' + D.them[ev().id] + ' mẫu ' + ev().name + ' · 99K</span></a>' : '');
+    }).join('') + (!NC && D.them[ev().id] ? '<a class="th-card th-more" href="tao-hinh.html?goi=nang-cao#' + ev().id + '"><span class="mo-ic" aria-hidden="true">✨</span><b>Thêm nhiều mẫu độc đáo</b><span class="tg">+' + D.them[ev().id] + ' mẫu ' + ev().name + ' · Nội bộ</span></a>' : '');
     $('b-all').textContent = 'Tải cả bộ ' + ev().name + ' (PDF)';
   }
   $('th-grid').addEventListener('click', function(e){
@@ -229,7 +229,7 @@
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.add('ly-ok'); }
   function kieu(){ return S.m === 'line' ? 'to-mau' : 'in-mau'; }
-  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản nội bộ. Cô mở công cụ Tạo hình nâng cao 99K và chọn mẫu để tải file mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản nội bộ. Cô mở công cụ Tạo hình nâng cao Nội bộ và chọn mẫu để tải file mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function run(list, file, ok){
     if (NC && (!paid() || M.need(msg))) return;
     (NC ? function(cb){ cb(); } : function(cb){ M.gate('tao-hinh', cb); })(function(){

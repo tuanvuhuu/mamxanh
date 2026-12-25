@@ -112,7 +112,7 @@
 
     <div class="hero simple compact">
     <div class="stack">
-      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · 99K</p>
+      <p class="eyebrow"><a href="giao-vien.html" style="text-decoration:none;color:inherit">Giáo viên</a> · Nội bộ</p>
       <h1>Phiếu học tập theo chủ đề, mùa và sự kiện</h1>
       <p class="lead">Phiếu A4 cho bé 3–6 tuổi: đếm số, nối hình với bóng, mê cung, tìm điểm khác, quy luật, tô màu theo số. Mỗi phiếu một trang, có gợi ý cho cô, mang logo trường.</p>
       
@@ -249,7 +249,7 @@
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.add('ly-ok'); }
   function kieu(){ return S.m === 'line' ? 'to-mau' : 'in-mau'; }
-  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản nội bộ. Cô mở công cụ Phiếu học tập 99K và chọn mẫu để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (M.owns(SPK)) return true; msg('Đây là bản nội bộ. Cô mở công cụ Phiếu học tập Nội bộ và chọn mẫu để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function run(list, file, ok){
     if (!paid() || M.need(msg)) return;
     (function(cb){ cb(); })(function(){

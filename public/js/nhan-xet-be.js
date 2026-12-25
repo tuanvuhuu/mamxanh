@@ -1,4 +1,4 @@
-/* Phiếu nhận xét bé gửi phụ huynh (Mầm Xanh Preschool, gói 99K, mã nhan-xet-be) */
+/* Phiếu nhận xét bé gửi phụ huynh (Mầm Xanh Preschool, gói Nội bộ, mã nhan-xet-be) */
 (function(){
   var M = window.MAU, P = M.P, D = window.NXB, e = M.esc, $ = function(i){ return document.getElementById(i); }, po = $('poster');
   var SPK = 'nhan-xet-be', KS = 'rmonos-nhan-xet-be', A = D.AREAS, now = new Date();
@@ -177,7 +177,7 @@
   M.fit(po, $('ly-wrap'), 1240, 1754);
   function msg(t){ $('ly-msg').textContent = t; }
   function gate(){ $('mau-tool').classList.toggle('ly-ok', !!(P.name && P.logo && M.owns(SPK))); }
-  function paid(){ if (M.owns(SPK)) return true; msg(' Cô sử dụng Phiếu nhận xét bé 99.000đ và bấm để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  function paid(){ if (M.owns(SPK)) return true; msg(' Cô sử dụng Phiếu nhận xét bé Nội bộ và bấm để tải phiếu mang logo trường.'); $('lic').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   function txt(n){
     var R = rec(n), out = ['PHIẾU NHẬN XÉT ' + kyTxt(true), 'Bé ' + full(n) + ' · ' + (S.lop || 'Lớp') + ' · ' + (P.name || ''), '', mo(n), ''];
     A.forEach(function(a, j){ var l = line(n, j); if (l) out.push('▸ ' + a.ten + ' (' + LV[R.r[a.k]] + '): ' + l.t); });
