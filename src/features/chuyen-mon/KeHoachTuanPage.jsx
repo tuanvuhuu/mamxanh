@@ -20,6 +20,7 @@ const LV = [
 const GOC = ['Góc phân vai', 'Góc xây dựng – lắp ghép', 'Góc nghệ thuật', 'Góc học tập – sách', 'Góc thiên nhiên – khám phá'];
 const THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
 const EDIT_KEY = 'mx-khtuan-edits-v1';
+const UPLOADED_KEY = 'mx-khtuan-uploaded-v1';
 
 export default function KeHoachTuanPage() {
   const [params] = useSearchParams();
@@ -46,6 +47,20 @@ export default function KeHoachTuanPage() {
     } catch {}
   }, [edits]);
 
+  const [uploadedWeeks, setUploadedWeeks] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(UPLOADED_KEY) || '{}') || {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(UPLOADED_KEY, JSON.stringify(uploadedWeeks));
+    } catch {}
+  }, [uploadedWeeks]);
+
   const khn = getKHN();
   const ageInfo = MAM_XANH_CLASSES[ageIdx] || MAM_XANH_CLASSES[0];
   const monthObj = getMonthData(ageIdx, month);
@@ -54,7 +69,9 @@ export default function KeHoachTuanPage() {
   const wk = weeks[safeW] || { t: '', dt: [], hh: [], o: [], g: [], c: [] };
   const yearPlan = (khn.AGES?.[ageIdx]?.plan || []).find((p) => p.m === month);
 
-  const cellKey = (slot) => `${ageIdx}-${month}-${safeW}-${slot}`;
+  const weekKey = `${ageIdx}-${month}-${safeW}`;
+  const isUploadedWeek = Boolean(uploadedWeeks[weekKey]);
+  const cellKey = (slot) => `${weekKey}-${slot}`;
   const getVal = (slot, fallback) => (cellKey(slot) in edits ? edits[cellKey(slot)] : fallback);
   const setVal = (slot, val) => setEdits((p) => ({ ...p, [cellKey(slot)]: val }));
 
@@ -71,6 +88,7 @@ export default function KeHoachTuanPage() {
         });
         return next;
       });
+      setUploadedWeeks((prev) => ({ ...prev, [weekKey]: true }));
       setNotice({
         type: 'ok',
         text: `Đã nạp nội dung từ "${file.name}" vào ${ageInfo.name} · Tháng ${month} · Tuần ${safeW + 1}.`,
@@ -361,14 +379,16 @@ export default function KeHoachTuanPage() {
             <Printer className="w-3.5 h-3.5" />
             In / PDF
           </button>
-          <button
-            type="button"
-            onClick={resetWeek}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Khôi phục gợi ý
-          </button>
+          {!isUploadedWeek && (
+            <button
+              type="button"
+              onClick={resetWeek}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Khôi phục gợi ý
+            </button>
+          )}
         </div>
       </div>
 
