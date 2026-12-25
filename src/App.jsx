@@ -1,5 +1,9 @@
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import AppLayout from './components/layout/AppLayout';
+import LoginPage from './features/auth/LoginPage';
+import { clearSession, getStoredSession } from './data/auth';
+import { installClientProtection } from './utils/security';
 import HomePage from './features/home/HomePage';
 import VanHoaQuyTrinhPage from './features/van-hoa/VanHoaQuyTrinhPage';
 import KeHoachNamPage from './features/chuyen-mon/KeHoachNamPage';
@@ -12,9 +16,40 @@ import HoaVonPage from './features/quan-ly/HoaVonPage';
 import KhoCongCuPage from './features/kho-cong-cu/KhoCongCuPage';
 
 export default function App() {
+  const [user, setUser] = useState(() => getStoredSession());
+  const [devtoolsOpen, setDevtoolsOpen] = useState(false);
+
+  useEffect(() => {
+    return installClientProtection(setDevtoolsOpen);
+  }, []);
+
+  const handleLogout = () => {
+    clearSession();
+    setUser(null);
+  };
+
+  if (devtoolsOpen) {
+    return (
+      <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-6 text-center">
+        <div className="max-w-md space-y-3 rounded-2xl border border-slate-700 bg-slate-800 p-6">
+          <h2 className="font-display text-xl font-extrabold text-orange-400">
+            Chế độ bảo vệ nội dung
+          </h2>
+          <p className="text-sm text-slate-300">
+            Phát hiện công cụ kiểm tra trình duyệt (DevTools / F12) đang mở. Vui lòng đóng cửa sổ kiểm tra để tiếp tục sử dụng hệ thống Mầm Xanh Preschool.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LoginPage onSuccess={setUser} />;
+  }
+
   return (
     <BrowserRouter>
-      <AppLayout>
+      <AppLayout user={user} onLogout={handleLogout}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/van-hoa-quy-trinh" element={<VanHoaQuyTrinhPage />} />

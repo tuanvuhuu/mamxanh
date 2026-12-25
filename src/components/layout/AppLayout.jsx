@@ -8,7 +8,7 @@ function DynIcon({ name, className = 'w-4 h-4' }) {
   return <Comp className={className} />;
 }
 
-export default function AppLayout({ children }) {
+export default function AppLayout({ children, user, onLogout }) {
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
@@ -156,15 +156,39 @@ export default function AppLayout({ children }) {
             })}
           </nav>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Mở menu"
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"
-          >
-            {mobileOpen ? <Icons.X className="w-5 h-5" /> : <Icons.Menu className="w-5 h-5" />}
-          </button>
+          {/* Desktop User + Logout & Mobile Menu Toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            {user && (
+              <div className="hidden lg:flex items-center gap-2 pl-2 border-l border-slate-200">
+                <div className="text-right leading-tight">
+                  <span className="block text-xs font-extrabold text-slate-800">
+                    {user.name}
+                  </span>
+                  <span className="block text-[10px] font-semibold text-emerald-700">
+                    {user.role}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  title="Đăng xuất"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:border-orange-300 hover:text-orange-700 hover:bg-orange-50 transition cursor-pointer"
+                >
+                  <Icons.LogOut className="w-3.5 h-3.5" />
+                  Thoát
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Mở menu"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"
+            >
+              {mobileOpen ? <Icons.X className="w-5 h-5" /> : <Icons.Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Drawer */}
@@ -207,6 +231,25 @@ export default function AppLayout({ children }) {
                 )}
               </div>
             ))}
+            {user && (
+              <div className="pt-2 border-t border-slate-200 flex items-center justify-between px-2">
+                <div>
+                  <b className="block text-xs text-slate-800">{user.name}</b>
+                  <small className="text-[11px] text-emerald-700">{user.role}</small>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onLogout?.();
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 text-orange-700 border border-orange-200 text-xs font-bold"
+                >
+                  <Icons.LogOut className="w-3.5 h-3.5" />
+                  Đăng xuất
+                </button>
+              </div>
+            )}
           </div>
         )}
       </header>
