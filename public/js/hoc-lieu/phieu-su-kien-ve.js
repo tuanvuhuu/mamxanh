@@ -12,7 +12,7 @@
           corner: ['tenHinh1', 'tenHinh2'],   // 2 hình nhỏ ở góc trên
           sheets: [ { type: 'dem', id: '…', name: '…', tag: '…', title: '…', sub: '…', guide: '…', steps: [..3 bước..], …dữ liệu riêng… }, … ]
         });
-   3. Thêm <script src="js/phieu-chu-de-dong-vat.js"></script> vào phieu-su-kien.html (sau phieu-su-kien-ve.js).
+   3. Thêm <script src="js/hoc-lieu/phieu-chu-de-dong-vat.js"></script> vào phieu-su-kien.html (sau phieu-su-kien-ve.js).
       Chủ đề có phiếu sẽ tự hết nhãn "Sắp có".
    4. Kiểm tra bằng Playwright: chụp mọi phiếu ở cả hai chế độ (màu và tô), không chữ đè hình, không tràn khung.
 

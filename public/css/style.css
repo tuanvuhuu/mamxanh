@@ -41,7 +41,7 @@ html{overflow-x:clip}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0;overflow-x:clip;
   padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.wrap{max-width:1040px;margin:0 auto}
+.wrap{max-width:min(1380px,94vw);margin:0 auto}
 [id],.q,.result,.tpl-out{scroll-margin-top:calc(var(--nav-h) + 16px)}
 h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2;font-weight:800;letter-spacing:-.015em}
 h1{font-size:clamp(1.9rem,4.2vw,2.7rem);letter-spacing:-.01em}
@@ -1807,8 +1807,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
 @media (max-width:600px){.z-btn.z-fs{margin-left:0;flex:1 1 100%}}
 
 /* === UI/UX Pro Max Unified Component System: Đồng bộ 100% thiết kế, layout, nút bấm, tab & thẻ trên mọi trang === */
-.hero,.hero.simple,.hero2{padding-block:36px 40px}
+.hero,.hero.simple,.hero2{padding-block:32px 36px}
 .hero::before,.hero.simple::before,.hero2::before{background:linear-gradient(180deg,#F4FBF6 0%,#FFFFFF 100%)}
+.mx-folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+.mx-folder-sec{margin-top:26px}
+.mx-folder-hd{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.mx-folder-hd span{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mint-ink);background:var(--mint-soft);padding:4px 12px;border-radius:999px}
+.mx-folder-hd h3{font-size:1.15rem;color:var(--ink);margin:0}
 .card,.tool,.tool-card,.mx-tool,.mx-cls,.vh-card,.vh-role,.app,.path,.pillar,.pay-card,.pz-it{
   background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm)
 }
