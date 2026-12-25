@@ -1,0 +1,228 @@
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import * as Icons from 'lucide-react';
+import { NAV_MENU } from '../../data/menu';
+
+function DynIcon({ name, className = 'w-4 h-4' }) {
+  const Comp = Icons[name] || Icons.FileText;
+  return <Comp className={className} />;
+}
+
+export default function AppLayout({ children }) {
+  const { pathname } = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+
+  const isActiveGroup = (item) => {
+    if (item.to === pathname) return true;
+    if (item.sub) return item.sub.some((s) => s.to && s.to === pathname);
+    return false;
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+      <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-2.5 shrink-0">
+            <img
+              src="/logo/logo.png"
+              alt="Mầm Xanh Preschool"
+              className="h-11 w-11 rounded-xl object-contain"
+            />
+            <div className="leading-tight">
+              <span className="font-display text-lg font-extrabold text-slate-900 block">
+                Mầm Xanh
+              </span>
+              <span className="text-[11px] font-semibold text-emerald-700 hidden sm:block">
+                Preschool · Lạc Đạo
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Menu + Submenu */}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
+            {NAV_MENU.map((item) => {
+              const active = isActiveGroup(item);
+              if (!item.sub) {
+                return (
+                  <Link
+                    key={item.id}
+                    to={item.to}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold transition ${
+                      active
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-700 border border-transparent'
+                    }`}
+                  >
+                    <DynIcon name={item.icon} className="w-4 h-4" />
+                    {item.label}
+                  </Link>
+                );
+              }
+
+              const isOpen = openMenu === item.id;
+              return (
+                <div
+                  key={item.id}
+                  className="relative"
+                  onMouseEnter={() => setOpenMenu(item.id)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenMenu(isOpen ? null : item.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold transition cursor-pointer ${
+                      active
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-700 border border-transparent'
+                    }`}
+                  >
+                    <DynIcon name={item.icon} className="w-4 h-4" />
+                    {item.label}
+                    <Icons.ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div
+                      className={`absolute top-full pt-2 z-50 ${
+                        item.wide ? 'right-0 w-[560px]' : 'left-0 w-[330px]'
+                      }`}
+                    >
+                      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
+                        <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 px-2">
+                          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                            {item.label}
+                          </span>
+                          <Link
+                            to={item.to}
+                            onClick={() => setOpenMenu(null)}
+                            className="text-xs font-bold text-orange-600 hover:underline"
+                          >
+                            Xem tất cả →
+                          </Link>
+                        </div>
+                        <div
+                          className={`grid gap-1 max-h-[65vh] overflow-y-auto ${
+                            item.wide ? 'grid-cols-2' : 'grid-cols-1'
+                          }`}
+                        >
+                          {item.sub.map((s) => {
+                            const content = (
+                              <>
+                                <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center shrink-0">
+                                  <DynIcon name={s.icon} className="w-4 h-4" />
+                                </span>
+                                <span className="min-w-0">
+                                  <b className="block text-sm font-bold text-slate-900 truncate">
+                                    {s.label}
+                                  </b>
+                                  <small className="block text-xs text-slate-500 truncate">
+                                    {s.desc}
+                                  </small>
+                                </span>
+                              </>
+                            );
+                            if (s.to) {
+                              return (
+                                <Link
+                                  key={s.label}
+                                  to={s.to}
+                                  onClick={() => setOpenMenu(null)}
+                                  className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50/70 transition"
+                                >
+                                  {content}
+                                </Link>
+                              );
+                            }
+                            return (
+                              <a
+                                key={s.label}
+                                href={s.href}
+                                onClick={() => setOpenMenu(null)}
+                                className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50/70 transition"
+                              >
+                                {content}
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Mở menu"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"
+          >
+            {mobileOpen ? <Icons.X className="w-5 h-5" /> : <Icons.Menu className="w-5 h-5" />}
+          </button>
+        </div>
+
+        {/* Mobile Drawer */}
+        {mobileOpen && (
+          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 max-h-[80vh] overflow-y-auto">
+            {NAV_MENU.map((item) => (
+              <div key={item.id} className="rounded-xl border border-slate-100 bg-slate-50/50 p-2">
+                <Link
+                  to={item.to}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 px-2 py-1.5 font-bold text-slate-900 text-sm"
+                >
+                  <DynIcon name={item.icon} className="w-4 h-4 text-emerald-700" />
+                  {item.label}
+                </Link>
+                {item.sub && (
+                  <div className="mt-1 grid grid-cols-1 sm:grid-cols-2 gap-1 pl-6">
+                    {item.sub.map((s) =>
+                      s.to ? (
+                        <Link
+                          key={s.label}
+                          to={s.to}
+                          onClick={() => setMobileOpen(false)}
+                          className="text-xs font-semibold text-slate-600 hover:text-emerald-700 py-1.5"
+                        >
+                          • {s.label}
+                        </Link>
+                      ) : (
+                        <a
+                          key={s.label}
+                          href={s.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="text-xs font-semibold text-slate-600 hover:text-emerald-700 py-1.5"
+                        >
+                          • {s.label}
+                        </a>
+                      )
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <main className="flex-1 mx-auto w-full max-w-[1380px] px-4 sm:px-6 py-6 sm:py-8">
+        {children}
+      </main>
+
+      <footer className="no-print border-t border-slate-200 bg-slate-50/60 py-6 mt-10">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <span>
+            <b className="text-slate-700">Mầm Xanh Preschool</b> · Lạc Đạo – Hưng Yên · Nơi ươm mầm nhân cách và tài năng
+          </span>
+          <span>Hệ thống điều hành &amp; học liệu nội bộ</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
