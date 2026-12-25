@@ -9,8 +9,15 @@ import {
   Utensils,
   LayoutGrid,
   ArrowRight,
+  Droplets,
+  Sprout,
+  Cloud,
+  Waves,
+  Mountain,
 } from 'lucide-react';
 import { MAM_XANH_CLASSES } from '../../data/classes';
+
+const STAGE_ICONS = [Droplets, Sprout, Cloud, Waves, Mountain];
 
 const QUICK_TOOLS = [
   {
@@ -141,34 +148,145 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5 Nhóm lớp */}
+      {/* 5 Nhóm lớp - Timeline uốn lượn */}
       <section>
         <p className="text-xs font-extrabold uppercase tracking-widest text-orange-600">
           Hệ thống lớp học Mầm Xanh Preschool
         </p>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-          Chọn nhóm lớp để xem kế hoạch &amp; giáo án
+          Lộ trình 5 nhóm lớp · Chọn để xem kế hoạch &amp; giáo án
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-4">
-          {MAM_XANH_CLASSES.map((c) => (
-            <Link
-              key={c.id}
-              to={`/ke-hoach-tuan?age=${c.id}`}
-              className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-emerald-500 hover:shadow-md transition flex flex-col gap-2"
-            >
-              <span
-                className={`self-start text-xs font-extrabold px-3 py-1 rounded-full ${
-                  c.tone === 'warm'
-                    ? 'bg-orange-50 text-orange-700 border border-orange-200'
-                    : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                }`}
-              >
-                {c.age}
-              </span>
-              <h3 className="text-lg font-extrabold text-slate-900 mt-1">{c.name}</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">{c.desc}</p>
-            </Link>
-          ))}
+
+        {/* Desktop: Timeline uốn lượn ngang */}
+        <div className="hidden lg:block relative mt-6 pt-2">
+          {/* Đường sóng uốn lượn SVG nối 5 mốc */}
+          <svg
+            viewBox="0 0 1000 120"
+            preserveAspectRatio="none"
+            className="w-full h-24 pointer-events-none select-none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="mx-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#EA580C" />
+                <stop offset="45%" stopColor="#16A34A" />
+                <stop offset="100%" stopColor="#15803D" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 100,82 C 200,82 200,30 300,30 C 400,30 400,82 500,82 C 600,82 600,30 700,30 C 800,30 800,82 900,82"
+              fill="none"
+              stroke="url(#mx-wave-grad)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeDasharray="10 8"
+              opacity="0.45"
+            />
+            <path
+              d="M 100,82 C 200,82 200,30 300,30 C 400,30 400,82 500,82 C 600,82 600,30 700,30 C 800,30 800,82 900,82"
+              fill="none"
+              stroke="url(#mx-wave-grad)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          <div className="grid grid-cols-5 gap-4 -mt-20 relative z-10">
+            {MAM_XANH_CLASSES.map((c, idx) => {
+              const Icon = STAGE_ICONS[idx] || Sprout;
+              const isLow = idx % 2 === 0;
+              return (
+                <div
+                  key={c.id}
+                  className={`flex flex-col items-center ${isLow ? 'mt-12' : 'mt-0'}`}
+                >
+                  {/* Điểm mốc tròn trên đường uốn lượn */}
+                  <div
+                    className={`w-12 h-12 rounded-full border-4 border-white shadow-md flex items-center justify-center relative ${
+                      c.tone === 'warm'
+                        ? 'bg-orange-600 text-white'
+                        : 'bg-emerald-700 text-white'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                    <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-white border border-slate-200 text-[10px] font-mono font-extrabold text-slate-700 flex items-center justify-center shadow-xs">
+                      {idx + 1}
+                    </span>
+                  </div>
+                  <div
+                    className={`w-0.5 h-4 ${
+                      c.tone === 'warm' ? 'bg-orange-300' : 'bg-emerald-300'
+                    }`}
+                  />
+                  <Link
+                    to={`/ke-hoach-tuan?age=${c.id}`}
+                    className="w-full flex-1 rounded-2xl border border-slate-200 bg-white p-4 hover:border-emerald-500 hover:shadow-md hover:-translate-y-1 transition-all flex flex-col gap-2"
+                  >
+                    <span
+                      className={`self-start text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
+                        c.tone === 'warm'
+                          ? 'bg-orange-50 text-orange-700 border border-orange-200'
+                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      }`}
+                    >
+                      {c.age}
+                    </span>
+                    <h3 className="text-base font-extrabold text-slate-900">{c.name}</h3>
+                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed flex-1">
+                      {c.desc}
+                    </p>
+                    <span className="text-xs font-bold text-emerald-700 pt-1">
+                      Xem kế hoạch →
+                    </span>
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Mobile & Tablet: Timeline dọc */}
+        <div className="lg:hidden relative mt-5 pl-6 space-y-4">
+          <div
+            aria-hidden="true"
+            className="absolute left-[19px] top-4 bottom-4 w-1 rounded-full bg-gradient-to-b from-orange-500 via-emerald-500 to-emerald-700"
+          />
+          {MAM_XANH_CLASSES.map((c, idx) => {
+            const Icon = STAGE_ICONS[idx] || Sprout;
+            return (
+              <div key={c.id} className="relative pl-5">
+                <span
+                  className={`absolute -left-6 top-4 w-10 h-10 rounded-full border-4 border-white shadow-sm flex items-center justify-center ${
+                    c.tone === 'warm'
+                      ? 'bg-orange-600 text-white'
+                      : 'bg-emerald-700 text-white'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                </span>
+                <Link
+                  to={`/ke-hoach-tuan?age=${c.id}`}
+                  className="block rounded-2xl border border-slate-200 bg-white p-4 hover:border-emerald-500 hover:shadow-sm transition"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-base font-extrabold text-slate-900">
+                      {idx + 1}. {c.name}
+                    </h3>
+                    <span
+                      className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
+                        c.tone === 'warm'
+                          ? 'bg-orange-50 text-orange-700 border border-orange-200'
+                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      }`}
+                    >
+                      {c.age}
+                    </span>
+                  </div>
+                  <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">{c.desc}</p>
+                </Link>
+              </div>
+            );
+          })}
         </div>
       </section>
 
