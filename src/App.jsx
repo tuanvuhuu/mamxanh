@@ -14,6 +14,7 @@ import BangLuongPage from './features/quan-ly/BangLuongPage';
 import HocPhiPage from './features/quan-ly/HocPhiPage';
 import HoaVonPage from './features/quan-ly/HoaVonPage';
 import KhoCongCuPage from './features/kho-cong-cu/KhoCongCuPage';
+import LegacyToolPage from './features/common/LegacyToolPage';
 
 export default function App() {
   const [user, setUser] = useState(() => getStoredSession());
@@ -61,6 +62,7 @@ export default function App() {
           <Route path="/hoc-phi" element={<HocPhiPage />} />
           <Route path="/hoa-von" element={<HoaVonPage />} />
           <Route path="/kho-cong-cu" element={<KhoCongCuPage />} />
+          <Route path="/cong-cu/:slug" element={<LegacyToolPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </AppLayout>

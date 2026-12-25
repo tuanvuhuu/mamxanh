@@ -87,7 +87,7 @@ const QUICK_TOOLS = [
     blob: 'bg-orange-200/30',
   },
   {
-    href: '/thuc-don.html',
+    to: '/cong-cu/thuc-don',
     cat: 'Bán trú',
     group: 'care',
     title: 'Thực đơn tuần & Dự giờ',

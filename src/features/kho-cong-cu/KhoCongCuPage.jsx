@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import * as Icons from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { NAV_MENU } from '../../data/menu';
@@ -37,9 +38,9 @@ export default function KhoCongCuPage() {
           const Icon = Icons[item.icon] || Icons.FileText;
           const theme = CARD_THEMES[idx % CARD_THEMES.length];
           return (
-            <a
+            <Link
               key={item.label}
-              href={item.href}
+              to={item.to}
               className={`group relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-1.5 ${theme.bg}`}
             >
               <span
@@ -60,7 +61,7 @@ export default function KhoCongCuPage() {
               <span className="relative self-start inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-bold text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white group-hover:border-emerald-700 transition">
                 Mở công cụ →
               </span>
-            </a>
+            </Link>
           );
         })}
       </div>
