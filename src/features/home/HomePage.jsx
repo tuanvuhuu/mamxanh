@@ -164,16 +164,16 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+        <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
           {[
-            ['5 nhóm lớp', 'Dew · Leaf · Cloud · River · Mountain'],
-            ['9 tháng học', 'Tháng 9 – Tháng 5 (35 tuần)'],
-            ['5 vị trí', 'Quy trình & lịch ngày chuẩn hoá'],
-            ['100% nội bộ', 'Mở sẵn toàn bộ, tự lưu trên máy'],
-          ].map(([big, sub]) => (
-            <div key={big} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <b className="font-display text-2xl font-extrabold text-emerald-700 block">{big}</b>
-              <span className="text-xs sm:text-sm font-semibold text-slate-500 mt-1 block">{sub}</span>
+            ['5 nhóm lớp', 'Dew · Leaf · Cloud · River · Mountain', 'from-emerald-50/70 via-white to-teal-50/40 border-emerald-100'],
+            ['9 tháng học', 'Tháng 9 – Tháng 5 (35 tuần)', 'from-orange-50/70 via-white to-amber-50/40 border-orange-100'],
+            ['5 vị trí', 'Quy trình & lịch ngày chuẩn hoá', 'from-teal-50/70 via-white to-emerald-50/40 border-teal-100'],
+            ['100% nội bộ', 'Mở sẵn toàn bộ, tự lưu trên máy', 'from-amber-50/70 via-white to-orange-50/40 border-orange-100'],
+          ].map(([big, sub, tone]) => (
+            <div key={big} className={`rounded-3xl border bg-gradient-to-br p-5 shadow-xs ${tone}`}>
+              <b className="font-display text-2xl font-extrabold text-emerald-800 block">{big}</b>
+              <span className="text-xs sm:text-sm font-semibold text-slate-600 mt-1 block">{sub}</span>
             </div>
           ))}
         </div>
@@ -247,7 +247,11 @@ export default function HomePage() {
                   />
                   <Link
                     to={`/ke-hoach-tuan?age=${c.id}`}
-                    className="w-full flex-1 rounded-2xl border border-slate-200 bg-white p-4 hover:border-emerald-500 hover:shadow-md hover:-translate-y-1 transition-all flex flex-col gap-2"
+                    className={`w-full flex-1 rounded-3xl border bg-gradient-to-br p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 ${
+                      c.tone === 'warm'
+                        ? 'from-orange-50/70 via-white to-amber-50/40 border-orange-100 hover:border-orange-300'
+                        : 'from-emerald-50/70 via-white to-teal-50/40 border-emerald-100 hover:border-emerald-300'
+                    }`}
                   >
                     <span
                       className={`self-start text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${

@@ -155,11 +155,18 @@ export default function KeHoachNamPage() {
           {/* Mục tiêu 5 lĩnh vực */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {(ageData.mt || []).map((items, idx) => (
-              <div key={idx} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">
+              <div
+                key={idx}
+                className={`rounded-3xl border bg-gradient-to-br p-5 shadow-xs ${
+                  idx % 2 === 0
+                    ? 'from-emerald-50/70 via-white to-teal-50/30 border-emerald-100'
+                    : 'from-orange-50/70 via-white to-amber-50/30 border-orange-100'
+                }`}
+              >
+                <p className="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/90 border border-slate-200/70 text-emerald-800 mb-3">
                   {DOMAINS[idx] || `Lĩnh vực ${idx + 1}`}
                 </p>
-                <ul className="list-disc pl-4 space-y-1 text-sm text-slate-700">
+                <ul className="list-disc pl-4 space-y-1.5 text-sm text-slate-600">
                   {items.map((it, j) => (
                     <li key={j}>{it}</li>
                   ))}
@@ -169,7 +176,7 @@ export default function KeHoachNamPage() {
           </div>
 
           {/* Bảng kế hoạch 9 tháng */}
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-x-auto">
+          <div className="rounded-3xl border border-emerald-100 bg-white shadow-xs overflow-x-auto">
             <table className="w-full text-sm border-collapse min-w-[700px]">
               <thead>
                 <tr className="bg-emerald-50 text-emerald-900 border-b border-emerald-100">

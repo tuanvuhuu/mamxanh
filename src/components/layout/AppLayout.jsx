@@ -68,10 +68,10 @@ export default function AppLayout({ children, user, onLogout }) {
                   <Link
                     key={item.id}
                     to={item.to}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold transition ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold transition ${
                       active
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-700 border border-transparent'
+                        ? 'bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-800 border border-emerald-200 shadow-xs'
+                        : 'text-slate-700 hover:bg-emerald-50/50 hover:text-emerald-700 border border-transparent'
                     }`}
                   >
                     <DynIcon name={item.icon} className="w-4 h-4" />
@@ -91,10 +91,10 @@ export default function AppLayout({ children, user, onLogout }) {
                   <button
                     type="button"
                     onClick={() => setOpenMenu(isOpen ? null : item.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold transition cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold transition cursor-pointer ${
                       active
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-700 border border-transparent'
+                        ? 'bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-800 border border-emerald-200 shadow-xs'
+                        : 'text-slate-700 hover:bg-emerald-50/50 hover:text-emerald-700 border border-transparent'
                     }`}
                   >
                     <DynIcon name={item.icon} className="w-4 h-4" />
@@ -107,31 +107,31 @@ export default function AppLayout({ children, user, onLogout }) {
                   {isOpen && (
                     <div
                       className={`absolute top-full pt-2 z-50 ${
-                        item.wide ? 'right-0 w-[560px]' : 'left-0 w-[330px]'
+                        item.wide ? 'right-0 w-[560px]' : 'left-0 w-[340px]'
                       }`}
                     >
-                      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
-                        <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 px-2">
-                          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                      <div className="rounded-3xl border border-emerald-100 bg-white/95 backdrop-blur p-3.5 shadow-xl">
+                        <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 px-2">
+                          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
                             {item.label}
                           </span>
                           <Link
                             to={item.to}
                             onClick={() => setOpenMenu(null)}
-                            className="text-xs font-bold text-orange-600 hover:underline"
+                            className="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 transition"
                           >
                             Xem tất cả →
                           </Link>
                         </div>
                         <div
-                          className={`grid gap-1 max-h-[65vh] overflow-y-auto ${
+                          className={`grid gap-1.5 max-h-[65vh] overflow-y-auto ${
                             item.wide ? 'grid-cols-2' : 'grid-cols-1'
                           }`}
                         >
                           {item.sub.map((s) => {
                             const content = (
                               <>
-                                <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center shrink-0">
+                                <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-700 border border-emerald-100 flex items-center justify-center shrink-0">
                                   <DynIcon name={s.icon} className="w-4 h-4" />
                                 </span>
                                 <span className="min-w-0">
@@ -150,7 +150,7 @@ export default function AppLayout({ children, user, onLogout }) {
                                   key={s.label}
                                   to={s.to}
                                   onClick={() => setOpenMenu(null)}
-                                  className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50/70 transition"
+                                  className="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-gradient-to-r hover:from-emerald-50/80 hover:to-orange-50/40 transition"
                                 >
                                   {content}
                                 </Link>
@@ -161,7 +161,7 @@ export default function AppLayout({ children, user, onLogout }) {
                                 key={s.label}
                                 href={s.href}
                                 onClick={() => setOpenMenu(null)}
-                                className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50/70 transition"
+                                className="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-gradient-to-r hover:from-emerald-50/80 hover:to-orange-50/40 transition"
                               >
                                 {content}
                               </a>
