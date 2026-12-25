@@ -1830,3 +1830,29 @@ img,svg,canvas,video{max-width:100%;height:auto}
   background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 2px 8px rgba(21,128,61,.2)
 }
 .mau-pick button[aria-pressed="true"] small,.kh-tabs a[aria-current] small{color:rgba(255,255,255,.92)}
+
+/* === Card styles dùng chung cho Trang chủ, Quản lý & Kho công cụ === */
+.mx-classes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+.mx-cls{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-decoration:none !important;color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-sm);transition:transform 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+.mx-cls:hover{transform:translateY(-2px);border-color:var(--mint);box-shadow:var(--shadow-md)}
+.mx-cls .tag-age{align-self:flex-start;font-size:.76rem;font-weight:800;color:var(--mint-ink);background:var(--mint-soft);padding:3px 10px;border-radius:999px}
+.mx-cls.warm .tag-age{color:var(--orange-deep);background:var(--orange-soft)}
+.mx-cls h3{font-size:1.15rem;color:var(--ink);margin:2px 0 0}
+.mx-cls p{font-size:.86rem;color:var(--muted);line-height:1.45}
+
+.mx-tools,.mx-folder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.mx-tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none !important;color:var(--ink);display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);transition:transform 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+.mx-tool:hover{transform:translateY(-2px);border-color:var(--mint);box-shadow:var(--shadow-md)}
+.mx-tool .eyebrow{color:var(--mint-ink);font-size:.74rem}
+.mx-tool h3{font-size:1.12rem;color:var(--ink);margin:0}
+.mx-tool p{font-size:.9rem;color:var(--muted);line-height:1.5;flex:1}
+.mx-tool .go{font-weight:700;font-size:.88rem;color:var(--orange)}
+
+.mx-hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mx-stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
+.mx-stat b{display:block;font-family:var(--display);font-size:1.65rem;color:var(--mint-ink);line-height:1.1}
+.mx-stat span{font-size:.86rem;color:var(--muted);font-weight:600}
+
+@media (max-width:1024px){.mx-classes{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.mx-tools,.mx-folder-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.mx-classes,.mx-tools,.mx-folder-grid,.mx-hero-stats{grid-template-columns:1fr}}
