@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import * as Icons from 'lucide-react';
 import { NAV_MENU } from '../../data/menu';
@@ -46,7 +46,39 @@ export default function AppLayout({ children, user, onLogout }) {
   });
   const [playerState, setPlayerState] = useState(() => getNoelPlayerState());
   const [musicMenuOpen, setMusicMenuOpen] = useState(false);
+  const headerRef = useRef(null);
   const trackTitle = playerState.track?.title || '';
+
+  useEffect(() => {
+    setOpenMenu(null);
+    setThemeMenuOpen(false);
+    setMusicMenuOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setOpenMenu(null);
+        setThemeMenuOpen(false);
+        setMusicMenuOpen(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+        setThemeMenuOpen(false);
+        setMusicMenuOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -101,7 +133,7 @@ export default function AppLayout({ children, user, onLogout }) {
     theme === 'noel'
       ? { label: 'Noel', Icon: Icons.Snowflake, cls: 'bg-emerald-50 border-emerald-200 text-emerald-700' }
       : theme === 'lunar'
-      ? { label: 'Lunar New Year', Icon: Icons.Flower2, cls: 'bg-rose-50 border-rose-200 text-rose-700' }
+      ? { label: 'Lunar', Icon: Icons.Flower2, cls: 'bg-rose-50 border-rose-200 text-rose-700' }
       : theme === 'nature'
       ? { label: 'Nature', Icon: Icons.Leaf, cls: 'bg-lime-50 border-lime-200 text-emerald-800' }
       : { label: 'Theme', Icon: Icons.Sparkles, cls: 'bg-white border-slate-200 text-slate-500' };
@@ -118,26 +150,29 @@ export default function AppLayout({ children, user, onLogout }) {
       <PageWatermark />
       <NoelEffects theme={theme} musicOn={musicOn} trackTitle={trackTitle} />
       <SproutCornerBadge />
-      <header className="no-print sticky top-0 z-40 border-b border-emerald-100/80 bg-gradient-to-r from-emerald-50/70 via-white/75 to-orange-50/70 backdrop-blur-md shadow-xs">
-        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
+      <header
+        ref={headerRef}
+        className="no-print sticky top-0 z-40 w-full border-b border-emerald-100/80 bg-gradient-to-r from-emerald-50/70 via-white/75 to-orange-50/70 backdrop-blur-md shadow-xs"
+      >
+        <div className="mx-auto max-w-[1380px] px-3 sm:px-5 h-16 flex items-center justify-between gap-2 xl:gap-4">
+          <Link to="/" className="flex items-center gap-2 shrink-0">
             <img
               src="/logo/logo.png"
               alt="Mầm Xanh Preschool"
-              className="h-11 w-11 rounded-xl object-contain"
+              className="h-10 w-10 xl:h-11 xl:w-11 rounded-xl object-contain"
             />
             <div className="leading-tight">
-              <span className="font-display text-lg font-extrabold text-slate-900 block">
+              <span className="font-display text-base xl:text-lg font-extrabold text-slate-900 block whitespace-nowrap">
                 Mầm Xanh
               </span>
-              <span className="text-[11px] font-semibold text-emerald-700 hidden sm:block">
+              <span className="text-[11px] font-semibold text-emerald-700 hidden xl:block whitespace-nowrap">
                 {t.brandSub}
               </span>
             </div>
           </Link>
 
           {/* Desktop Menu + Submenu */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0" aria-label="Điều hướng chính">
             {NAV_MENU.map((item) => {
               const active = isActiveGroup(item);
               if (!item.sub) {
@@ -145,13 +180,13 @@ export default function AppLayout({ children, user, onLogout }) {
                   <Link
                     key={item.id}
                     to={item.to}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold transition ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-bold whitespace-nowrap shrink-0 transition ${
                       active
                         ? 'bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-800 border border-emerald-200 shadow-xs'
                         : 'text-slate-700 hover:bg-emerald-50/50 hover:text-emerald-700 border border-transparent'
                     }`}
                   >
-                    <DynIcon name={item.icon} className="w-4 h-4" />
+                    <DynIcon name={item.icon} className="w-4 h-4 shrink-0" />
                     {t.nav[item.id] || item.label}
                   </Link>
                 );
@@ -161,29 +196,37 @@ export default function AppLayout({ children, user, onLogout }) {
               return (
                 <div
                   key={item.id}
-                  className="relative"
-                  onMouseEnter={() => setOpenMenu(item.id)}
+                  className="relative shrink-0"
+                  onMouseEnter={() => {
+                    setOpenMenu(item.id);
+                    setThemeMenuOpen(false);
+                    setMusicMenuOpen(false);
+                  }}
                   onMouseLeave={() => setOpenMenu(null)}
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenMenu(isOpen ? null : item.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold transition cursor-pointer ${
+                    onClick={() => {
+                      setOpenMenu(isOpen ? null : item.id);
+                      setThemeMenuOpen(false);
+                      setMusicMenuOpen(false);
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
                       active
                         ? 'bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-800 border border-emerald-200 shadow-xs'
                         : 'text-slate-700 hover:bg-emerald-50/50 hover:text-emerald-700 border border-transparent'
                     }`}
                   >
-                    <DynIcon name={item.icon} className="w-4 h-4" />
+                    <DynIcon name={item.icon} className="w-4 h-4 shrink-0" />
                     {t.nav[item.id] || item.label}
                     <Icons.ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                      className={`w-3.5 h-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
 
                   {isOpen && (
                     <div
-                      className={`absolute top-full pt-2 z-50 ${
+                      className={`absolute top-full pt-2 z-50 max-w-[calc(100vw-2rem)] ${
                         item.wide ? 'right-0 w-[560px]' : 'left-0 w-[340px]'
                       }`}
                     >
@@ -254,25 +297,29 @@ export default function AppLayout({ children, user, onLogout }) {
           </nav>
 
           {/* Desktop Noel Toggle + User + Logout & Mobile Menu Toggle */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setMusicMenuOpen((v) => !v)}
+                onClick={() => {
+                  setMusicMenuOpen((v) => !v);
+                  setThemeMenuOpen(false);
+                  setOpenMenu(null);
+                }}
                 title="Mở danh sách nhạc Noel & không lời"
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   musicOn
                     ? 'bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100'
                     : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
                 }`}
               >
                 {musicOn ? (
-                  <Icons.Volume2 className="w-3.5 h-3.5" />
+                  <Icons.Volume2 className="w-3.5 h-3.5 shrink-0" />
                 ) : (
-                  <Icons.Music className="w-3.5 h-3.5" />
+                  <Icons.Music className="w-3.5 h-3.5 shrink-0" />
                 )}
-                <span className="hidden sm:inline">{t.music}</span>
-                <Icons.ChevronDown className="w-3 h-3 opacity-70" />
+                <span className="hidden xl:inline">{t.music}</span>
+                <Icons.ChevronDown className="w-3 h-3 opacity-70 shrink-0" />
               </button>
 
               <MusicPlayerPopover
@@ -291,19 +338,23 @@ export default function AppLayout({ children, user, onLogout }) {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setThemeMenuOpen((v) => !v)}
+                onClick={() => {
+                  setThemeMenuOpen((v) => !v);
+                  setMusicMenuOpen(false);
+                  setOpenMenu(null);
+                }}
                 title="Chọn giao diện hiệu ứng (Noel, Lunar New Year, Nature)"
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold transition cursor-pointer ${themeMeta.cls}`}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap transition cursor-pointer ${themeMeta.cls}`}
               >
-                <ThemeIcon className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">{themeMeta.label}</span>
-                <Icons.ChevronDown className="w-3 h-3 opacity-70" />
+                <ThemeIcon className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden xl:inline">{themeMeta.label}</span>
+                <Icons.ChevronDown className="w-3 h-3 opacity-70 shrink-0" />
               </button>
 
               {themeMenuOpen && (
                 <div className="absolute right-0 top-full mt-2 z-50 w-52 rounded-3xl border border-emerald-100 bg-white/95 backdrop-blur p-2 shadow-xl space-y-1">
                   <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2.5 py-1">
-                    Chọn hiệu ứng nền
+                    {lang === 'en' ? 'Background theme' : 'Chọn hiệu ứng nền'}
                   </div>
                   {[
                     { id: 'noel', label: 'Noel (Christmas)', Icon: Icons.Snowflake, color: 'text-sky-600' },
@@ -343,19 +394,19 @@ export default function AppLayout({ children, user, onLogout }) {
               type="button"
               onClick={toggleLang}
               title={lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-emerald-200 bg-white hover:bg-emerald-50 text-xs font-extrabold text-emerald-800 transition cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-emerald-200 bg-white hover:bg-emerald-50 text-xs font-extrabold text-emerald-800 whitespace-nowrap transition cursor-pointer"
             >
-              <Icons.Languages className="w-3.5 h-3.5 text-orange-600" />
+              <Icons.Languages className="w-3.5 h-3.5 text-orange-600 shrink-0" />
               <span>{lang.toUpperCase()}</span>
             </button>
 
             {user && (
               <div className="hidden lg:flex items-center gap-2 pl-2 border-l border-slate-200">
-                <div className="text-right leading-tight">
-                  <span className="block text-xs font-extrabold text-slate-800">
+                <div className="hidden xl:block text-right leading-tight max-w-[125px]">
+                  <span className="block text-xs font-extrabold text-slate-800 truncate">
                     {user.name}
                   </span>
-                  <span className="block text-[10px] font-semibold text-emerald-700">
+                  <span className="block text-[10px] font-semibold text-emerald-700 truncate">
                     {user.role}
                   </span>
                 </div>
@@ -363,10 +414,10 @@ export default function AppLayout({ children, user, onLogout }) {
                   type="button"
                   onClick={onLogout}
                   title={t.signOut}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:border-orange-300 hover:text-orange-700 hover:bg-orange-50 transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:border-orange-300 hover:text-orange-700 hover:bg-orange-50 whitespace-nowrap transition cursor-pointer"
                 >
-                  <Icons.LogOut className="w-3.5 h-3.5" />
-                  {t.logout}
+                  <Icons.LogOut className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t.logout}</span>
                 </button>
               </div>
             )}
