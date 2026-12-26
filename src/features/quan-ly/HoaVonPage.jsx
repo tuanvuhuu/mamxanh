@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import PageHeader from '../../components/layout/PageHeader';
+import MoneyInput from '../../components/common/MoneyInput';
 import { useLang } from '../../data/i18n';
 
 const fmt = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
@@ -28,11 +29,9 @@ export default function HoaVonPage() {
               <span>{lang === 'en' ? 'Total fixed monthly cost (rent, base salaries...)' : 'Tổng chi phí cố định / tháng (thuê nhà, lương cứng...)'}</span>
               <span className="font-mono text-xs text-emerald-700">{fmt(fixedCost)}</span>
             </span>
-            <input
-              type="number"
-              step={1000000}
+            <MoneyInput
               value={fixedCost}
-              onChange={(e) => setFixedCost(Number(e.target.value) || 0)}
+              onChange={setFixedCost}
               className="mt-1.5 w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:outline-none font-mono"
             />
           </label>
@@ -41,11 +40,9 @@ export default function HoaVonPage() {
               <span>{lang === 'en' ? 'Average tuition + meal fee / child / month' : 'Học phí + tiền ăn thu trung bình / bé / tháng'}</span>
               <span className="font-mono text-xs text-emerald-700">{fmt(tuition)}</span>
             </span>
-            <input
-              type="number"
-              step={100000}
+            <MoneyInput
               value={tuition}
-              onChange={(e) => setTuition(Number(e.target.value) || 0)}
+              onChange={setTuition}
               className="mt-1.5 w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:outline-none font-mono"
             />
           </label>
@@ -54,11 +51,9 @@ export default function HoaVonPage() {
               <span>{lang === 'en' ? 'Variable cost / child / month (meals, materials...)' : 'Chi phí biến đổi / bé / tháng (tiền ăn, học liệu...)'}</span>
               <span className="font-mono text-xs text-emerald-700">{fmt(varCost)}</span>
             </span>
-            <input
-              type="number"
-              step={100000}
+            <MoneyInput
               value={varCost}
-              onChange={(e) => setVarCost(Number(e.target.value) || 0)}
+              onChange={setVarCost}
               className="mt-1.5 w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:outline-none font-mono"
             />
           </label>

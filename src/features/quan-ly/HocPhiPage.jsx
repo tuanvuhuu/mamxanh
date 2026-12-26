@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, FileDown, Sparkles, Printer, Check, Trash2 } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
+import MoneyInput from '../../components/common/MoneyInput';
 import { useLang } from '../../data/i18n';
 
 const KEY = 'rmonos-tuition-v1';
@@ -223,21 +224,19 @@ export default function HocPhiPage() {
                   </td>
                   {['hocPhi', 'tienAn', 'giamTru'].map((k) => (
                     <td key={k} className="py-2 px-2 text-right">
-                      <input
-                        type="number"
+                      <MoneyInput
                         value={r[k]}
-                        onChange={(e) => updateRow(r.id, k, Number(e.target.value) || 0)}
-                        className="w-24 text-right font-mono px-2 py-1 rounded border border-transparent hover:border-slate-200 focus:border-emerald-500 focus:outline-none"
+                        onChange={(val) => updateRow(r.id, k, val)}
+                        className="w-28 text-right font-mono px-2 py-1 rounded border border-transparent hover:border-slate-200 focus:border-emerald-500 focus:outline-none"
                       />
                     </td>
                   ))}
                   <td className="py-2 px-3 text-right font-mono font-bold">{fmt(c.phaiThu)}</td>
                   <td className="py-2 px-2 text-right">
-                    <input
-                      type="number"
+                    <MoneyInput
                       value={r.daNop}
-                      onChange={(e) => updateRow(r.id, 'daNop', Number(e.target.value) || 0)}
-                      className="w-24 text-right font-mono px-2 py-1 rounded border border-transparent hover:border-slate-200 focus:border-emerald-500 focus:outline-none"
+                      onChange={(val) => updateRow(r.id, 'daNop', val)}
+                      className="w-28 text-right font-mono px-2 py-1 rounded border border-transparent hover:border-slate-200 focus:border-emerald-500 focus:outline-none"
                     />
                   </td>
                   <td className={`py-2 px-3 text-right font-mono font-extrabold ${c.conThieu === 0 ? 'text-emerald-700' : 'text-orange-600'}`}>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, FileDown, Sparkles, Printer, Trash2 } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
+import MoneyInput from '../../components/common/MoneyInput';
 import { useLang } from '../../data/i18n';
 
 const KEY = 'rmonos-payroll-v1';
@@ -218,12 +219,20 @@ export default function BangLuongPage() {
                   </td>
                   {['luongCB', 'phuCap', 'cong', 'thuong', 'phat'].map((k) => (
                     <td key={k} className="py-2 px-2 text-right">
-                      <input
-                        type="number"
-                        value={r[k]}
-                        onChange={(e) => updateRow(r.id, k, Number(e.target.value) || 0)}
-                        className={`${k === 'cong' ? 'w-14' : 'w-24'} text-right font-mono px-2 py-1 rounded border border-transparent hover:border-slate-200 focus:border-emerald-500 focus:outline-none`}
-                      />
+                      {k === 'cong' ? (
+                        <input
+                          type="number"
+                          value={r[k]}
+                          onChange={(e) => updateRow(r.id, k, Number(e.target.value) || 0)}
+                          className="w-14 text-right font-mono px-2 py-1 rounded border border-transparent hover:border-slate-200 focus:border-emerald-500 focus:outline-none"
+                        />
+                      ) : (
+                        <MoneyInput
+                          value={r[k]}
+                          onChange={(val) => updateRow(r.id, k, val)}
+                          className="w-28 text-right font-mono px-2 py-1 rounded border border-transparent hover:border-slate-200 focus:border-emerald-500 focus:outline-none"
+                        />
+                      )}
                     </td>
                   ))}
                   <td className="py-2 px-3 text-right font-mono text-slate-500">{fmt(c.bh)}</td>
