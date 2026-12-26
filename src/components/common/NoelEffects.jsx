@@ -6,7 +6,7 @@ const BG_SCENES = [
   '/images/christmas-bg-2.jpg',
   '/images/christmas-bg-3.jpg',
   '/images/christmas-bg-4.jpg',
-  '/images/christmas-tree.jpg',
+  '/images/christmas-bg-5.jpg',
   '/images/christmas-bg-6.jpg',
   '/images/christmas-bg-7.jpg',
   '/images/christmas-bg-8.jpg',
