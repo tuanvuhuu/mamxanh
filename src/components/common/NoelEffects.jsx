@@ -45,9 +45,9 @@ export default function NoelEffects({ enabled = true, musicOn = false, trackTitl
         <img
           src="/images/christmas-bg-hd.jpg"
           alt=""
-          className="mx-bg-pan w-full h-full object-cover opacity-[0.22]"
+          className="mx-bg-pan w-full h-full object-cover opacity-[0.55]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-white/30 to-white/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/25" />
       </div>
 
       {/* Lớp tuyết rơi & dải đèn phía trên */}
