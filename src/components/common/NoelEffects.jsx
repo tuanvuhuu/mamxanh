@@ -1,3 +1,11 @@
+import { useEffect, useState } from 'react';
+
+const BG_SCENES = [
+  '/images/christmas-bg-hd.jpg',
+  '/images/santa-sleigh.jpg',
+  '/images/christmas-bg-2.jpg',
+];
+
 const FLAKES = Array.from({ length: 24 }, (_, i) => ({
   id: i,
   mobile: i % 2 === 0, // 12 bông tuyết nhẹ trên mobile, 24 trên desktop
@@ -27,27 +35,43 @@ const LIGHTS = Array.from({ length: 16 }, (_, i) => ({
 }));
 
 /**
- * Hiệu ứng Giáng sinh (Noel):
- * - Ảnh động GIF Ông già Noel & Tuần lộc làm ảnh nền toàn màn hình dịu nhẹ (z-0)
+ * Theme Giáng sinh (Noel):
+ * - Slideshow ảnh nền HD chuyển cảnh crossfade mượt mỗi 5 giây
  * - Dải đèn 4 màu & tuyết rơi tối ưu GPU 60fps
+ * - Badge trạng thái nhạc Noel
  */
 export default function NoelEffects({ enabled = true, musicOn = false, trackTitle = '' }) {
+  const [sceneIdx, setSceneIdx] = useState(0);
+
+  useEffect(() => {
+    if (!enabled || BG_SCENES.length <= 1) return undefined;
+    const id = window.setInterval(() => {
+      setSceneIdx((prev) => (prev + 1) % BG_SCENES.length);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [enabled]);
+
   if (!enabled) return null;
 
   return (
     <>
-      {/* Ảnh nền động Giáng sinh toàn màn hình (nằm dưới nội dung z-0) */}
+      {/* Slideshow ảnh nền Giáng sinh HD (chuyển mượt 5s/ảnh) */}
       <div
         aria-hidden="true"
         style={{ contain: 'strict' }}
         className="no-print fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
       >
-        <img
-          src="/images/christmas-bg-hd.jpg"
-          alt=""
-          className="mx-bg-pan w-full h-full object-cover opacity-[0.55]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/25" />
+        {BG_SCENES.map((src, idx) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            className={`mx-bg-pan absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
+              idx === sceneIdx ? 'opacity-[0.52]' : 'opacity-0'
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/30" />
       </div>
 
       {/* Lớp tuyết rơi & dải đèn phía trên */}
