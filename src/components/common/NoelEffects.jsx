@@ -28,99 +28,79 @@ const LIGHTS = Array.from({ length: 16 }, (_, i) => ({
 
 /**
  * Hiệu ứng Giáng sinh (Noel):
- * - Tranh màu nước Ông già Noel & Tuần lộc bay nhẹ ngang trời (mix-blend-multiply)
- * - Tranh màu nước Cây thông Noel dịu nhẹ hai góc dưới
- * - Dải đèn 4 màu & tuyết rơi đa lớp tối ưu GPU 60fps
+ * - Ảnh động GIF Ông già Noel & Tuần lộc làm ảnh nền toàn màn hình dịu nhẹ (z-0)
+ * - Dải đèn 4 màu & tuyết rơi tối ưu GPU 60fps
  */
 export default function NoelEffects({ enabled = true, musicOn = false, trackTitle = '' }) {
   if (!enabled) return null;
 
   return (
-    <div
-      aria-hidden="true"
-      style={{ contain: 'strict' }}
-      className="no-print fixed inset-0 z-30 pointer-events-none select-none overflow-hidden"
-    >
-      {/* Nền tuyết phủ chân trang nhẹ nhàng */}
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-emerald-50/50 via-sky-50/20 to-transparent" />
-
-      {/* Cây thông Noel màu nước đung đưa nhẹ + đèn sao lấp lánh hai góc dưới */}
-      <div className="mx-tree-sway absolute -bottom-2 -left-4 w-36 sm:w-52">
-        <img
-          src="/images/christmas-tree.jpg"
-          alt=""
-          className="w-full h-auto object-contain mix-blend-multiply opacity-25"
-        />
-        <span className="mx-twinkle-dot absolute top-3 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-amber-400" />
-        <span className="mx-twinkle-dot absolute top-1/3 left-1/3 w-2 h-2 rounded-full bg-orange-400" style={{ '--tdelay': '0.6s' }} />
-        <span className="mx-twinkle-dot absolute top-1/2 right-1/3 w-2 h-2 rounded-full bg-amber-300" style={{ '--tdelay': '1.2s' }} />
-      </div>
-      <div className="mx-tree-sway hidden md:block absolute -bottom-2 right-10 w-44" style={{ animationDelay: '-3s' }}>
-        <img
-          src="/images/christmas-tree.jpg"
-          alt=""
-          className="w-full h-auto object-contain mix-blend-multiply opacity-20"
-        />
-        <span className="mx-twinkle-dot absolute top-3 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-amber-400" style={{ '--tdelay': '0.4s' }} />
-        <span className="mx-twinkle-dot absolute top-1/2 left-1/3 w-2 h-2 rounded-full bg-orange-400" style={{ '--tdelay': '1.1s' }} />
-      </div>
-
-      {/* Dải đèn Noel 4 màu dịu mắt */}
-      <div className="w-full flex items-center justify-around px-3 pt-0.5">
-        {LIGHTS.map((l) => (
-          <span
-            key={l.id}
-            style={{ '--tdur': l.dur, '--tdelay': l.delay }}
-            className={`mx-twinkle-dot w-2 h-2 rounded-full ${l.color} ${
-              l.mobile ? 'inline-block' : 'hidden md:inline-block'
-            }`}
-          />
-        ))}
-      </div>
-
-      {/* Ảnh động GIF Ông già Noel & Tuần lộc (100 khung hình) bay lướt nhẹ phía trên */}
-      <div className="mx-santa-fly absolute top-[66px] left-0 rounded-2xl border-2 border-white/90 shadow-md overflow-hidden bg-sky-100">
+    <>
+      {/* Ảnh nền động Giáng sinh toàn màn hình (nằm dưới nội dung z-0) */}
+      <div
+        aria-hidden="true"
+        style={{ contain: 'strict' }}
+        className="no-print fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
+      >
         <img
           src="/images/santa-rudolph.gif"
-          alt="Ông già Noel và tuần lộc"
-          className="w-36 sm:w-44 h-auto block"
+          alt=""
+          className="w-full h-full object-cover opacity-[0.16]"
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/35 to-white/65" />
       </div>
 
-      {/* Trang trí góc trái dưới (desktop/tablet) */}
-      <div className="hidden md:flex items-center gap-2 fixed bottom-4 left-4">
-        <div className="flex items-center gap-1.5 rounded-full bg-white/95 border border-emerald-200 px-3 py-1.5 shadow-xs">
-          <span className="text-[11px] font-extrabold text-emerald-800">
-            Merry Christmas
-          </span>
-          {musicOn && (
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-200 max-w-[190px] truncate">
-              ♪ {trackTitle || 'Christmas Music'}
-            </span>
-          )}
+      {/* Lớp tuyết rơi & dải đèn phía trên */}
+      <div
+        aria-hidden="true"
+        style={{ contain: 'strict' }}
+        className="no-print fixed inset-0 z-30 pointer-events-none select-none overflow-hidden"
+      >
+        <div className="w-full flex items-center justify-around px-3 pt-0.5">
+          {LIGHTS.map((l) => (
+            <span
+              key={l.id}
+              style={{ '--tdur': l.dur, '--tdelay': l.delay }}
+              className={`mx-twinkle-dot w-2 h-2 rounded-full ${l.color} ${
+                l.mobile ? 'inline-block' : 'hidden md:inline-block'
+              }`}
+            />
+          ))}
         </div>
-      </div>
 
-      {/* Tuyết rơi & sao vàng tối ưu GPU */}
-      {FLAKES.map((f) => (
-        <span
-          key={f.id}
-          style={{
-            left: f.left,
-            top: '-5vh',
-            fontSize: `${f.size}px`,
-            opacity: f.opacity,
-            '--dur': f.dur,
-            '--delay': f.delay,
-            '--sway': f.sway,
-          }}
-          className={`mx-snowflake absolute ${f.color} ${
-            f.mobile ? 'inline-block' : 'hidden md:inline-block'
-          }`}
-        >
-          {f.glyph}
-        </span>
-      ))}
-    </div>
+        <div className="hidden md:flex items-center gap-2 fixed bottom-4 left-4">
+          <div className="flex items-center gap-1.5 rounded-full bg-white/95 border border-emerald-200 px-3 py-1.5 shadow-xs">
+            <span className="text-[11px] font-extrabold text-emerald-800">
+              Merry Christmas
+            </span>
+            {musicOn && (
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-200 max-w-[190px] truncate">
+                ♪ {trackTitle || 'Christmas Music'}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {FLAKES.map((f) => (
+          <span
+            key={f.id}
+            style={{
+              left: f.left,
+              top: '-5vh',
+              fontSize: `${f.size}px`,
+              opacity: f.opacity,
+              '--dur': f.dur,
+              '--delay': f.delay,
+              '--sway': f.sway,
+            }}
+            className={`mx-snowflake absolute ${f.color} ${
+              f.mobile ? 'inline-block' : 'hidden md:inline-block'
+            }`}
+          >
+            {f.glyph}
+          </span>
+        ))}
+      </div>
+    </>
   );
 }
