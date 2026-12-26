@@ -11,7 +11,6 @@ import {
   X,
 } from 'lucide-react';
 import {
-  NOEL_PLAYLIST,
   nextNoelTrack,
   playNoelTrack,
   prevNoelTrack,
@@ -29,7 +28,7 @@ export default function MusicPlayerPopover({
 }) {
   if (!open) return null;
 
-  const { track, trackIdx, volume, shuffle, repeatOne } = playerState;
+  const { playlist = [], track, trackIdx, volume, shuffle, repeatOne } = playerState;
 
   return (
     <div className="fixed sm:absolute right-3 left-3 sm:left-auto sm:right-0 top-16 sm:top-full sm:mt-2 z-50 sm:w-[360px] rounded-3xl border border-emerald-100 bg-white/95 backdrop-blur p-4 shadow-xl space-y-3.5">
@@ -141,12 +140,12 @@ export default function MusicPlayerPopover({
         </span>
       </div>
 
-      {/* Playlist 10 bài */}
+      {/* Playlist theo Theme */}
       <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
         <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1 pb-1">
-          Danh sách phát ({NOEL_PLAYLIST.length} bài)
+          Playlist ({playlist.length} tracks)
         </div>
-        {NOEL_PLAYLIST.map((item, idx) => {
+        {playlist.map((item, idx) => {
           const active = idx === trackIdx;
           return (
             <button

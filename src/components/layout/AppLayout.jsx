@@ -8,6 +8,7 @@ import SproutCornerBadge from '../common/SproutEffect';
 import MusicPlayerPopover from '../common/MusicPlayerPopover';
 import {
   getNoelPlayerState,
+  setMusicTheme,
   startNoelMusic,
   stopNoelMusic,
   subscribeNoelTrack,
@@ -48,6 +49,7 @@ export default function AppLayout({ children, user, onLogout }) {
     try {
       localStorage.setItem('mx-theme-v1', theme);
     } catch {}
+    setMusicTheme(theme);
   }, [theme]);
 
   useEffect(() => {
