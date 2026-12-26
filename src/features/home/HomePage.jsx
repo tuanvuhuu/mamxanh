@@ -267,9 +267,7 @@ export default function HomePage() {
                   {/* Điểm mốc tròn trên đường uốn lượn */}
                   <div
                     className={`w-11 h-11 rounded-full border-2 ring-4 ring-white shadow-sm flex items-center justify-center font-mono text-sm font-extrabold ${
-                      c.tone === 'warm'
-                        ? 'bg-gradient-to-br from-orange-50 to-orange-100 border-orange-300 text-orange-700'
-                        : 'bg-gradient-to-br from-emerald-50 to-emerald-100 border-emerald-300 text-emerald-700'
+                      getPastelTheme(idx).pill
                     }`}
                   >
                     0{idx + 1}
@@ -286,10 +284,8 @@ export default function HomePage() {
                     }`}
                   >
                     <span
-                      className={`self-start text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
-                        c.tone === 'warm'
-                          ? 'bg-orange-50 text-orange-700 border border-orange-200'
-                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      className={`self-start text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
+                        getPastelTheme(idx).pill
                       }`}
                     >
                       {lang === 'en' ? c.ageEn : c.age}

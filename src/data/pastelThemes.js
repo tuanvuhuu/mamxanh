@@ -1,46 +1,54 @@
 /**
- * Bộ 8 bảng màu pastel mềm mại, mỗi thẻ một sắc thái riêng hài hòa cho Mầm Xanh Preschool.
+ * Bộ 8 bảng màu pastel mềm mại rõ sắc thái, mỗi thẻ một màu riêng dịu mắt.
  */
 export const PASTEL_THEMES = [
   {
-    bg: 'from-emerald-50/85 via-white to-teal-50/45 border-emerald-100 hover:border-emerald-300',
-    icon: 'bg-emerald-100/80 text-emerald-800 border-emerald-200',
-    blob: 'bg-emerald-200/35',
+    bg: 'from-emerald-100/90 via-emerald-50/95 to-teal-100/80 border-emerald-200 hover:border-emerald-400',
+    icon: 'bg-emerald-200/70 text-emerald-900 border-emerald-300',
+    pill: 'bg-emerald-200/70 text-emerald-900 border-emerald-300',
+    blob: 'bg-emerald-300/35',
   },
   {
-    bg: 'from-orange-50/85 via-white to-amber-50/45 border-orange-100 hover:border-orange-300',
-    icon: 'bg-orange-100/80 text-orange-700 border-orange-200',
-    blob: 'bg-orange-200/35',
+    bg: 'from-orange-100/90 via-orange-50/95 to-amber-100/80 border-orange-200 hover:border-orange-400',
+    icon: 'bg-orange-200/70 text-orange-900 border-orange-300',
+    pill: 'bg-orange-200/70 text-orange-900 border-orange-300',
+    blob: 'bg-orange-300/35',
   },
   {
-    bg: 'from-sky-50/85 via-white to-cyan-50/45 border-sky-100 hover:border-sky-300',
-    icon: 'bg-sky-100/80 text-sky-700 border-sky-200',
-    blob: 'bg-sky-200/35',
+    bg: 'from-sky-100/90 via-sky-50/95 to-cyan-100/80 border-sky-200 hover:border-sky-400',
+    icon: 'bg-sky-200/70 text-sky-900 border-sky-300',
+    pill: 'bg-sky-200/70 text-sky-900 border-sky-300',
+    blob: 'bg-sky-300/35',
   },
   {
-    bg: 'from-rose-50/80 via-white to-pink-50/40 border-rose-100 hover:border-rose-300',
-    icon: 'bg-rose-100/80 text-rose-700 border-rose-200',
-    blob: 'bg-rose-200/35',
+    bg: 'from-rose-100/90 via-rose-50/95 to-pink-100/80 border-rose-200 hover:border-rose-400',
+    icon: 'bg-rose-200/70 text-rose-900 border-rose-300',
+    pill: 'bg-rose-200/70 text-rose-900 border-rose-300',
+    blob: 'bg-rose-300/35',
   },
   {
-    bg: 'from-violet-50/80 via-white to-purple-50/40 border-violet-100 hover:border-violet-300',
-    icon: 'bg-violet-100/80 text-violet-700 border-violet-200',
-    blob: 'bg-violet-200/35',
+    bg: 'from-violet-100/90 via-purple-50/95 to-fuchsia-100/75 border-violet-200 hover:border-violet-400',
+    icon: 'bg-violet-200/70 text-violet-900 border-violet-300',
+    pill: 'bg-violet-200/70 text-violet-900 border-violet-300',
+    blob: 'bg-violet-300/35',
   },
   {
-    bg: 'from-amber-50/85 via-white to-yellow-50/45 border-amber-100 hover:border-amber-300',
-    icon: 'bg-amber-100/80 text-amber-800 border-amber-200',
-    blob: 'bg-amber-200/35',
+    bg: 'from-amber-100/90 via-yellow-50/95 to-amber-100/80 border-amber-200 hover:border-amber-400',
+    icon: 'bg-amber-200/70 text-amber-900 border-amber-300',
+    pill: 'bg-amber-200/70 text-amber-900 border-amber-300',
+    blob: 'bg-amber-300/35',
   },
   {
-    bg: 'from-teal-50/85 via-white to-emerald-50/45 border-teal-100 hover:border-teal-300',
-    icon: 'bg-teal-100/80 text-teal-800 border-teal-200',
-    blob: 'bg-teal-200/35',
+    bg: 'from-teal-100/90 via-teal-50/95 to-cyan-100/80 border-teal-200 hover:border-teal-400',
+    icon: 'bg-teal-200/70 text-teal-900 border-teal-300',
+    pill: 'bg-teal-200/70 text-teal-900 border-teal-300',
+    blob: 'bg-teal-300/35',
   },
   {
-    bg: 'from-indigo-50/80 via-white to-sky-50/40 border-indigo-100 hover:border-indigo-300',
-    icon: 'bg-indigo-100/80 text-indigo-700 border-indigo-200',
-    blob: 'bg-indigo-200/35',
+    bg: 'from-indigo-100/90 via-indigo-50/95 to-sky-100/80 border-indigo-200 hover:border-indigo-400',
+    icon: 'bg-indigo-200/70 text-indigo-900 border-indigo-300',
+    pill: 'bg-indigo-200/70 text-indigo-900 border-indigo-300',
+    blob: 'bg-indigo-300/35',
   },
 ];
 
