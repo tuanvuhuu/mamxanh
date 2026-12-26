@@ -7,10 +7,11 @@ import { useLang } from '../../data/i18n';
 import { downloadYearPlanTemplate, parseYearPlanUpload } from '../../utils/planTemplate';
 
 const DOMAINS = ['Phát triển thể chất', 'Tình cảm – kỹ năng xã hội', 'Phát triển ngôn ngữ', 'Phát triển nhận thức', 'Phát triển thẩm mỹ / nghệ thuật'];
+const DOMAINS_EN = ['Physical Development', 'Social-Emotional Skills', 'Language Development', 'Cognitive Development', 'Aesthetic & Arts'];
 const OVERRIDE_KEY = 'mx-khnam-overrides-v1';
 
 export default function KeHoachNamPage() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [ageIdx, setAgeIdx] = useState(0);
   const [notice, setNotice] = useState(null);
   const fileRef = useRef(null);
@@ -142,7 +143,7 @@ export default function KeHoachNamPage() {
           >
             <b className="block text-sm font-bold">{c.short}</b>
             <small className={`block text-xs ${ageIdx === c.id ? 'text-emerald-100' : 'text-slate-500'}`}>
-              {c.age}
+              {lang === 'en' ? c.ageEn : c.age}
             </small>
           </button>
         ))}
@@ -166,7 +167,7 @@ export default function KeHoachNamPage() {
                 }`}
               >
                 <p className="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/90 border border-slate-200/70 text-emerald-800 mb-3">
-                  {DOMAINS[idx] || `Lĩnh vực ${idx + 1}`}
+                  {(lang === 'en' ? DOMAINS_EN[idx] : DOMAINS[idx]) || `Domain ${idx + 1}`}
                 </p>
                 <ul className="list-disc pl-4 space-y-1.5 text-sm text-slate-600">
                   {(Array.isArray(items) ? items : [items].filter(Boolean)).map((it, j) => (
@@ -182,18 +183,22 @@ export default function KeHoachNamPage() {
             <table className="w-full text-sm border-collapse min-w-[700px]">
               <thead>
                 <tr className="bg-emerald-50 text-emerald-900 border-b border-emerald-100">
-                  <th className="py-3 px-4 text-left font-bold">Tháng</th>
-                  <th className="py-3 px-4 text-left font-bold">Số tuần</th>
-                  <th className="py-3 px-4 text-left font-bold">Chủ đề tháng</th>
-                  <th className="py-3 px-4 text-left font-bold">Sự kiện nổi bật</th>
-                  <th className="py-3 px-4 text-left font-bold">Mã YCCĐ trọng tâm</th>
+                  <th className="py-3 px-4 text-left font-bold">{lang === 'en' ? 'Month' : 'Tháng'}</th>
+                  <th className="py-3 px-4 text-left font-bold">{lang === 'en' ? 'Weeks' : 'Số tuần'}</th>
+                  <th className="py-3 px-4 text-left font-bold">{lang === 'en' ? 'Monthly Theme' : 'Chủ đề tháng'}</th>
+                  <th className="py-3 px-4 text-left font-bold">{lang === 'en' ? 'Key Events' : 'Sự kiện nổi bật'}</th>
+                  <th className="py-3 px-4 text-left font-bold">{lang === 'en' ? 'Target Codes' : 'Mã YCCĐ trọng tâm'}</th>
                 </tr>
               </thead>
               <tbody>
                 {(ageData.plan || []).map((p) => (
                   <tr key={p.m} className="border-b border-slate-100 hover:bg-slate-50/70">
-                    <td className="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap">Tháng {p.m}</td>
-                    <td className="py-3 px-4 font-mono">{p.tuan} tuần</td>
+                    <td className="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap">
+                      {lang === 'en' ? `Month ${p.m}` : `Tháng ${p.m}`}
+                    </td>
+                    <td className="py-3 px-4 font-mono">
+                      {p.tuan} {lang === 'en' ? 'weeks' : 'tuần'}
+                    </td>
                     <td className="py-3 px-4 font-bold text-slate-900">{p.cd}</td>
                     <td className="py-3 px-4 text-slate-600">{p.sk || '—'}</td>
                     <td className="py-3 px-4">

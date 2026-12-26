@@ -18,10 +18,14 @@ const QUICK_TOOLS = [
   {
     to: '/van-hoa-quy-trinh',
     cat: 'Quản trị',
+    catEn: 'Governance',
     group: 'admin',
     title: 'Văn hoá & Quy trình',
+    titleEn: 'Culture & SOPs',
     desc: 'Khẩu hiệu, tầm nhìn, sứ mệnh, 5 giá trị cốt lõi, 10 quy tắc ứng xử và lịch ngày 5 vị trí.',
+    descEn: 'Slogan, vision, mission, 5 core values, 10 rules of conduct, and daily schedules.',
     cta: 'Mở tài liệu',
+    ctaEn: 'Open document',
     icon: HeartHandshake,
     tone: 'bg-orange-100/80 text-orange-700 border-orange-200',
     cardBg: 'from-orange-50/80 via-white to-amber-50/40 border-orange-100 hover:border-orange-300',
@@ -30,10 +34,14 @@ const QUICK_TOOLS = [
   {
     to: '/ke-hoach-nam',
     cat: 'Chuyên môn',
+    catEn: 'Curriculum',
     group: 'edu',
     title: 'Kế hoạch năm học',
+    titleEn: 'Annual Plan',
     desc: 'Phân phối chủ đề, sự kiện và yêu cầu cần đạt 9 tháng cho đủ 5 nhóm lớp.',
+    descEn: 'Monthly themes, events, and 9-month learning targets for all 5 classes.',
     cta: 'Xem kế hoạch năm',
+    ctaEn: 'View annual plan',
     icon: CalendarDays,
     tone: 'bg-emerald-100/80 text-emerald-800 border-emerald-200',
     cardBg: 'from-emerald-50/80 via-white to-teal-50/40 border-emerald-100 hover:border-emerald-300',
@@ -42,10 +50,14 @@ const QUICK_TOOLS = [
   {
     to: '/ke-hoach-tuan',
     cat: 'Chuyên môn',
+    catEn: 'Curriculum',
     group: 'edu',
     title: 'Kế hoạch tuần (T2–T6)',
+    titleEn: 'Weekly Plan (Mon–Fri)',
     desc: 'Chỉnh sửa trực tiếp, có thanh Zoom & Toàn màn hình, xuất PDF và Word.',
+    descEn: 'Inline editing, Zoom & Fullscreen mode, PDF & Excel template export.',
     cta: 'Mở kế hoạch tuần',
+    ctaEn: 'Open weekly plan',
     icon: Table2,
     tone: 'bg-emerald-100/80 text-emerald-800 border-emerald-200',
     cardBg: 'from-emerald-50/80 via-white to-lime-50/40 border-emerald-100 hover:border-emerald-300',
@@ -54,10 +66,14 @@ const QUICK_TOOLS = [
   {
     to: '/giao-an',
     cat: 'Chuyên môn',
+    catEn: 'Curriculum',
     group: 'edu',
     title: 'Giáo án chi tiết & Xuất Word',
+    titleEn: 'Lesson Plans & Word Export',
     desc: 'Soạn sẵn tiến trình từng ngày, mục tiêu YCCĐ và tải trực tiếp file Word.',
+    descEn: 'Pre-built daily lesson flow, learning objectives, and direct Word download.',
     cta: 'Xem & tải giáo án',
+    ctaEn: 'View & export',
     icon: FileText,
     tone: 'bg-emerald-100/80 text-emerald-800 border-emerald-200',
     cardBg: 'from-teal-50/70 via-white to-emerald-50/40 border-emerald-100 hover:border-emerald-300',
@@ -66,10 +82,14 @@ const QUICK_TOOLS = [
   {
     to: '/bang-luong',
     cat: 'Nhân sự',
+    catEn: 'HR & Payroll',
     group: 'admin',
     title: 'Bảng tính lương tự động',
+    titleEn: 'Automated Payroll',
     desc: 'Nhập ngày công, phụ cấp, thưởng – phạt, in phiếu lương & xuất Excel (.csv).',
+    descEn: 'Track attendance, allowances, bonuses, print slips & export CSV.',
     cta: 'Mở bảng lương',
+    ctaEn: 'Open payroll',
     icon: Wallet,
     tone: 'bg-orange-100/80 text-orange-700 border-orange-200',
     cardBg: 'from-amber-50/70 via-white to-orange-50/40 border-orange-100 hover:border-orange-300',
@@ -78,10 +98,14 @@ const QUICK_TOOLS = [
   {
     to: '/hoc-phi',
     cat: 'Tài chính',
+    catEn: 'Finance',
     group: 'admin',
     title: 'Theo dõi học phí & VietQR',
+    titleEn: 'Tuition & VietQR Tracker',
     desc: 'Quản lý thu học phí, tiền ăn, in phiếu báo kèm mã QR & xuất bảng kê.',
+    descEn: 'Manage tuition, meal fees, print VietQR notices & export reports.',
     cta: 'Mở học phí',
+    ctaEn: 'Open tuition',
     icon: QrCode,
     tone: 'bg-orange-100/80 text-orange-700 border-orange-200',
     cardBg: 'from-orange-50/70 via-white to-rose-50/30 border-orange-100 hover:border-orange-300',
@@ -90,10 +114,14 @@ const QUICK_TOOLS = [
   {
     to: '/cong-cu/thuc-don',
     cat: 'Bán trú',
+    catEn: 'Nutrition',
     group: 'care',
     title: 'Thực đơn tuần & Dự giờ',
+    titleEn: 'Weekly Menu & Observation',
     desc: 'Lên thực đơn 5 ngày có logo trường, phiếu dự giờ và nhận xét bé.',
+    descEn: 'Plan 5-day branded meal menus, teacher observations, and student notes.',
     cta: 'Mở thực đơn',
+    ctaEn: 'Open menu',
     icon: Utensils,
     tone: 'bg-teal-100/80 text-teal-800 border-teal-200',
     cardBg: 'from-teal-50/80 via-white to-sky-50/40 border-teal-100 hover:border-teal-300',
@@ -102,10 +130,14 @@ const QUICK_TOOLS = [
   {
     to: '/kho-cong-cu',
     cat: 'Học liệu',
+    catEn: 'Materials',
     group: 'care',
     title: 'Kho công cụ & Học liệu',
+    titleEn: 'Toolkits & Materials',
     desc: 'Giấy tiêu đề, giấy khen, chứng nhận, phiếu chữ cái, toán và thẻ Montessori.',
+    descEn: 'Letterheads, awards, diplomas, worksheets, and Montessori learning cards.',
     cta: 'Mở kho công cụ',
+    ctaEn: 'Open toolkits',
     icon: LayoutGrid,
     tone: 'bg-teal-100/80 text-teal-800 border-teal-200',
     cardBg: 'from-sky-50/60 via-white to-emerald-50/40 border-teal-100 hover:border-teal-300',
@@ -114,7 +146,7 @@ const QUICK_TOOLS = [
 ];
 
 export default function HomePage() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [toolFilter, setToolFilter] = useState('all');
   const TOOL_FILTERS = [
     { id: 'all', label: t.filterAll },
@@ -261,11 +293,11 @@ export default function HomePage() {
                           : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                       }`}
                     >
-                      {c.age}
+                      {lang === 'en' ? c.ageEn : c.age}
                     </span>
                     <h3 className="text-base font-extrabold text-slate-900">{c.name}</h3>
                     <p className="text-xs sm:text-sm text-slate-500 leading-relaxed flex-1">
-                      {c.desc}
+                      {lang === 'en' ? c.descEn : c.desc}
                     </p>
                     <span className="text-xs font-bold text-emerald-700 pt-1">
                       {t.viewPlan}
@@ -311,10 +343,12 @@ export default function HomePage() {
                           : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                       }`}
                     >
-                      {c.age}
+                      {lang === 'en' ? c.ageEn : c.age}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">{c.desc}</p>
+                  <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    {lang === 'en' ? c.descEn : c.desc}
+                  </p>
                 </Link>
               </div>
             );
@@ -353,41 +387,41 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
-          {visibleTools.map((t) => {
-            const Icon = t.icon;
+          {visibleTools.map((item) => {
+            const Icon = item.icon;
             const inner = (
               <>
                 <span
                   aria-hidden="true"
-                  className={`absolute -top-8 -right-8 w-28 h-28 rounded-full ${t.blob} transition-transform duration-300 group-hover:scale-125`}
+                  className={`absolute -top-8 -right-8 w-28 h-28 rounded-full ${item.blob} transition-transform duration-300 group-hover:scale-125`}
                 />
                 <div className="relative flex items-center justify-between gap-2">
-                  <span className={`w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs ${t.tone}`}>
+                  <span className={`w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs ${item.tone}`}>
                     <Icon className="w-5 h-5" />
                   </span>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/80 border border-slate-200/70 text-slate-600">
-                    {t.cat}
+                    {lang === 'en' ? item.catEn : item.cat}
                   </span>
                 </div>
                 <h3 className="relative text-lg font-extrabold text-slate-900 mt-2">
-                  {t.title}
+                  {lang === 'en' ? item.titleEn : item.title}
                 </h3>
                 <p className="relative text-sm text-slate-600 leading-relaxed flex-1">
-                  {t.desc}
+                  {lang === 'en' ? item.descEn : item.desc}
                 </p>
                 <span className="relative self-start inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-bold text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white group-hover:border-emerald-700 transition">
-                  {t.cta}
+                  {lang === 'en' ? item.ctaEn : item.cta}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </>
             );
-            const cls = `group relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 ${t.cardBg}`;
-            return t.to ? (
-              <Link key={t.title} to={t.to} className={cls}>
+            const cls = `group relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 ${item.cardBg}`;
+            return item.to ? (
+              <Link key={item.title} to={item.to} className={cls}>
                 {inner}
               </Link>
             ) : (
-              <a key={t.title} href={t.href} className={cls}>
+              <a key={item.title} href={item.href} className={cls}>
                 {inner}
               </a>
             );

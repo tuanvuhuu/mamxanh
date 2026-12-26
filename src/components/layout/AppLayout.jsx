@@ -213,10 +213,10 @@ export default function AppLayout({ children, user, onLogout }) {
                                 </span>
                                 <span className="min-w-0">
                                   <b className="block text-sm font-bold text-slate-900 truncate">
-                                    {s.label}
+                                    {lang === 'en' ? s.labelEn || s.label : s.label}
                                   </b>
                                   <small className="block text-xs text-slate-500 truncate">
-                                    {s.desc}
+                                    {lang === 'en' ? s.descEn || s.desc : s.desc}
                                   </small>
                                 </span>
                               </>
@@ -393,7 +393,7 @@ export default function AppLayout({ children, user, onLogout }) {
                   className="flex items-center gap-2 px-2 py-1.5 font-bold text-slate-900 text-sm"
                 >
                   <DynIcon name={item.icon} className="w-4 h-4 text-emerald-700" />
-                  {item.label}
+                  {t.nav[item.id] || item.label}
                 </Link>
                 {item.sub && (
                   <div className="mt-1 grid grid-cols-1 sm:grid-cols-2 gap-1 pl-6">
@@ -405,7 +405,7 @@ export default function AppLayout({ children, user, onLogout }) {
                           onClick={() => setMobileOpen(false)}
                           className="text-xs font-semibold text-slate-600 hover:text-emerald-700 py-1.5"
                         >
-                          • {s.label}
+                          • {lang === 'en' ? s.labelEn || s.label : s.label}
                         </Link>
                       ) : (
                         <a
@@ -414,7 +414,7 @@ export default function AppLayout({ children, user, onLogout }) {
                           onClick={() => setMobileOpen(false)}
                           className="text-xs font-semibold text-slate-600 hover:text-emerald-700 py-1.5"
                         >
-                          • {s.label}
+                          • {lang === 'en' ? s.labelEn || s.label : s.label}
                         </a>
                       )
                     )}
@@ -437,7 +437,7 @@ export default function AppLayout({ children, user, onLogout }) {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 text-orange-700 border border-orange-200 text-xs font-bold"
                 >
                   <Icons.LogOut className="w-3.5 h-3.5" />
-                  Đăng xuất
+                  {t.signOut}
                 </button>
               </div>
             )}

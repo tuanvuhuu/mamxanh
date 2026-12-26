@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, FileDown, Sparkles, Printer, Check, Trash2 } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
+import { useLang } from '../../data/i18n';
 
 const KEY = 'rmonos-tuition-v1';
 const BANK_KEY = 'rmonos-hocphi';
@@ -17,6 +18,7 @@ const BANKS = ['VCB - Vietcombank', 'TCB - Techcombank', 'MB - MB Bank', 'BIDV -
 const fmt = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
 
 export default function HocPhiPage() {
+  const { lang, t } = useLang();
   const [st, setSt] = useState(() => {
     try {
       const d = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -76,9 +78,13 @@ export default function HocPhiPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Quản lý · Tài chính"
-        title="Theo dõi học phí & Phiếu báo VietQR"
-        description="Quản lý học phí, tiền ăn, giảm trừ theo lớp; tự động tạo phiếu báo kèm mã VietQR và xuất bảng kê Excel (.csv)."
+        eyebrow={lang === 'en' ? 'Management · Finance' : 'Quản lý · Tài chính'}
+        title={t.hpTitle}
+        description={
+          lang === 'en'
+            ? 'Manage tuition, meal fees, and discounts by class; auto-generate VietQR payment notices and export Excel (.csv).'
+            : 'Quản lý học phí, tiền ăn, giảm trừ theo lớp; tự động tạo phiếu báo kèm mã VietQR và xuất bảng kê Excel (.csv).'
+        }
       />
 
       {/* Bank Info */}
@@ -119,15 +125,17 @@ export default function HocPhiPage() {
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 p-5 shadow-xs">
-          <span className="text-xs font-bold text-slate-500">Tổng phải thu</span>
+          <span className="text-xs font-bold text-slate-500">{lang === 'en' ? 'Total Due' : 'Tổng phải thu'}</span>
           <b className="block font-display text-2xl font-extrabold text-emerald-800">{fmt(totals.phai)}</b>
         </div>
         <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 p-5 shadow-xs">
-          <span className="text-xs font-bold text-slate-500">Đã thu ({pct}%)</span>
+          <span className="text-xs font-bold text-slate-500">
+            {lang === 'en' ? `Collected (${pct}%)` : `Đã thu (${pct}%)`}
+          </span>
           <b className="block font-display text-2xl font-extrabold text-emerald-800">{fmt(totals.da)}</b>
         </div>
         <div className="rounded-3xl border border-orange-100 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/40 p-5 shadow-xs">
-          <span className="text-xs font-bold text-orange-700">Còn phải thu</span>
+          <span className="text-xs font-bold text-orange-700">{lang === 'en' ? 'Remaining' : 'Còn phải thu'}</span>
           <b className="block font-display text-2xl font-extrabold text-orange-700">{fmt(totals.thieu)}</b>
         </div>
       </div>

@@ -102,7 +102,7 @@ export default function CurriculumFilterBar({
   onChangeClassName,
   showClassName = false,
 }) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [mode, setMode] = useState('calendar'); // 'grid' | 'calendar'
   const safeW = weekIdx < weeks.length ? weekIdx : 0;
   const weekRanges = getMonthWeekRanges(month, weeks.length || 4);
@@ -189,7 +189,7 @@ export default function CurriculumFilterBar({
                       active ? 'text-emerald-100' : 'text-slate-500'
                     }`}
                   >
-                    {c.age}
+                    {lang === 'en' ? c.ageEn : c.age}
                   </small>
                 </div>
                 <span
@@ -240,7 +240,7 @@ export default function CurriculumFilterBar({
           {activeRange && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">
               <CalendarDays className="w-3.5 h-3.5 text-emerald-600" />
-              Tuần {safeW + 1} · {activeRange.label}/{year}
+              {t.weekLabel} {safeW + 1} · {activeRange.label}/{year}
             </span>
           )}
           {activeTheme && (
@@ -369,10 +369,10 @@ export default function CurriculumFilterBar({
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                Các tuần trong Tháng {month}/{year}
+                {t.weeksInMonth} {month}/{year}
               </span>
               <span className="text-[11px] font-semibold text-slate-500">
-                {weeks.length} tuần giảng dạy
+                {weeks.length} {t.teachingWeeks}
               </span>
             </div>
 
@@ -393,7 +393,7 @@ export default function CurriculumFilterBar({
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <b className="text-sm">Tuần {i + 1}</b>
+                        <b className="text-sm">{t.weekLabel} {i + 1}</b>
                         {rng && (
                           <span
                             className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
@@ -423,7 +423,7 @@ export default function CurriculumFilterBar({
             {activeRange && (
               <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3">
                 <div className="text-[11px] font-bold text-emerald-800 mb-2">
-                  Lịch học Tuần {safeW + 1} (Thứ 2 – Thứ 6):
+                  {t.weekSchedule} {safeW + 1} ({lang === 'en' ? 'Mon – Fri' : 'Thứ 2 – Thứ 6'}):
                 </div>
                 <div className="grid grid-cols-5 gap-1.5">
                   {activeRange.days.map((d, i) => (
@@ -432,7 +432,7 @@ export default function CurriculumFilterBar({
                       className="rounded-lg bg-white border border-emerald-100 px-2 py-1.5 text-center"
                     >
                       <span className="block text-[10px] font-bold text-slate-400">
-                        Thứ {i + 2}
+                        {lang === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'][i] : `Thứ ${i + 2}`}
                       </span>
                       <b className="font-mono text-xs text-emerald-800">
                         {formatShortDate(d)}
@@ -449,7 +449,7 @@ export default function CurriculumFilterBar({
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] font-extrabold uppercase text-slate-400 mr-1">
-              Tháng:
+              {t.monthLabel}:
             </span>
             {SCHOOL_MONTHS.map((m) => (
               <button
@@ -465,7 +465,7 @@ export default function CurriculumFilterBar({
                     : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-emerald-500'
                 }`}
               >
-                Tháng {m}
+                {t.monthLabel} {m}
               </button>
             ))}
           </div>
@@ -486,7 +486,7 @@ export default function CurriculumFilterBar({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <b className="text-sm">Tuần {i + 1}</b>
+                    <b className="text-sm">{t.weekLabel} {i + 1}</b>
                     {rng && (
                       <span
                         className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${

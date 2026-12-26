@@ -3,9 +3,11 @@ import { useParams } from 'react-router-dom';
 import { ExternalLink, Printer } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { NAV_MENU } from '../../data/menu';
+import { useLang } from '../../data/i18n';
 
 export default function LegacyToolPage() {
   const { slug } = useParams();
+  const { lang } = useLang();
   const iframeRef = useRef(null);
   const [height, setHeight] = useState(920);
 
@@ -13,14 +15,20 @@ export default function LegacyToolPage() {
     for (const group of NAV_MENU) {
       if (!group.sub) continue;
       const found = group.sub.find((s) => s.to === `/cong-cu/${slug}`);
-      if (found) return { ...found, groupLabel: group.label };
+      if (found)
+        return {
+          ...found,
+          groupLabel: lang === 'en' ? group.labelEn || group.label : group.label,
+        };
     }
     return {
       label: 'Công cụ nội bộ Mầm Xanh',
+      labelEn: 'Mam Xanh Internal Tool',
       desc: 'Tài liệu và công cụ sử dụng nội bộ Mầm Xanh Preschool.',
-      groupLabel: 'Kho công cụ',
+      descEn: 'Internal document and tool for Mam Xanh Preschool.',
+      groupLabel: lang === 'en' ? 'Toolkits' : 'Kho công cụ',
     };
-  }, [slug]);
+  }, [slug, lang]);
 
   const src = `/${slug}.html`;
 
@@ -61,8 +69,8 @@ export default function LegacyToolPage() {
     <div className="space-y-5">
       <PageHeader
         eyebrow={`${tool.groupLabel} · Mầm Xanh Preschool`}
-        title={tool.label}
-        description={tool.desc}
+        title={lang === 'en' ? tool.labelEn || tool.label : tool.label}
+        description={lang === 'en' ? tool.descEn || tool.desc : tool.desc}
         actions={
           <div className="no-print flex flex-wrap gap-2">
             <button
@@ -77,7 +85,7 @@ export default function LegacyToolPage() {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer transition"
             >
               <Printer className="w-4 h-4" />
-              In / Xuất PDF
+              {lang === 'en' ? 'Print / PDF' : 'In / Xuất PDF'}
             </button>
             <a
               href={src}
@@ -86,7 +94,7 @@ export default function LegacyToolPage() {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition"
             >
               <ExternalLink className="w-4 h-4" />
-              Mở toàn trang
+              {lang === 'en' ? 'Open full page' : 'Mở toàn trang'}
             </a>
           </div>
         }

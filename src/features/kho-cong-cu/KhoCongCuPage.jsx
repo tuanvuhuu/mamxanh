@@ -23,7 +23,7 @@ const CARD_THEMES = [
 ];
 
 export default function KhoCongCuPage() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const kho = NAV_MENU.find((m) => m.id === 'kho-cong-cu');
   const items = kho?.sub || [];
 
@@ -55,10 +55,10 @@ export default function KhoCongCuPage() {
                 <Icon className="w-5 h-5" />
               </span>
               <h3 className="relative text-lg font-extrabold text-slate-900 mt-2">
-                {item.label}
+                {lang === 'en' ? item.labelEn || item.label : item.label}
               </h3>
               <p className="relative text-sm text-slate-600 leading-relaxed flex-1">
-                {item.desc}
+                {lang === 'en' ? item.descEn || item.desc : item.desc}
               </p>
               <span className="relative self-start inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-bold text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white group-hover:border-emerald-700 transition">
                 {t.openTool}

@@ -5,7 +5,7 @@ import { useLang } from '../../data/i18n';
 const fmt = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
 
 export default function HoaVonPage() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [fixedCost, setFixedCost] = useState(45000000);
   const [tuition, setTuition] = useState(3500000);
   const [varCost, setVarCost] = useState(1100000);
@@ -25,7 +25,7 @@ export default function HoaVonPage() {
         <div className="rounded-3xl border border-emerald-100 bg-white/95 p-6 space-y-4 shadow-xs">
           <label className="block text-sm font-bold text-slate-700">
             <span className="flex items-center justify-between gap-2">
-              <span>Tổng chi phí cố định / tháng (thuê nhà, lương cứng...)</span>
+              <span>{lang === 'en' ? 'Total fixed monthly cost (rent, base salaries...)' : 'Tổng chi phí cố định / tháng (thuê nhà, lương cứng...)'}</span>
               <span className="font-mono text-xs text-emerald-700">{fmt(fixedCost)}</span>
             </span>
             <input
@@ -38,7 +38,7 @@ export default function HoaVonPage() {
           </label>
           <label className="block text-sm font-bold text-slate-700">
             <span className="flex items-center justify-between gap-2">
-              <span>Học phí + tiền ăn thu trung bình / bé / tháng</span>
+              <span>{lang === 'en' ? 'Average tuition + meal fee / child / month' : 'Học phí + tiền ăn thu trung bình / bé / tháng'}</span>
               <span className="font-mono text-xs text-emerald-700">{fmt(tuition)}</span>
             </span>
             <input
@@ -51,7 +51,7 @@ export default function HoaVonPage() {
           </label>
           <label className="block text-sm font-bold text-slate-700">
             <span className="flex items-center justify-between gap-2">
-              <span>Chi phí biến đổi / bé / tháng (tiền ăn, học liệu...)</span>
+              <span>{lang === 'en' ? 'Variable cost / child / month (meals, materials...)' : 'Chi phí biến đổi / bé / tháng (tiền ăn, học liệu...)'}</span>
               <span className="font-mono text-xs text-emerald-700">{fmt(varCost)}</span>
             </span>
             <input
@@ -67,15 +67,15 @@ export default function HoaVonPage() {
         <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 via-white to-orange-50/60 p-6 sm:p-8 flex flex-col justify-center gap-4 shadow-xs">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">
-              Số trẻ hòa vốn ước tính
+              {lang === 'en' ? 'Estimated Break-Even Enrollment' : 'Số trẻ hòa vốn ước tính'}
             </span>
             <b className="block font-display text-5xl font-extrabold text-emerald-800 mt-1">
-              {breakEvenKids} bé
+              {breakEvenKids} {lang === 'en' ? 'children' : 'bé'}
             </b>
           </div>
           <div className="text-sm text-slate-700 space-y-1">
-            <p>Lợi nhuận gộp mỗi bé: <b className="font-mono">{fmt(margin)}</b></p>
-            <p>Doanh thu tại điểm hòa vốn: <b className="font-mono">{fmt(breakEvenKids * tuition)}</b></p>
+            <p>{lang === 'en' ? 'Gross margin per child:' : 'Lợi nhuận gộp mỗi bé:'} <b className="font-mono">{fmt(margin)}</b></p>
+            <p>{lang === 'en' ? 'Break-even revenue:' : 'Doanh thu tại điểm hòa vốn:'} <b className="font-mono">{fmt(breakEvenKids * tuition)}</b></p>
           </div>
         </div>
       </div>

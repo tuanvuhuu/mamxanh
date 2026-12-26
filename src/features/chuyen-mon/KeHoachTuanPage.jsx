@@ -19,11 +19,13 @@ const LV = [
   ['Nghệ thuật', 'bg-rose-50 text-rose-800 border-rose-200'],
 ];
 const GOC = ['Góc phân vai', 'Góc xây dựng – lắp ghép', 'Góc nghệ thuật', 'Góc học tập – sách', 'Góc thiên nhiên – khám phá'];
+const GOC_EN = ['Role-Play Corner', 'Blocks & Building', 'Art Corner', 'Books & Literacy', 'Nature & Discovery'];
 const THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
+const THU_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 const EDIT_KEY = 'mx-khtuan-edits-v1';
 
 export default function KeHoachTuanPage() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [params] = useSearchParams();
   const initAge = Number(params.get('age'));
   const [ageIdx, setAgeIdx] = useState(initAge >= 0 && initAge <= 4 ? initAge : 0);
@@ -128,10 +130,10 @@ export default function KeHoachTuanPage() {
           <img src="/logo/logo.png" alt="Logo" className="w-14 h-14 object-contain rounded-xl border border-emerald-100 p-1" />
           <div>
             <p className="text-xs font-extrabold uppercase tracking-wider text-orange-600">
-              Kế hoạch giáo dục tuần · Tháng {month} · {className || ageInfo.name} ({ageInfo.age})
+              {lang === 'en' ? 'Weekly Education Plan' : 'Kế hoạch giáo dục tuần'} · {t.monthLabel} {month} · {className || ageInfo.name} ({lang === 'en' ? ageInfo.ageEn : ageInfo.age})
             </p>
             <h2 className="text-xl sm:text-2xl font-extrabold text-emerald-900">
-              Chủ đề: {yearPlan?.cd || 'Theo tháng'} · Nhánh: {pickAgeValue(wk.t, ageIdx)}
+              {lang === 'en' ? 'Theme' : 'Chủ đề'}: {yearPlan?.cd || '—'} · {pickAgeValue(wk.t, ageIdx)}
             </h2>
             <span className="inline-block mt-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-700 text-white">
               Mầm Xanh Preschool · Lạc Đạo – Hưng Yên
@@ -139,7 +141,7 @@ export default function KeHoachTuanPage() {
           </div>
         </div>
         <div className="rounded-2xl bg-gradient-to-br from-orange-300 to-orange-400 text-white px-4 py-2 text-center shadow-xs">
-          <small className="block text-[10px] font-extrabold uppercase">Tuần</small>
+          <small className="block text-[10px] font-extrabold uppercase">{t.weekLabel}</small>
           <b className="font-display text-2xl leading-none">{safeW + 1}</b>
           <small className="block text-[10px]">/ {weeks.length}</small>
         </div>
@@ -151,12 +153,12 @@ export default function KeHoachTuanPage() {
           <thead>
             <tr>
               <th className="w-36 p-2"></th>
-              {THU.map((t, idx) => (
+              {(lang === 'en' ? THU_EN : THU).map((dayLabel, idx) => (
                 <th
-                  key={t}
+                  key={dayLabel}
                   className="p-2.5 bg-emerald-100 text-emerald-900 font-extrabold border border-emerald-200 rounded-t-lg text-center"
                 >
-                  <span className="block">{t}</span>
+                  <span className="block">{dayLabel}</span>
                   {activeRange?.days?.[idx] && (
                     <small className="block font-mono text-[11px] font-semibold text-emerald-700">
                       {formatShortDate(activeRange.days[idx])}
@@ -169,7 +171,7 @@ export default function KeHoachTuanPage() {
           <tbody>
             <tr>
               <th className="p-2.5 bg-[#E6F4EA] text-[#1E5631] border border-[#CBE8D4] text-left font-bold">
-                Đón trẻ, trò chuyện
+                {lang === 'en' ? 'Arrival & Circle Time' : 'Đón trẻ, trò chuyện'}
               </th>
               <td
                 colSpan={5}
@@ -183,7 +185,7 @@ export default function KeHoachTuanPage() {
             </tr>
             <tr>
               <th className="p-2.5 bg-[#E6F4EA] text-[#1E5631] border border-[#CBE8D4] text-left font-bold">
-                Thể dục sáng
+                {lang === 'en' ? 'Morning Exercise' : 'Thể dục sáng'}
               </th>
               <td
                 colSpan={5}
@@ -197,7 +199,7 @@ export default function KeHoachTuanPage() {
             </tr>
             <tr>
               <th className="p-2.5 bg-emerald-100 text-emerald-900 border border-emerald-200 text-left font-bold">
-                Hoạt động học
+                {lang === 'en' ? 'Learning Activities' : 'Hoạt động học'}
               </th>
               {(wk.hh || []).map((h, i) => {
                 const lv = LV[h[0]] || LV[0];
@@ -230,7 +232,7 @@ export default function KeHoachTuanPage() {
             </tr>
             <tr>
               <th className="p-2.5 bg-[#E6F4EA] text-[#1E5631] border border-[#CBE8D4] text-left font-bold">
-                Hoạt động ngoài trời
+                {lang === 'en' ? 'Outdoor Activities' : 'Hoạt động ngoài trời'}
               </th>
               {(wk.o || []).map((o, i) => (
                 <td
@@ -246,13 +248,13 @@ export default function KeHoachTuanPage() {
             </tr>
             <tr>
               <th className="p-2.5 bg-[#E6F4EA] text-[#1E5631] border border-[#CBE8D4] text-left font-bold">
-                Hoạt động góc
+                {lang === 'en' ? 'Learning Centers' : 'Hoạt động góc'}
               </th>
               <td colSpan={5} className="p-2.5 border border-slate-200 bg-white">
                 <div className="grid grid-cols-5 gap-2">
                   {(wk.g || []).map((g, i) => (
                     <div key={i} className="text-xs">
-                      <b className="block text-emerald-800">{GOC[i]}</b>
+                      <b className="block text-emerald-800">{lang === 'en' ? GOC_EN[i] : GOC[i]}</b>
                       <span className="text-slate-600">
                         {getVal(`g-${i}`, pickAgeValue(g, ageIdx))}
                       </span>
@@ -263,7 +265,7 @@ export default function KeHoachTuanPage() {
             </tr>
             <tr>
               <th className="p-2.5 bg-[#FFEDD5] text-[#9A3412] border border-[#FED7AA] text-left font-bold">
-                Hoạt động chiều
+                {lang === 'en' ? 'Afternoon Activities' : 'Hoạt động chiều'}
               </th>
               {(wk.c || []).map((c, i) => (
                 <td

@@ -5,8 +5,10 @@ export const MAM_XANH_CLASSES = [
     name: 'Dew 1, Dew 2',
     short: 'Dew 1, 2',
     age: '12 – 24 tháng',
+    ageEn: '12 – 24 months',
     tone: 'warm',
     desc: 'Hoà nhập an toàn, giác quan, vận động thô – tinh và ngôn ngữ đầu đời.',
+    descEn: 'Safe adaptation, sensory play, gross & fine motor skills, and early language.',
   },
   {
     id: 1,
@@ -14,8 +16,10 @@ export const MAM_XANH_CLASSES = [
     name: 'Leaf 1, Leaf 2',
     short: 'Leaf 1, 2',
     age: '24 – 36 tháng',
+    ageEn: '24 – 36 months',
     tone: 'warm',
     desc: 'Phát triển nếp tự lập, nói câu ngắn, nhận biết màu sắc và chơi cùng bạn.',
+    descEn: 'Independence habits, short phrases, color recognition, and peer play.',
   },
   {
     id: 2,
@@ -23,8 +27,10 @@ export const MAM_XANH_CLASSES = [
     name: 'Cloud 1, Cloud 2',
     short: 'Cloud 1, 2',
     age: '3 – 4 tuổi',
+    ageEn: '3 – 4 years',
     tone: 'green',
     desc: 'Khám phá chủ đề quanh bé, kỹ năng sống, thể chất và nghệ thuật sáng tạo.',
+    descEn: 'Exploring everyday themes, life skills, physical play, and creative arts.',
   },
   {
     id: 3,
@@ -32,8 +38,10 @@ export const MAM_XANH_CLASSES = [
     name: 'River',
     short: 'River',
     age: '4 – 5 tuổi',
+    ageEn: '4 – 5 years',
     tone: 'green',
     desc: 'Tư duy ngôn ngữ, làm quen toán, trải nghiệm khoa học và hoạt động nhóm.',
+    descEn: 'Language thinking, early math, science discovery, and teamwork.',
   },
   {
     id: 4,
@@ -41,8 +49,10 @@ export const MAM_XANH_CLASSES = [
     name: 'Mountain',
     short: 'Mountain',
     age: '5 – 6 tuổi',
+    ageEn: '5 – 6 years',
     tone: 'green',
     desc: 'Vững vàng kỹ năng tự lập, chữ cái, toán tư duy và tâm thế vào lớp 1.',
+    descEn: 'Self-reliance, phonics & letters, logical math, and Grade 1 readiness.',
   },
 ];
 

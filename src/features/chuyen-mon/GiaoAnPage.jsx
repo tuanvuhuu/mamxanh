@@ -7,11 +7,14 @@ import { getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBrid
 import { useLang } from '../../data/i18n';
 
 const LV = ['Thể chất', 'Tình cảm – xã hội', 'Ngôn ngữ', 'Nhận thức', 'Nghệ thuật'];
+const LV_EN = ['Physical', 'Social-Emotional', 'Language', 'Cognitive', 'Arts'];
 const THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
+const THU_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 const GOC = ['Góc phân vai', 'Góc xây dựng – lắp ghép', 'Góc nghệ thuật', 'Góc học tập – sách', 'Góc thiên nhiên – khám phá'];
+const GOC_EN = ['Role-Play Corner', 'Blocks & Building', 'Art Corner', 'Books & Literacy', 'Nature & Discovery'];
 
 export default function GiaoAnPage() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [ageIdx, setAgeIdx] = useState(0);
   const [month, setMonth] = useState(9);
   const [weekIdx, setWeekIdx] = useState(0);
@@ -123,38 +126,40 @@ export default function GiaoAnPage() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-extrabold text-emerald-800">
-                  {THU[i]} · [{LV[h[0]] || 'Hoạt động'}] {title}
+                  {lang === 'en' ? THU_EN[i] : THU[i]} · [{(lang === 'en' ? LV_EN[h[0]] : LV[h[0]]) || (lang === 'en' ? 'Activity' : 'Hoạt động')}] {title}
                 </h3>
                 <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700">
                   YCCĐ {code}
                 </span>
               </div>
               <p className="text-sm text-slate-700">
-                <b>1. Mục tiêu:</b> {ycd || 'Trẻ vui vẻ, tích cực tham gia và thực hiện được yêu cầu phù hợp độ tuổi.'}
+                <b>{lang === 'en' ? '1. Objectives:' : '1. Mục tiêu:'}</b> {ycd || 'Trẻ vui vẻ, tích cực tham gia và thực hiện được yêu cầu phù hợp độ tuổi.'}
               </p>
               <p className="text-sm text-slate-700">
-                <b>2. Chuẩn bị:</b> Tranh ảnh/học liệu trực quan về “{theme}”, đồ dùng an toàn, loa nhạc, chuông tỉnh thức.
+                <b>{lang === 'en' ? '2. Preparation:' : '2. Chuẩn bị:'}</b> Tranh ảnh/học liệu trực quan về “{theme}”, đồ dùng an toàn, loa nhạc, chuông tỉnh thức.
               </p>
               <div className="text-sm text-slate-700">
-                <b>3. Tiến trình hoạt động:</b>
+                <b>{lang === 'en' ? '3. Lesson Flow:' : '3. Tiến trình hoạt động:'}</b>
                 <ul className="list-disc pl-5 mt-1 space-y-1">
-                  <li><b>Ổn định &amp; Gây hứng thú:</b> Nghe hồi chuông tỉnh thức, trò chuyện ngắn dẫn dắt vào “{title}”.</li>
-                  <li><b>Trọng tâm – Trải nghiệm:</b> Cô làm mẫu nhẹ nhàng, khuyến khích từng bé tự thực hành theo nhịp độ riêng.</li>
-                  <li><b>Củng cố &amp; Chuyển hoạt động:</b> Khen ngợi, cất đồ dùng đúng chỗ và kiểm đếm sĩ số.</li>
+                  <li><b>{lang === 'en' ? 'Warm-up:' : 'Ổn định & Gây hứng thú:'}</b> Nghe hồi chuông tỉnh thức, trò chuyện ngắn dẫn dắt vào “{title}”.</li>
+                  <li><b>{lang === 'en' ? 'Main Activity:' : 'Trọng tâm – Trải nghiệm:'}</b> Cô làm mẫu nhẹ nhàng, khuyến khích từng bé tự thực hành theo nhịp độ riêng.</li>
+                  <li><b>{lang === 'en' ? 'Wrap-up:' : 'Củng cố & Chuyển hoạt động:'}</b> Khen ngợi, cất đồ dùng đúng chỗ và kiểm đếm sĩ số.</li>
                 </ul>
               </div>
-              {out && <p className="text-sm text-slate-700"><b>4. Hoạt động ngoài trời:</b> {out}</p>}
-              {ch && <p className="text-sm text-slate-700"><b>5. Hoạt động chiều:</b> {ch}</p>}
+              {out && <p className="text-sm text-slate-700"><b>{lang === 'en' ? '4. Outdoor:' : '4. Hoạt động ngoài trời:'}</b> {out}</p>}
+              {ch && <p className="text-sm text-slate-700"><b>{lang === 'en' ? '5. Afternoon:' : '5. Hoạt động chiều:'}</b> {ch}</p>}
             </div>
           );
         })}
 
         <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 p-5 sm:p-6 shadow-xs">
-          <h4 className="font-bold text-emerald-900 mb-3">Hoạt động góc trong tuần</h4>
+          <h4 className="font-bold text-emerald-900 mb-3">
+            {lang === 'en' ? 'Weekly Learning Centers' : 'Hoạt động góc trong tuần'}
+          </h4>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm text-slate-700">
             {(wk.g || []).map((g, k) => (
               <li key={k} className="rounded-2xl bg-white/95 p-3.5 border border-emerald-100 shadow-xs">
-                <b className="block text-emerald-800 text-xs mb-1">{GOC[k]}</b>
+                <b className="block text-emerald-800 text-xs mb-1">{lang === 'en' ? GOC_EN[k] : GOC[k]}</b>
                 {pickAgeValue(g, ageIdx)}
               </li>
             ))}

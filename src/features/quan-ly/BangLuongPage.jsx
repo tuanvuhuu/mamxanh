@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, FileDown, Sparkles, Printer, Trash2 } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
+import { useLang } from '../../data/i18n';
 
 const KEY = 'rmonos-payroll-v1';
 const DEFAULTS = {
@@ -18,6 +19,7 @@ const DEFAULTS = {
 const fmt = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
 
 export default function BangLuongPage() {
+  const { lang, t } = useLang();
   const [st, setSt] = useState(() => {
     try {
       const d = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -75,23 +77,33 @@ export default function BangLuongPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Quản lý · Nhân sự"
-        title="Bảng tính lương tự động"
-        description="Nhập ngày công, phụ cấp, thưởng – khấu trừ; tự động tính bảo hiểm, thực lĩnh, in phiếu lương và xuất Excel (.csv)."
+        eyebrow={lang === 'en' ? 'Management · HR & Payroll' : 'Quản lý · Nhân sự'}
+        title={t.blTitle}
+        description={
+          lang === 'en'
+            ? 'Enter attendance days, allowances, bonuses & deductions; auto-calculate insurance, net pay, print salary slips & export CSV.'
+            : 'Nhập ngày công, phụ cấp, thưởng – khấu trừ; tự động tính bảo hiểm, thực lĩnh, in phiếu lương và xuất Excel (.csv).'
+        }
       />
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 p-5 shadow-xs">
-          <span className="text-xs font-bold text-slate-500">Nhân sự</span>
-          <b className="block font-display text-2xl font-extrabold text-emerald-800">{st.rows.length} người</b>
+          <span className="text-xs font-bold text-slate-500">{lang === 'en' ? 'Staff Count' : 'Nhân sự'}</span>
+          <b className="block font-display text-2xl font-extrabold text-emerald-800">
+            {st.rows.length} {lang === 'en' ? 'staff' : 'người'}
+          </b>
         </div>
         <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 p-5 shadow-xs">
-          <span className="text-xs font-bold text-slate-500">Tổng bảo hiểm ({st.tyLeBH}%)</span>
+          <span className="text-xs font-bold text-slate-500">
+            {lang === 'en' ? `Total Insurance (${st.tyLeBH}%)` : `Tổng bảo hiểm (${st.tyLeBH}%)`}
+          </span>
           <b className="block font-display text-2xl font-extrabold text-emerald-800">{fmt(totals.bh)}</b>
         </div>
         <div className="rounded-3xl border border-orange-100 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/40 p-5 shadow-xs">
-          <span className="text-xs font-bold text-orange-700">Tổng quỹ thực lĩnh</span>
+          <span className="text-xs font-bold text-orange-700">
+            {lang === 'en' ? 'Total Net Payroll' : 'Tổng quỹ thực lĩnh'}
+          </span>
           <b className="block font-display text-2xl font-extrabold text-orange-700">{fmt(totals.quy)}</b>
         </div>
       </div>
