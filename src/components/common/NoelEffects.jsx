@@ -11,6 +11,13 @@ const BG_SCENES = [
   '/images/christmas-bg-7.jpg',
   '/images/christmas-bg-8.jpg',
   '/images/christmas-bg-9.jpg',
+  '/images/christmas-bg-3.jpg',
+  '/images/christmas-bg-4.jpg',
+  '/images/christmas-bg-5.jpg',
+  '/images/christmas-bg-6.jpg',
+  '/images/christmas-bg-7.jpg',
+  '/images/christmas-bg-8.jpg',
+  '/images/christmas-bg-9.jpg',
 ];
 
 const FLAKES = Array.from({ length: 24 }, (_, i) => ({
