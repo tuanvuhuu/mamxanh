@@ -195,13 +195,28 @@
   animation: mx-tree-sway 6s ease-in-out infinite;
 }
 
+@keyframes mx-bg-pan {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.04) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+.mx-bg-pan {
+  will-change: transform;
+  animation: mx-bg-pan 22s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mx-page-enter,
   .mx-snowflake,
   .mx-twinkle-dot,
   .mx-logo-grow,
   .mx-santa-fly,
-  .mx-tree-sway {
+  .mx-tree-sway,
+  .mx-bg-pan {
     animation: none !important;
   }
 }

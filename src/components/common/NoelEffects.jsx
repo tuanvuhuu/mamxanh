@@ -43,11 +43,11 @@ export default function NoelEffects({ enabled = true, musicOn = false, trackTitl
         className="no-print fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
       >
         <img
-          src="/images/santa-rudolph.gif"
+          src="/images/christmas-bg-hd.jpg"
           alt=""
-          className="w-full h-full object-cover opacity-[0.16]"
+          className="mx-bg-pan w-full h-full object-cover opacity-[0.22]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/35 to-white/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-white/30 to-white/60" />
       </div>
 
       {/* Lớp tuyết rơi & dải đèn phía trên */}
