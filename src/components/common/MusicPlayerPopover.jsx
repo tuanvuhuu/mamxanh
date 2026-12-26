@@ -131,13 +131,20 @@ export default function MusicPlayerPopover({
         </button>
       </div>
 
-      {/* Volume Slider */}
+      {/* Volume Slider (âm lượng nhạc trên web) */}
       <div className="flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-slate-50 border border-slate-100">
-        {volume <= 0.02 ? (
-          <VolumeX className="w-4 h-4 text-slate-400 shrink-0" />
-        ) : (
-          <Volume2 className="w-4 h-4 text-emerald-700 shrink-0" />
-        )}
+        <button
+          type="button"
+          onClick={() => setNoelVolume(volume <= 0.02 ? 0.7 : 0)}
+          title={volume <= 0.02 ? 'Bật lại tiếng' : 'Tắt tiếng nhanh'}
+          className="cursor-pointer shrink-0"
+        >
+          {volume <= 0.02 ? (
+            <VolumeX className="w-4 h-4 text-slate-400" />
+          ) : (
+            <Volume2 className="w-4 h-4 text-emerald-700" />
+          )}
+        </button>
         <input
           type="range"
           min={0}

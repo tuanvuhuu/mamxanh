@@ -234,6 +234,7 @@ export const THEME_PLAYLISTS = {
 };
 
 let ctx = null;
+let masterGain = null;
 let timerId = null;
 let currentTheme = 'noel';
 let trackIdx = 0;
@@ -277,22 +278,33 @@ function notify() {
   );
 }
 
+function ensureAudioCtx() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return false;
+  if (!ctx) {
+    ctx = new AudioCtx();
+    masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(masterVolume, ctx.currentTime);
+    masterGain.connect(ctx.destination);
+  }
+  return true;
+}
+
 function playTone(freq, durationSec, baseGain, type = 'sine') {
-  if (!ctx || ctx.state !== 'running' || masterVolume <= 0.01) return;
+  if (!ctx || !masterGain || ctx.state !== 'running') return;
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
-  const peak = Math.max(0.002, baseGain * masterVolume);
 
   osc.type = type;
   osc.frequency.setValueAtTime(freq, now);
 
   gain.gain.setValueAtTime(0.001, now);
-  gain.gain.exponentialRampToValueAtTime(peak, now + 0.025);
+  gain.gain.exponentialRampToValueAtTime(baseGain, now + 0.025);
   gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.2, durationSec * 0.94));
 
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(masterGain);
   activeOscs.add(osc);
   osc.onended = () => activeOscs.delete(osc);
   osc.start(now);
@@ -353,9 +365,7 @@ export function setMusicTheme(theme) {
 }
 
 export function startNoelMusic() {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return false;
-  if (!ctx) ctx = new AudioCtx();
+  if (!ensureAudioCtx()) return false;
   const wasPlaying = playing;
   playing = true;
   if (ctx.state === 'suspended') {
@@ -385,9 +395,7 @@ export function stopNoelMusic() {
 }
 
 export function playNoelTrack(index) {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return null;
-  if (!ctx) ctx = new AudioCtx();
+  if (!ensureAudioCtx()) return null;
 
   if (timerId) {
     window.clearTimeout(timerId);
@@ -427,6 +435,9 @@ export function prevNoelTrack() {
 
 export function setNoelVolume(v) {
   masterVolume = Math.max(0, Math.min(1, Number(v)));
+  if (ctx && masterGain) {
+    masterGain.gain.setTargetAtTime(masterVolume, ctx.currentTime, 0.02);
+  }
   notify();
 }
 
