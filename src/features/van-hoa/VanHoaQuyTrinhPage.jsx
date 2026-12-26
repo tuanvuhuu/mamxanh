@@ -8,7 +8,7 @@ const CHK_KEY = 'mx-vh-checklist-v1';
 const DEFAULT_CHK = { a1: true, a2: true, a3: true, a4: true, a5: true, a6: true, b: false };
 
 export default function VanHoaQuyTrinhPage() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [tab, setTab] = useState('a');
   const [checks, setChecks] = useState(() => {
     try {
@@ -47,10 +47,10 @@ export default function VanHoaQuyTrinhPage() {
       {/* Meta info */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
         {[
-          ['Tên trường', CULTURE_INFO.school],
-          ['Địa điểm', CULTURE_INFO.address],
-          ['Người phụ trách', CULTURE_INFO.manager],
-          ['Ngày hoàn thiện dự kiến', CULTURE_INFO.dueDate],
+          [lang === 'en' ? 'School Name' : 'Tên trường', CULTURE_INFO.school],
+          [lang === 'en' ? 'Location' : 'Địa điểm', CULTURE_INFO.address],
+          [lang === 'en' ? 'Content Lead' : 'Người phụ trách', CULTURE_INFO.manager],
+          [lang === 'en' ? 'Target Completion' : 'Ngày hoàn thiện dự kiến', CULTURE_INFO.dueDate],
         ].map(([k, v], i) => (
           <div
             key={k}
@@ -69,9 +69,9 @@ export default function VanHoaQuyTrinhPage() {
       {/* Tabs */}
       <div className="no-print flex flex-wrap gap-2 mb-6">
         {[
-          ['a', 'A · Văn hoá nhà trường', Sparkles],
-          ['b', 'B · Quy trình từng vị trí', Users],
-          ['c', 'C · Kiểm tra & Ký duyệt', CheckSquare],
+          ['a', lang === 'en' ? 'A · School Culture' : 'A · Văn hoá nhà trường', Sparkles],
+          ['b', lang === 'en' ? 'B · Role SOPs' : 'B · Quy trình từng vị trí', Users],
+          ['c', lang === 'en' ? 'C · Review & Sign-off' : 'C · Kiểm tra & Ký duyệt', CheckSquare],
         ].map(([id, label, Icon]) => (
           <button
             key={id}
@@ -94,23 +94,23 @@ export default function VanHoaQuyTrinhPage() {
         <div className="space-y-6">
           <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-orange-50/70 p-6 sm:p-8 text-center shadow-xs">
             <small className="text-xs font-extrabold uppercase tracking-widest text-orange-600">
-              A1 · Khẩu hiệu
+              {lang === 'en' ? 'A1 · School Slogan' : 'A1 · Khẩu hiệu'}
             </small>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-1">
-              “{CULTURE_INFO.slogan}”
+              “{lang === 'en' ? t.slogan : CULTURE_INFO.slogan}”
             </h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-4">
             <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/30 p-5 sm:p-6 shadow-xs">
               <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">
-                A2 · Tầm nhìn (5 – 10 năm)
+                {lang === 'en' ? 'A2 · Vision (5 – 10 Years)' : 'A2 · Tầm nhìn (5 – 10 năm)'}
               </p>
               <p className="text-slate-700 leading-relaxed">{CULTURE_INFO.vision}</p>
             </div>
             <div className="rounded-3xl border border-orange-100 bg-gradient-to-br from-orange-50/50 via-white to-amber-50/30 p-5 sm:p-6 shadow-xs">
               <p className="text-xs font-extrabold uppercase tracking-wider text-orange-700 mb-2">
-                A3 · Sứ mệnh
+                {lang === 'en' ? 'A3 · Mission' : 'A3 · Sứ mệnh'}
               </p>
               <p className="text-slate-700 leading-relaxed">{CULTURE_INFO.mission}</p>
             </div>
@@ -118,7 +118,7 @@ export default function VanHoaQuyTrinhPage() {
 
           <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 sm:p-6 shadow-xs">
             <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">
-              A5 · Triết lý giáo dục
+              {lang === 'en' ? 'A5 · Educational Philosophy' : 'A5 · Triết lý giáo dục'}
             </p>
             <p className="text-slate-900 font-bold text-base sm:text-lg leading-relaxed">
               {CULTURE_INFO.philosophy}
