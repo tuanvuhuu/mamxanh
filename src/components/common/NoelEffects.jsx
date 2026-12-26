@@ -78,14 +78,12 @@ export default function NoelEffects({ enabled = true, musicOn = false, trackTitl
         ))}
       </div>
 
-      {/* Tranh màu nước Ông già Noel & Tuần lộc bay nhấp nhô kèm vệt sao lấp lánh */}
-      <div className="mx-santa-fly absolute top-[62px] left-0 flex items-center gap-1">
-        <span className="mx-twinkle-dot text-amber-400 text-xs">✦</span>
-        <span className="mx-twinkle-dot text-orange-400 text-[10px]" style={{ '--tdelay': '0.5s' }}>✦</span>
+      {/* Ảnh động GIF Ông già Noel & Tuần lộc (100 khung hình) bay lướt nhẹ phía trên */}
+      <div className="mx-santa-fly absolute top-[66px] left-0 rounded-2xl border-2 border-white/90 shadow-md overflow-hidden bg-sky-100">
         <img
-          src="/images/santa-sleigh.jpg"
-          alt=""
-          className="w-36 sm:w-52 h-auto object-contain mix-blend-multiply opacity-95"
+          src="/images/santa-rudolph.gif"
+          alt="Ông già Noel và tuần lộc"
+          className="w-36 sm:w-44 h-auto block"
         />
       </div>
 
