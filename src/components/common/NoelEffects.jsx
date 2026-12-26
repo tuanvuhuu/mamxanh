@@ -1,82 +1,93 @@
 import { useEffect, useState } from 'react';
 
-const BG_SCENES = [
-  '/images/pinterest-noel-1.jpg',
-  '/images/pinterest-noel-2.jpg',
-  '/images/pinterest-noel-3.jpg',
-  '/images/pinterest-noel-4.jpg',
-  '/images/pinterest-noel-5.jpg',
-  '/images/pinterest-noel-6.jpg',
-  '/images/pinterest-noel-7.jpg',
-  '/images/pinterest-noel-8.jpg',
-  '/images/pinterest-noel-9.jpg',
-  '/images/pinterest-noel-10.jpg',
-];
+export const THEME_CONFIG = {
+  noel: {
+    id: 'noel',
+    label: 'Noel',
+    badge: 'Merry Christmas',
+    scenes: Array.from({ length: 10 }, (_, i) => `/images/pinterest-noel-${i + 1}.jpg`),
+    lights: ['bg-emerald-500', 'bg-orange-500', 'bg-amber-400', 'bg-rose-400'],
+    particleColors: ['text-sky-400/80', 'text-amber-400/85'],
+    glyphs: ['❄', '❅', '✦', '•'],
+  },
+  lunar: {
+    id: 'lunar',
+    label: 'Lunar New Year',
+    badge: 'Happy Lunar New Year',
+    scenes: Array.from({ length: 8 }, (_, i) => `/images/lunar-${i + 1}.jpg`),
+    lights: ['bg-red-500', 'bg-amber-400', 'bg-orange-500', 'bg-rose-500'],
+    particleColors: ['text-rose-400/85', 'text-amber-400/90'],
+    glyphs: ['🌸', '✿', '✦', '•'],
+  },
+  nature: {
+    id: 'nature',
+    label: 'Nature',
+    badge: 'Mầm Xanh Nature',
+    scenes: Array.from({ length: 8 }, (_, i) => `/images/nature-${i + 1}.jpg`),
+    lights: ['bg-emerald-500', 'bg-lime-500', 'bg-teal-400', 'bg-amber-300'],
+    particleColors: ['text-emerald-500/80', 'text-amber-400/80'],
+    glyphs: ['🍃', '🌿', '✦', '•'],
+  },
+};
 
-const FLAKES = Array.from({ length: 24 }, (_, i) => ({
+const PARTICLES = Array.from({ length: 24 }, (_, i) => ({
   id: i,
-  mobile: i % 2 === 0, // 12 bông tuyết nhẹ trên mobile, 24 trên desktop
+  mobile: i % 2 === 0,
   left: `${(i * 4.1 + (i % 3) * 1.3) % 96}%`,
   size: 11 + (i % 4) * 3,
   dur: `${10 + (i % 5) * 2.4}s`,
   delay: `${-((i * 1.35) % 12)}s`,
   sway: `${(i % 2 === 0 ? 1 : -1) * (14 + (i % 4) * 5)}px`,
-  opacity: i % 3 === 0 ? 0.65 : 0.38,
-  color: i % 6 === 0 ? 'text-amber-400/85' : 'text-sky-400/80',
-  glyph: i % 6 === 0 ? '✦' : i % 4 === 0 ? '❅' : i % 2 === 0 ? '❄' : '•',
+  opacity: i % 3 === 0 ? 0.65 : 0.4,
 }));
 
 const LIGHTS = Array.from({ length: 16 }, (_, i) => ({
   id: i,
   mobile: i % 2 === 0,
-  color:
-    i % 4 === 0
-      ? 'bg-emerald-500'
-      : i % 4 === 1
-      ? 'bg-orange-500'
-      : i % 4 === 2
-      ? 'bg-amber-400'
-      : 'bg-rose-400',
   dur: `${1.7 + (i % 3) * 0.45}s`,
   delay: `${(i % 4) * 0.3}s`,
 }));
 
 /**
- * Theme Giáng sinh (Noel):
- * - Slideshow ảnh nền HD chuyển cảnh crossfade mượt mỗi 5 giây
- * - Dải đèn 4 màu & tuyết rơi tối ưu GPU 60fps
- * - Badge trạng thái nhạc Noel
+ * Hiệu ứng theo Theme (Noel, Lunar New Year, Nature):
+ * - Slideshow ảnh nền HD 16:9 đổi ngẫu nhiên mỗi 10 giây (crossfade 1s)
+ * - Hạt rơi & dải đèn theo từng chủ đề tối ưu GPU 60fps
  */
-export default function NoelEffects({ enabled = true, musicOn = false, trackTitle = '' }) {
-  const [sceneIdx, setSceneIdx] = useState(() =>
-    Math.floor(Math.random() * BG_SCENES.length)
-  );
+export default function NoelEffects({
+  theme = 'noel',
+  musicOn = false,
+  trackTitle = '',
+}) {
+  const cfg = THEME_CONFIG[theme];
+  const [sceneIdx, setSceneIdx] = useState(0);
 
   useEffect(() => {
-    if (!enabled || BG_SCENES.length <= 1) return undefined;
+    if (!cfg) return undefined;
+    setSceneIdx(Math.floor(Math.random() * cfg.scenes.length));
     const id = window.setInterval(() => {
       setSceneIdx((prev) => {
+        if (cfg.scenes.length <= 1) return 0;
         let next = prev;
         while (next === prev) {
-          next = Math.floor(Math.random() * BG_SCENES.length);
+          next = Math.floor(Math.random() * cfg.scenes.length);
         }
         return next;
       });
     }, 10000);
     return () => window.clearInterval(id);
-  }, [enabled]);
+  }, [theme]);
 
-  if (!enabled) return null;
+  if (!cfg) return null;
 
   return (
     <>
-      {/* Slideshow ảnh nền Giáng sinh HD (chuyển mượt 5s/ảnh) */}
+      {/* Slideshow ảnh nền HD (đổi ngẫu nhiên 10s/ảnh) */}
       <div
         aria-hidden="true"
         style={{ contain: 'strict' }}
         className="no-print fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
       >
-        {BG_SCENES.map((src, idx) => (
+        {cfg.scenes.map((src, idx) => (
           <img
             key={src}
             src={src}
@@ -89,7 +100,7 @@ export default function NoelEffects({ enabled = true, musicOn = false, trackTitl
         <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/30" />
       </div>
 
-      {/* Lớp tuyết rơi & dải đèn phía trên */}
+      {/* Hạt rơi & dải đèn theo chủ đề */}
       <div
         aria-hidden="true"
         style={{ contain: 'strict' }}
@@ -100,9 +111,9 @@ export default function NoelEffects({ enabled = true, musicOn = false, trackTitl
             <span
               key={l.id}
               style={{ '--tdur': l.dur, '--tdelay': l.delay }}
-              className={`mx-twinkle-dot w-2 h-2 rounded-full ${l.color} ${
-                l.mobile ? 'inline-block' : 'hidden md:inline-block'
-              }`}
+              className={`mx-twinkle-dot w-2 h-2 rounded-full ${
+                cfg.lights[l.id % cfg.lights.length]
+              } ${l.mobile ? 'inline-block' : 'hidden md:inline-block'}`}
             />
           ))}
         </div>
@@ -110,33 +121,33 @@ export default function NoelEffects({ enabled = true, musicOn = false, trackTitl
         <div className="hidden md:flex items-center gap-2 fixed bottom-4 left-4">
           <div className="flex items-center gap-1.5 rounded-full bg-white/95 border border-emerald-200 px-3 py-1.5 shadow-xs">
             <span className="text-[11px] font-extrabold text-emerald-800">
-              Merry Christmas
+              {cfg.badge}
             </span>
             {musicOn && (
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-200 max-w-[190px] truncate">
-                ♪ {trackTitle || 'Christmas Music'}
+                ♪ {trackTitle || 'Music'}
               </span>
             )}
           </div>
         </div>
 
-        {FLAKES.map((f) => (
+        {PARTICLES.map((p) => (
           <span
-            key={f.id}
+            key={p.id}
             style={{
-              left: f.left,
+              left: p.left,
               top: '-5vh',
-              fontSize: `${f.size}px`,
-              opacity: f.opacity,
-              '--dur': f.dur,
-              '--delay': f.delay,
-              '--sway': f.sway,
+              fontSize: `${p.size}px`,
+              opacity: p.opacity,
+              '--dur': p.dur,
+              '--delay': p.delay,
+              '--sway': p.sway,
             }}
-            className={`mx-snowflake absolute ${f.color} ${
-              f.mobile ? 'inline-block' : 'hidden md:inline-block'
-            }`}
+            className={`mx-snowflake absolute ${
+              cfg.particleColors[p.id % cfg.particleColors.length]
+            } ${p.mobile ? 'inline-block' : 'hidden md:inline-block'}`}
           >
-            {f.glyph}
+            {cfg.glyphs[p.id % cfg.glyphs.length]}
           </span>
         ))}
       </div>

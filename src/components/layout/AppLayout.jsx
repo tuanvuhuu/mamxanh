@@ -22,14 +22,16 @@ export default function AppLayout({ children, user, onLogout }) {
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
-  const [noelOn, setNoelOn] = useState(() => {
+  const [theme, setTheme] = useState(() => {
     try {
-      const saved = localStorage.getItem('mx-noel-effect-v1');
-      return saved === null ? true : saved === '1';
+      const saved = localStorage.getItem('mx-theme-v1');
+      if (saved && ['noel', 'lunar', 'nature', 'off'].includes(saved)) return saved;
+      return 'noel';
     } catch {
-      return true;
+      return 'noel';
     }
   });
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [musicOn, setMusicOn] = useState(() => {
     try {
       const saved = localStorage.getItem('mx-noel-music-v1');
@@ -44,9 +46,9 @@ export default function AppLayout({ children, user, onLogout }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem('mx-noel-effect-v1', noelOn ? '1' : '0');
+      localStorage.setItem('mx-theme-v1', theme);
     } catch {}
-  }, [noelOn]);
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -87,9 +89,18 @@ export default function AppLayout({ children, user, onLogout }) {
     } else {
       startNoelMusic();
       setMusicOn(true);
-      if (!noelOn) setNoelOn(true);
     }
   };
+
+  const themeMeta =
+    theme === 'noel'
+      ? { label: 'Noel', Icon: Icons.Snowflake, cls: 'bg-emerald-50 border-emerald-200 text-emerald-700' }
+      : theme === 'lunar'
+      ? { label: 'Lunar New Year', Icon: Icons.Flower2, cls: 'bg-rose-50 border-rose-200 text-rose-700' }
+      : theme === 'nature'
+      ? { label: 'Nature', Icon: Icons.Leaf, cls: 'bg-lime-50 border-lime-200 text-emerald-800' }
+      : { label: 'Theme', Icon: Icons.Sparkles, cls: 'bg-white border-slate-200 text-slate-500' };
+  const ThemeIcon = themeMeta.Icon;
 
   const isActiveGroup = (item) => {
     if (item.to === pathname) return true;
@@ -100,7 +111,7 @@ export default function AppLayout({ children, user, onLogout }) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 relative">
       <PageWatermark />
-      <NoelEffects enabled={noelOn} musicOn={musicOn} trackTitle={trackTitle} />
+      <NoelEffects theme={theme} musicOn={musicOn} trackTitle={trackTitle} />
       <SproutCornerBadge />
       <header className="no-print sticky top-0 z-40 border-b border-emerald-100/80 bg-gradient-to-r from-emerald-50/70 via-white/75 to-orange-50/70 backdrop-blur-md shadow-xs">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -268,19 +279,56 @@ export default function AppLayout({ children, user, onLogout }) {
               />
             </div>
 
-            <button
-              type="button"
-              onClick={() => setNoelOn((v) => !v)}
-              title={noelOn ? 'Tắt hiệu ứng Noel' : 'Bật hiệu ứng Noel'}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold transition cursor-pointer ${
-                noelOn
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
-                  : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
-              }`}
-            >
-              <Icons.Snowflake className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Noel</span>
-            </button>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setThemeMenuOpen((v) => !v)}
+                title="Chọn giao diện hiệu ứng (Noel, Lunar New Year, Nature)"
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold transition cursor-pointer ${themeMeta.cls}`}
+              >
+                <ThemeIcon className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{themeMeta.label}</span>
+                <Icons.ChevronDown className="w-3 h-3 opacity-70" />
+              </button>
+
+              {themeMenuOpen && (
+                <div className="absolute right-0 top-full mt-2 z-50 w-52 rounded-3xl border border-emerald-100 bg-white/95 backdrop-blur p-2 shadow-xl space-y-1">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2.5 py-1">
+                    Chọn hiệu ứng nền
+                  </div>
+                  {[
+                    { id: 'noel', label: 'Noel (Christmas)', Icon: Icons.Snowflake, color: 'text-sky-600' },
+                    { id: 'lunar', label: 'Lunar New Year', Icon: Icons.Flower2, color: 'text-rose-600' },
+                    { id: 'nature', label: 'Nature (Mầm Xanh)', Icon: Icons.Leaf, color: 'text-emerald-700' },
+                    { id: 'off', label: 'Tắt hiệu ứng', Icon: Icons.EyeOff, color: 'text-slate-500' },
+                  ].map((opt) => {
+                    const OptIcon = opt.Icon;
+                    const active = theme === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          setTheme(opt.id);
+                          setThemeMenuOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl text-xs font-bold transition cursor-pointer ${
+                          active
+                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                            : 'text-slate-700 hover:bg-slate-50 border border-transparent'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <OptIcon className={`w-4 h-4 ${opt.color}`} />
+                          {opt.label}
+                        </span>
+                        {active && <Icons.Check className="w-3.5 h-3.5 text-emerald-700" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
 
             {user && (
               <div className="hidden lg:flex items-center gap-2 pl-2 border-l border-slate-200">
