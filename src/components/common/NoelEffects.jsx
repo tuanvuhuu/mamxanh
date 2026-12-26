@@ -48,13 +48,21 @@ const LIGHTS = Array.from({ length: 16 }, (_, i) => ({
  * - Badge trạng thái nhạc Noel
  */
 export default function NoelEffects({ enabled = true, musicOn = false, trackTitle = '' }) {
-  const [sceneIdx, setSceneIdx] = useState(0);
+  const [sceneIdx, setSceneIdx] = useState(() =>
+    Math.floor(Math.random() * BG_SCENES.length)
+  );
 
   useEffect(() => {
     if (!enabled || BG_SCENES.length <= 1) return undefined;
     const id = window.setInterval(() => {
-      setSceneIdx((prev) => (prev + 1) % BG_SCENES.length);
-    }, 5000);
+      setSceneIdx((prev) => {
+        let next = prev;
+        while (next === prev) {
+          next = Math.floor(Math.random() * BG_SCENES.length);
+        }
+        return next;
+      });
+    }, 10000);
     return () => window.clearInterval(id);
   }, [enabled]);
 
