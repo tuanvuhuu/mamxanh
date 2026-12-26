@@ -154,25 +154,25 @@ export default function AppLayout({ children, user, onLogout }) {
         ref={headerRef}
         className="no-print sticky top-0 z-40 w-full border-b border-emerald-100/80 bg-gradient-to-r from-emerald-50/70 via-white/75 to-orange-50/70 backdrop-blur-md shadow-xs"
       >
-        <div className="mx-auto max-w-[1380px] px-3 sm:px-5 h-16 flex items-center justify-between gap-2 xl:gap-4">
-          <Link to="/" className="flex items-center gap-2 shrink-0">
+        <div className="mx-auto max-w-[1380px] px-3 sm:px-5 h-16 flex items-center justify-between gap-3">
+          <Link to="/" className="flex items-center gap-2 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 rounded-xl">
             <img
               src="/logo/logo.png"
               alt="Mầm Xanh Preschool"
-              className="h-10 w-10 xl:h-11 xl:w-11 rounded-xl object-contain"
+              className="h-10 w-10 2xl:h-11 2xl:w-11 rounded-xl object-contain"
             />
             <div className="leading-tight">
-              <span className="font-display text-base xl:text-lg font-extrabold text-slate-900 block whitespace-nowrap">
+              <span className="font-display text-base 2xl:text-lg font-extrabold text-slate-900 block whitespace-nowrap">
                 Mầm Xanh
               </span>
-              <span className="text-[11px] font-semibold text-emerald-700 hidden xl:block whitespace-nowrap">
+              <span className="text-[11px] font-semibold text-emerald-700 hidden 2xl:block whitespace-nowrap">
                 {t.brandSub}
               </span>
             </div>
           </Link>
 
           {/* Desktop Menu + Submenu */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0" aria-label="Điều hướng chính">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0" aria-label="Điều hướng chính">
             {NAV_MENU.map((item) => {
               const active = isActiveGroup(item);
               if (!item.sub) {
@@ -180,7 +180,7 @@ export default function AppLayout({ children, user, onLogout }) {
                   <Link
                     key={item.id}
                     to={item.to}
-                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-bold whitespace-nowrap shrink-0 transition ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-2 rounded-full text-[13px] 2xl:text-sm font-bold whitespace-nowrap shrink-0 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 ${
                       active
                         ? 'bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-800 border border-emerald-200 shadow-xs'
                         : 'text-slate-700 hover:bg-emerald-50/50 hover:text-emerald-700 border border-transparent'
@@ -211,7 +211,7 @@ export default function AppLayout({ children, user, onLogout }) {
                       setThemeMenuOpen(false);
                       setMusicMenuOpen(false);
                     }}
-                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-2 rounded-full text-[13px] 2xl:text-sm font-bold whitespace-nowrap transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 ${
                       active
                         ? 'bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-800 border border-emerald-200 shadow-xs'
                         : 'text-slate-700 hover:bg-emerald-50/50 hover:text-emerald-700 border border-transparent'
@@ -307,7 +307,7 @@ export default function AppLayout({ children, user, onLogout }) {
                   setOpenMenu(null);
                 }}
                 title="Mở danh sách nhạc Noel & không lời"
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 ${
                   musicOn
                     ? 'bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100'
                     : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
@@ -344,7 +344,7 @@ export default function AppLayout({ children, user, onLogout }) {
                   setOpenMenu(null);
                 }}
                 title="Chọn giao diện hiệu ứng (Noel, Lunar New Year, Nature)"
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap transition cursor-pointer ${themeMeta.cls}`}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 ${themeMeta.cls}`}
               >
                 <ThemeIcon className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden xl:inline">{themeMeta.label}</span>
@@ -394,7 +394,7 @@ export default function AppLayout({ children, user, onLogout }) {
               type="button"
               onClick={toggleLang}
               title={lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-emerald-200 bg-white hover:bg-emerald-50 text-xs font-extrabold text-emerald-800 whitespace-nowrap transition cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-emerald-200 bg-white hover:bg-emerald-50 text-xs font-extrabold text-emerald-800 whitespace-nowrap transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60"
             >
               <Icons.Languages className="w-3.5 h-3.5 text-orange-600 shrink-0" />
               <span>{lang.toUpperCase()}</span>
@@ -402,7 +402,7 @@ export default function AppLayout({ children, user, onLogout }) {
 
             {user && (
               <div className="hidden lg:flex items-center gap-2 pl-2 border-l border-slate-200">
-                <div className="hidden xl:block text-right leading-tight max-w-[125px]">
+                <div className="hidden 2xl:block text-right leading-tight max-w-[125px]">
                   <span className="block text-xs font-extrabold text-slate-800 truncate">
                     {user.name}
                   </span>
@@ -414,10 +414,10 @@ export default function AppLayout({ children, user, onLogout }) {
                   type="button"
                   onClick={onLogout}
                   title={t.signOut}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:border-orange-300 hover:text-orange-700 hover:bg-orange-50 whitespace-nowrap transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:border-orange-300 hover:text-orange-700 hover:bg-orange-50 whitespace-nowrap transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
                 >
                   <Icons.LogOut className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t.logout}</span>
+                  <span className="hidden xl:inline">{t.logout}</span>
                 </button>
               </div>
             )}
