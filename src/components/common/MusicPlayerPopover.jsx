@@ -25,6 +25,7 @@ export default function MusicPlayerPopover({
   playerState,
   musicOn,
   onTogglePlay,
+  onSelectTrack,
 }) {
   if (!open) return null;
 
@@ -81,7 +82,11 @@ export default function MusicPlayerPopover({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => prevNoelTrack()}
+            onClick={() => {
+              const prevIdx = trackIdx - 1;
+              if (onSelectTrack) onSelectTrack(prevIdx);
+              else prevNoelTrack();
+            }}
             title="Bài trước"
             className="w-9 h-9 rounded-full border border-slate-200 hover:border-emerald-500 flex items-center justify-center text-slate-700 cursor-pointer"
           >
@@ -97,7 +102,14 @@ export default function MusicPlayerPopover({
           </button>
           <button
             type="button"
-            onClick={() => nextNoelTrack()}
+            onClick={() => {
+              if (onSelectTrack) {
+                const next = nextNoelTrack();
+                if (next) onSelectTrack(-999);
+              } else {
+                nextNoelTrack();
+              }
+            }}
             title="Bài tiếp theo"
             className="w-9 h-9 rounded-full border border-slate-200 hover:border-emerald-500 flex items-center justify-center text-slate-700 cursor-pointer"
           >
@@ -151,7 +163,10 @@ export default function MusicPlayerPopover({
             <button
               key={item.id}
               type="button"
-              onClick={() => playNoelTrack(idx)}
+              onClick={() => {
+                if (onSelectTrack) onSelectTrack(idx);
+                else playNoelTrack(idx);
+              }}
               className={`w-full text-left px-3 py-2 rounded-2xl border transition flex items-center justify-between gap-2 cursor-pointer ${
                 active
                   ? 'bg-gradient-to-r from-emerald-50 to-orange-50/60 border-emerald-200 text-emerald-900'

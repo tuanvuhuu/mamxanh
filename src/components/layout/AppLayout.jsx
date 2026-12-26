@@ -8,6 +8,7 @@ import SproutCornerBadge from '../common/SproutEffect';
 import MusicPlayerPopover from '../common/MusicPlayerPopover';
 import {
   getNoelPlayerState,
+  playNoelTrack,
   setMusicTheme,
   startNoelMusic,
   stopNoelMusic,
@@ -278,6 +279,10 @@ export default function AppLayout({ children, user, onLogout }) {
                 playerState={playerState}
                 musicOn={musicOn}
                 onTogglePlay={toggleMusic}
+                onSelectTrack={(idx) => {
+                  if (!musicOn) setMusicOn(true);
+                  if (idx !== -999) playNoelTrack(idx);
+                }}
               />
             </div>
 

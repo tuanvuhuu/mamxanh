@@ -243,6 +243,17 @@ let masterVolume = 0.7;
 let shuffle = false;
 let repeatOne = false;
 const listeners = new Set();
+const activeOscs = new Set();
+
+function stopActiveNotes() {
+  activeOscs.forEach((osc) => {
+    try {
+      osc.stop();
+      osc.disconnect();
+    } catch {}
+  });
+  activeOscs.clear();
+}
 
 function activeList() {
   return THEME_PLAYLISTS[currentTheme] || THEME_PLAYLISTS.noel;
@@ -282,6 +293,8 @@ function playTone(freq, durationSec, baseGain, type = 'sine') {
 
   osc.connect(gain);
   gain.connect(ctx.destination);
+  activeOscs.add(osc);
+  osc.onended = () => activeOscs.delete(osc);
   osc.start(now);
   osc.stop(now + durationSec);
 }
@@ -328,9 +341,13 @@ export function setMusicTheme(theme) {
   currentTheme = mapped;
   trackIdx = 0;
   noteIdx = 0;
+  stopActiveNotes();
+  if (timerId) {
+    window.clearTimeout(timerId);
+    timerId = null;
+  }
   notify();
   if (playing) {
-    if (timerId) window.clearTimeout(timerId);
     scheduleNext();
   }
 }
@@ -339,11 +356,20 @@ export function startNoelMusic() {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!AudioCtx) return false;
   if (!ctx) ctx = new AudioCtx();
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-  if (!playing) {
-    playing = true;
+  const wasPlaying = playing;
+  playing = true;
+  if (ctx.state === 'suspended') {
+    ctx.resume().then(() => {
+      if (playing && !timerId) {
+        scheduleNext();
+      }
+    }).catch(() => {});
+  }
+  if (!wasPlaying) {
     notify();
-    scheduleNext();
+    if (ctx.state === 'running' && !timerId) {
+      scheduleNext();
+    }
   }
   return true;
 }
@@ -354,17 +380,36 @@ export function stopNoelMusic() {
     window.clearTimeout(timerId);
     timerId = null;
   }
+  stopActiveNotes();
   notify();
 }
 
 export function playNoelTrack(index) {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!ctx) ctx = new AudioCtx();
+
+  if (timerId) {
+    window.clearTimeout(timerId);
+    timerId = null;
+  }
+  stopActiveNotes();
+
   const list = activeList();
   trackIdx = ((index % list.length) + list.length) % list.length;
   noteIdx = 0;
-  if (timerId) window.clearTimeout(timerId);
-  startNoelMusic();
+  playing = true;
   notify();
-  scheduleNext();
+
+  if (ctx.state === 'suspended') {
+    ctx.resume().then(() => {
+      if (playing && !timerId) {
+        scheduleNext();
+      }
+    }).catch(() => {});
+  } else {
+    scheduleNext();
+  }
   return list[trackIdx];
 }
 
