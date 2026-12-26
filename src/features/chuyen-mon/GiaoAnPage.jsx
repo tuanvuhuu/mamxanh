@@ -3,6 +3,7 @@ import { FileDown, Printer } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import CurriculumFilterBar from '../../components/common/CurriculumFilterBar';
 import { MAM_XANH_CLASSES } from '../../data/classes';
+import { getPastelTheme } from '../../data/pastelThemes';
 import { getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBridge';
 import { useLang } from '../../data/i18n';
 
@@ -118,11 +119,7 @@ export default function GiaoAnPage() {
           return (
             <div
               key={i}
-              className={`rounded-3xl border bg-gradient-to-br p-5 sm:p-6 shadow-xs space-y-2.5 ${
-                i % 2 === 0
-                  ? 'from-emerald-50/50 via-white to-teal-50/30 border-emerald-100'
-                  : 'from-orange-50/50 via-white to-amber-50/30 border-orange-100'
-              }`}
+              className={`rounded-3xl border bg-gradient-to-br p-5 sm:p-6 shadow-xs space-y-2.5 ${getPastelTheme(i).bg}`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-extrabold text-emerald-800">

@@ -2,25 +2,8 @@ import { Link } from 'react-router-dom';
 import * as Icons from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { NAV_MENU } from '../../data/menu';
+import { getPastelTheme } from '../../data/pastelThemes';
 import { useLang } from '../../data/i18n';
-
-const CARD_THEMES = [
-  {
-    bg: 'from-orange-50/80 via-white to-amber-50/40 border-orange-100 hover:border-orange-300',
-    icon: 'bg-orange-100/80 text-orange-700 border-orange-200',
-    blob: 'bg-orange-200/30',
-  },
-  {
-    bg: 'from-emerald-50/80 via-white to-teal-50/40 border-emerald-100 hover:border-emerald-300',
-    icon: 'bg-emerald-100/80 text-emerald-800 border-emerald-200',
-    blob: 'bg-emerald-200/30',
-  },
-  {
-    bg: 'from-teal-50/75 via-white to-sky-50/40 border-teal-100 hover:border-teal-300',
-    icon: 'bg-teal-100/80 text-teal-800 border-teal-200',
-    blob: 'bg-teal-200/30',
-  },
-];
 
 export default function QuanLyHubPage() {
   const { lang, t } = useLang();
@@ -38,7 +21,7 @@ export default function QuanLyHubPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {items.map((item, idx) => {
           const Icon = Icons[item.icon] || Icons.FileText;
-          const theme = CARD_THEMES[idx % CARD_THEMES.length];
+          const theme = getPastelTheme(idx);
           const inner = (
             <>
               <span

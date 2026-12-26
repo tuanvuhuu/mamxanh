@@ -13,6 +13,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { MAM_XANH_CLASSES } from '../../data/classes';
+import { getPastelTheme } from '../../data/pastelThemes';
 
 const QUICK_TOOLS = [
   {
@@ -281,9 +282,7 @@ export default function HomePage() {
                   <Link
                     to={`/ke-hoach-tuan?age=${c.id}`}
                     className={`w-full flex-1 rounded-3xl border bg-gradient-to-br p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 ${
-                      c.tone === 'warm'
-                        ? 'from-orange-50/70 via-white to-amber-50/40 border-orange-100 hover:border-orange-300'
-                        : 'from-emerald-50/70 via-white to-teal-50/40 border-emerald-100 hover:border-emerald-300'
+                      getPastelTheme(idx).bg
                     }`}
                   >
                     <span
@@ -330,7 +329,7 @@ export default function HomePage() {
                 </span>
                 <Link
                   to={`/ke-hoach-tuan?age=${c.id}`}
-                  className="block rounded-2xl border border-slate-200 bg-white p-4 hover:border-emerald-500 hover:shadow-sm transition"
+                  className={`block rounded-3xl border bg-gradient-to-br p-4 hover:shadow-sm transition ${getPastelTheme(idx).bg}`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-base font-extrabold text-slate-900">
@@ -387,16 +386,17 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
-          {visibleTools.map((item) => {
+          {visibleTools.map((item, idx) => {
             const Icon = item.icon;
+            const theme = getPastelTheme(idx);
             const inner = (
               <>
                 <span
                   aria-hidden="true"
-                  className={`absolute -top-8 -right-8 w-28 h-28 rounded-full ${item.blob} transition-transform duration-300 group-hover:scale-125`}
+                  className={`absolute -top-8 -right-8 w-28 h-28 rounded-full ${theme.blob} transition-transform duration-300 group-hover:scale-125`}
                 />
                 <div className="relative flex items-center justify-between gap-2">
-                  <span className={`w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs ${item.tone}`}>
+                  <span className={`w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs ${theme.icon}`}>
                     <Icon className="w-5 h-5" />
                   </span>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/80 border border-slate-200/70 text-slate-600">
@@ -415,7 +415,7 @@ export default function HomePage() {
                 </span>
               </>
             );
-            const cls = `group relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 ${item.cardBg}`;
+            const cls = `group relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 ${theme.bg}`;
             return item.to ? (
               <Link key={item.title} to={item.to} className={cls}>
                 {inner}

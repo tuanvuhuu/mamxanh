@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Printer, CheckSquare, Users, Sparkles } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { CULTURE_INFO, ROLES_SUMMARY, ROLE_DETAILS } from '../../data/cultureData';
+import { getPastelTheme } from '../../data/pastelThemes';
 import { useLang } from '../../data/i18n';
 
 const CHK_KEY = 'mx-vh-checklist-v1';
@@ -131,11 +132,7 @@ export default function VanHoaQuyTrinhPage() {
               {CULTURE_INFO.values.map((v, i) => (
                 <div
                   key={v.name}
-                  className={`rounded-3xl border bg-gradient-to-br p-4 shadow-xs ${
-                    i % 2 === 0
-                      ? 'from-emerald-50/60 via-white to-teal-50/30 border-emerald-100'
-                      : 'from-orange-50/60 via-white to-amber-50/30 border-orange-100'
-                  }`}
+                  className={`rounded-3xl border bg-gradient-to-br p-4 shadow-xs ${getPastelTheme(i).bg}`}
                 >
                   <b className="font-display text-lg font-extrabold text-emerald-700 block mb-1">
                     {i + 1}. {v.name}

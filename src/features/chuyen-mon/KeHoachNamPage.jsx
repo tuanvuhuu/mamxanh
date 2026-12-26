@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FileDown, RotateCcw, Upload } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { MAM_XANH_CLASSES } from '../../data/classes';
+import { getPastelTheme } from '../../data/pastelThemes';
 import { getKHN } from '../../data/curriculumBridge';
 import { useLang } from '../../data/i18n';
 import { downloadYearPlanTemplate, parseYearPlanUpload } from '../../utils/planTemplate';
@@ -160,11 +161,7 @@ export default function KeHoachNamPage() {
             {(ageData.mt || []).map((items, idx) => (
               <div
                 key={idx}
-                className={`rounded-3xl border bg-gradient-to-br p-5 shadow-xs ${
-                  idx % 2 === 0
-                    ? 'from-emerald-50/70 via-white to-teal-50/30 border-emerald-100'
-                    : 'from-orange-50/70 via-white to-amber-50/30 border-orange-100'
-                }`}
+                className={`rounded-3xl border bg-gradient-to-br p-5 shadow-xs ${getPastelTheme(idx).bg}`}
               >
                 <p className="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/90 border border-slate-200/70 text-emerald-800 mb-3">
                   {(lang === 'en' ? DOMAINS_EN[idx] : DOMAINS[idx]) || `Domain ${idx + 1}`}
