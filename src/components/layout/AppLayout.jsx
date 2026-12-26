@@ -102,7 +102,7 @@ export default function AppLayout({ children, user, onLogout }) {
       <PageWatermark />
       <NoelEffects enabled={noelOn} musicOn={musicOn} trackTitle={trackTitle} />
       <SproutCornerBadge />
-      <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="no-print sticky top-0 z-40 border-b border-emerald-100/80 bg-gradient-to-r from-emerald-50/70 via-white/75 to-orange-50/70 backdrop-blur-md shadow-xs">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
             <img
