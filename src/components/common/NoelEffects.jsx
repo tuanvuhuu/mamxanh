@@ -1,23 +1,16 @@
 import { useEffect, useState } from 'react';
 
 const BG_SCENES = [
-  '/images/christmas-bg-hd.jpg',
-  '/images/santa-sleigh.jpg',
-  '/images/christmas-bg-2.jpg',
-  '/images/christmas-bg-3.jpg',
-  '/images/christmas-bg-4.jpg',
-  '/images/christmas-bg-5.jpg',
-  '/images/christmas-bg-6.jpg',
-  '/images/christmas-bg-7.jpg',
-  '/images/christmas-bg-8.jpg',
-  '/images/christmas-bg-9.jpg',
-  '/images/christmas-bg-3.jpg',
-  '/images/christmas-bg-4.jpg',
-  '/images/christmas-bg-5.jpg',
-  '/images/christmas-bg-6.jpg',
-  '/images/christmas-bg-7.jpg',
-  '/images/christmas-bg-8.jpg',
-  '/images/christmas-bg-9.jpg',
+  '/images/pinterest-noel-1.jpg',
+  '/images/pinterest-noel-2.jpg',
+  '/images/pinterest-noel-3.jpg',
+  '/images/pinterest-noel-4.jpg',
+  '/images/pinterest-noel-5.jpg',
+  '/images/pinterest-noel-6.jpg',
+  '/images/pinterest-noel-7.jpg',
+  '/images/pinterest-noel-8.jpg',
+  '/images/pinterest-noel-9.jpg',
+  '/images/pinterest-noel-10.jpg',
 ];
 
 const FLAKES = Array.from({ length: 24 }, (_, i) => ({
