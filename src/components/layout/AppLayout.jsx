@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import * as Icons from 'lucide-react';
 import { NAV_MENU } from '../../data/menu';
+import { useLang } from '../../data/i18n';
 import PageWatermark from '../common/PageWatermark';
 import NoelEffects from '../common/NoelEffects';
 import SproutCornerBadge from '../common/SproutEffect';
@@ -22,6 +23,7 @@ function DynIcon({ name, className = 'w-4 h-4' }) {
 
 export default function AppLayout({ children, user, onLogout }) {
   const { pathname } = useLocation();
+  const { lang, toggleLang, t } = useLang();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
   const [theme, setTheme] = useState(() => {
@@ -129,7 +131,7 @@ export default function AppLayout({ children, user, onLogout }) {
                 Mầm Xanh
               </span>
               <span className="text-[11px] font-semibold text-emerald-700 hidden sm:block">
-                Preschool · Lạc Đạo
+                {t.brandSub}
               </span>
             </div>
           </Link>
@@ -150,7 +152,7 @@ export default function AppLayout({ children, user, onLogout }) {
                     }`}
                   >
                     <DynIcon name={item.icon} className="w-4 h-4" />
-                    {item.label}
+                    {t.nav[item.id] || item.label}
                   </Link>
                 );
               }
@@ -173,7 +175,7 @@ export default function AppLayout({ children, user, onLogout }) {
                     }`}
                   >
                     <DynIcon name={item.icon} className="w-4 h-4" />
-                    {item.label}
+                    {t.nav[item.id] || item.label}
                     <Icons.ChevronDown
                       className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                     />
@@ -188,14 +190,14 @@ export default function AppLayout({ children, user, onLogout }) {
                       <div className="rounded-3xl border border-emerald-100 bg-white/95 backdrop-blur p-3.5 shadow-xl">
                         <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 px-2">
                           <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-                            {item.label}
+                            {t.nav[item.id] || item.label}
                           </span>
                           <Link
                             to={item.to}
                             onClick={() => setOpenMenu(null)}
                             className="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 transition"
                           >
-                            Xem tất cả →
+                            {t.viewAll}
                           </Link>
                         </div>
                         <div
@@ -269,7 +271,7 @@ export default function AppLayout({ children, user, onLogout }) {
                 ) : (
                   <Icons.Music className="w-3.5 h-3.5" />
                 )}
-                <span className="hidden sm:inline">Nhạc</span>
+                <span className="hidden sm:inline">{t.music}</span>
                 <Icons.ChevronDown className="w-3 h-3 opacity-70" />
               </button>
 
@@ -307,7 +309,7 @@ export default function AppLayout({ children, user, onLogout }) {
                     { id: 'noel', label: 'Noel (Christmas)', Icon: Icons.Snowflake, color: 'text-sky-600' },
                     { id: 'lunar', label: 'Lunar New Year', Icon: Icons.Flower2, color: 'text-rose-600' },
                     { id: 'nature', label: 'Nature (Mầm Xanh)', Icon: Icons.Leaf, color: 'text-emerald-700' },
-                    { id: 'off', label: 'Tắt hiệu ứng', Icon: Icons.EyeOff, color: 'text-slate-500' },
+                    { id: 'off', label: t.themeOff, Icon: Icons.EyeOff, color: 'text-slate-500' },
                   ].map((opt) => {
                     const OptIcon = opt.Icon;
                     const active = theme === opt.id;
@@ -337,6 +339,16 @@ export default function AppLayout({ children, user, onLogout }) {
               )}
             </div>
 
+            <button
+              type="button"
+              onClick={toggleLang}
+              title={lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-emerald-200 bg-white hover:bg-emerald-50 text-xs font-extrabold text-emerald-800 transition cursor-pointer"
+            >
+              <Icons.Languages className="w-3.5 h-3.5 text-orange-600" />
+              <span>{lang.toUpperCase()}</span>
+            </button>
+
             {user && (
               <div className="hidden lg:flex items-center gap-2 pl-2 border-l border-slate-200">
                 <div className="text-right leading-tight">
@@ -350,11 +362,11 @@ export default function AppLayout({ children, user, onLogout }) {
                 <button
                   type="button"
                   onClick={onLogout}
-                  title="Đăng xuất"
+                  title={t.signOut}
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:border-orange-300 hover:text-orange-700 hover:bg-orange-50 transition cursor-pointer"
                 >
                   <Icons.LogOut className="w-3.5 h-3.5" />
-                  Thoát
+                  {t.logout}
                 </button>
               </div>
             )}
@@ -443,9 +455,9 @@ export default function AppLayout({ children, user, onLogout }) {
       <footer className="no-print border-t border-slate-200 bg-slate-50/60 py-6 pb-20 sm:pb-6 mt-10">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <span>
-            <b className="text-slate-700">Mầm Xanh Preschool</b> · Lạc Đạo – Hưng Yên · Nơi ươm mầm nhân cách và tài năng
+            <b className="text-slate-700">Mầm Xanh Preschool</b> · Lạc Đạo – Hưng Yên · {t.slogan}
           </span>
-          <span>Hệ thống điều hành &amp; học liệu nội bộ</span>
+          <span>{t.footerRight}</span>
         </div>
       </footer>
     </div>

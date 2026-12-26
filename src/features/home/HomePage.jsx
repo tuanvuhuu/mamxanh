@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useLang } from '../../data/i18n';
 import {
   HeartHandshake,
   CalendarDays,
@@ -112,19 +113,19 @@ const QUICK_TOOLS = [
   },
 ];
 
-const TOOL_FILTERS = [
-  { id: 'all', label: 'Tất cả' },
-  { id: 'edu', label: 'Chuyên môn' },
-  { id: 'admin', label: 'Quản trị & Tài chính' },
-  { id: 'care', label: 'Bán trú & Học liệu' },
-];
-
 export default function HomePage() {
+  const { t } = useLang();
   const [toolFilter, setToolFilter] = useState('all');
+  const TOOL_FILTERS = [
+    { id: 'all', label: t.filterAll },
+    { id: 'edu', label: t.filterEdu },
+    { id: 'admin', label: t.filterAdmin },
+    { id: 'care', label: t.filterCare },
+  ];
   const visibleTools =
     toolFilter === 'all'
       ? QUICK_TOOLS
-      : QUICK_TOOLS.filter((t) => t.group === toolFilter);
+      : QUICK_TOOLS.filter((item) => item.group === toolFilter);
 
   return (
     <div className="space-y-10">
@@ -132,44 +133,44 @@ export default function HomePage() {
       <section className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-orange-50/60 p-6 sm:p-10 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 space-y-4">
           <p className="text-xs font-extrabold uppercase tracking-widest text-orange-600">
-            Cổng điều hành nội bộ · Lạc Đạo – Hưng Yên
+            {t.heroEyebrow}
           </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-[1.15]">
             Mầm Xanh Preschool
-            <span className="block text-emerald-700 mt-1">Nơi ươm mầm nhân cách &amp; tài năng</span>
+            <span className="block text-emerald-700 mt-1">{t.heroSlogan}</span>
           </h1>
           <p className="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Toàn bộ kế hoạch năm học, kế hoạch tuần, giáo án chi tiết cho 5 nhóm lớp cùng bộ khung văn hoá – quy trình và công cụ quản lý trường đều mở sẵn để giáo viên và quản lý sử dụng ngay.
+            {t.heroDesc}
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               to="/van-hoa-quy-trinh"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm transition"
             >
-              Văn hoá &amp; Quy trình
+              {t.heroCta1}
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/ke-hoach-tuan"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition"
             >
-              Kế hoạch tuần (5 lớp)
+              {t.heroCta2}
             </Link>
             <Link
               to="/giao-an"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-emerald-50 text-slate-800 border border-slate-200 font-bold text-sm transition"
             >
-              Giáo án chi tiết
+              {t.heroCta3}
             </Link>
           </div>
         </div>
 
         <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
           {[
-            ['5 nhóm lớp', 'Dew · Leaf · Cloud · River · Mountain', 'from-emerald-50/70 via-white to-teal-50/40 border-emerald-100'],
-            ['9 tháng học', 'Tháng 9 – Tháng 5 (35 tuần)', 'from-orange-50/70 via-white to-amber-50/40 border-orange-100'],
-            ['5 vị trí', 'Quy trình & lịch ngày chuẩn hoá', 'from-teal-50/70 via-white to-emerald-50/40 border-teal-100'],
-            ['100% nội bộ', 'Mở sẵn toàn bộ, tự lưu trên máy', 'from-amber-50/70 via-white to-orange-50/40 border-orange-100'],
+            [t.kpi1Big, t.kpi1Sub, 'from-emerald-50/70 via-white to-teal-50/40 border-emerald-100'],
+            [t.kpi2Big, t.kpi2Sub, 'from-orange-50/70 via-white to-amber-50/40 border-orange-100'],
+            [t.kpi3Big, t.kpi3Sub, 'from-teal-50/70 via-white to-emerald-50/40 border-teal-100'],
+            [t.kpi4Big, t.kpi4Sub, 'from-amber-50/70 via-white to-orange-50/40 border-orange-100'],
           ].map(([big, sub, tone]) => (
             <div key={big} className={`rounded-3xl border bg-gradient-to-br p-5 shadow-xs ${tone}`}>
               <b className="font-display text-2xl font-extrabold text-emerald-800 block">{big}</b>
@@ -182,10 +183,10 @@ export default function HomePage() {
       {/* 5 Nhóm lớp - Timeline uốn lượn */}
       <section>
         <p className="text-xs font-extrabold uppercase tracking-widest text-orange-600">
-          Hệ thống lớp học Mầm Xanh Preschool
+          {t.classesEyebrow}
         </p>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-          Lộ trình 5 nhóm lớp · Chọn để xem kế hoạch &amp; giáo án
+          {t.classesTitle}
         </h2>
 
         {/* Desktop: Timeline uốn lượn ngang */}
@@ -267,7 +268,7 @@ export default function HomePage() {
                       {c.desc}
                     </p>
                     <span className="text-xs font-bold text-emerald-700 pt-1">
-                      Xem kế hoạch →
+                      {t.viewPlan}
                     </span>
                   </Link>
                 </div>
@@ -326,10 +327,10 @@ export default function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-widest text-orange-600">
-              Kho tài liệu &amp; công cụ nội bộ
+              {t.toolsEyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-              Mở ra là dùng ngay
+              {t.toolsTitle}
             </h2>
           </div>
 

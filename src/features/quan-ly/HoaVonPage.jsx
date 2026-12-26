@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import PageHeader from '../../components/layout/PageHeader';
+import { useLang } from '../../data/i18n';
 
 const fmt = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
 
 export default function HoaVonPage() {
+  const { t } = useLang();
   const [fixedCost, setFixedCost] = useState(45000000);
   const [tuition, setTuition] = useState(3500000);
   const [varCost, setVarCost] = useState(1100000);
@@ -14,9 +16,9 @@ export default function HoaVonPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Quản lý · Tài chính"
-        title="Tính điểm hòa vốn trường mầm non"
-        description="Ước tính nhanh số trẻ tối thiểu cần tuyển để bù đắp chi phí cố định hằng tháng."
+        eyebrow={t.hvEyebrow}
+        title={t.hvTitle}
+        description={t.hvDesc}
       />
 
       <div className="grid md:grid-cols-2 gap-6">

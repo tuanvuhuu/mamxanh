@@ -18,6 +18,7 @@ import {
   toggleNoelRepeatOne,
   toggleNoelShuffle,
 } from '../../utils/noelMusic';
+import { useLang } from '../../data/i18n';
 
 export default function MusicPlayerPopover({
   open,
@@ -27,6 +28,7 @@ export default function MusicPlayerPopover({
   onTogglePlay,
   onSelectTrack,
 }) {
+  const { t } = useLang();
   if (!open) return null;
 
   const { playlist = [], track, trackIdx, volume, shuffle, repeatOne } = playerState;
@@ -162,7 +164,7 @@ export default function MusicPlayerPopover({
       {/* Playlist theo Theme */}
       <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
         <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1 pb-1">
-          Playlist ({playlist.length} tracks)
+          {t.playlistLabel} ({playlist.length} {t.tracksUnit})
         </div>
         {playlist.map((item, idx) => {
           const active = idx === trackIdx;
@@ -197,7 +199,7 @@ export default function MusicPlayerPopover({
               </div>
               {active && musicOn && (
                 <span className="text-[10px] font-extrabold text-orange-600 shrink-0">
-                  Đang phát
+                  {t.playingNow}
                 </span>
               )}
             </button>

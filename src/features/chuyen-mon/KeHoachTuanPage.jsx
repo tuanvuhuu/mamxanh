@@ -8,6 +8,7 @@ import CurriculumFilterBar, {
 } from '../../components/common/CurriculumFilterBar';
 import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getKHN, getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBridge';
+import { useLang } from '../../data/i18n';
 import { downloadWeekPlanTemplate, parseWeekPlanUpload } from '../../utils/planTemplate';
 
 const LV = [
@@ -22,6 +23,7 @@ const THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
 const EDIT_KEY = 'mx-khtuan-edits-v1';
 
 export default function KeHoachTuanPage() {
+  const { t } = useLang();
   const [params] = useSearchParams();
   const initAge = Number(params.get('age'));
   const [ageIdx, setAgeIdx] = useState(initAge >= 0 && initAge <= 4 ? initAge : 0);
@@ -284,9 +286,9 @@ export default function KeHoachTuanPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Chuyên môn · Mầm Xanh Preschool"
-        title="Kế hoạch tuần (5 nhóm lớp)"
-        description="Bấm vào ô bất kỳ trên bảng để chỉnh sửa theo lớp mình; dữ liệu tự động lưu trên trình duyệt."
+        eyebrow={t.khnEyebrow}
+        title={t.khtTitle}
+        description={t.khtDesc}
       />
 
       {/* Bộ lọc 5 lớp / chọn theo lịch hoặc tháng-tuần */}
@@ -306,7 +308,7 @@ export default function KeHoachTuanPage() {
       {/* Thanh Zoom & Công cụ */}
       <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-emerald-50/50 px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-bold text-slate-500 mr-1">Thu phóng:</span>
+          <span className="text-xs font-bold text-slate-500 mr-1">{t.zoom}</span>
           <button
             type="button"
             onClick={() => setZoom((z) => Math.max(75, z - 10))}
@@ -348,7 +350,7 @@ export default function KeHoachTuanPage() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 bg-white text-emerald-800 text-xs font-bold hover:bg-emerald-50 cursor-pointer"
           >
             <FileDown className="w-3.5 h-3.5" />
-            Tải Template (.xlsx)
+            {t.downloadTpl}
           </button>
           <button
             type="button"
@@ -356,7 +358,7 @@ export default function KeHoachTuanPage() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
-            Upload kế hoạch
+            {t.uploadPlan}
           </button>
           <input
             ref={fileRef}
@@ -371,7 +373,7 @@ export default function KeHoachTuanPage() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer"
           >
             <Maximize2 className="w-3.5 h-3.5" />
-            Toàn màn hình
+            {t.fullscreen}
           </button>
           <button
             type="button"
@@ -379,7 +381,7 @@ export default function KeHoachTuanPage() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
-            In / PDF
+            {t.printPdf}
           </button>
           {!hasWeekData && (
             <button
@@ -388,7 +390,7 @@ export default function KeHoachTuanPage() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 text-xs font-bold hover:bg-orange-100 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              Gợi ý
+              {t.suggestBtn}
             </button>
           )}
         </div>

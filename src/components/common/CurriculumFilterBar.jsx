@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { MAM_XANH_CLASSES, SCHOOL_MONTHS } from '../../data/classes';
 import { pickAgeValue } from '../../data/curriculumBridge';
+import { useLang } from '../../data/i18n';
 
 export function getSchoolYear(month) {
   return month >= 9 ? 2026 : 2027;
@@ -101,6 +102,7 @@ export default function CurriculumFilterBar({
   onChangeClassName,
   showClassName = false,
 }) {
+  const { t } = useLang();
   const [mode, setMode] = useState('calendar'); // 'grid' | 'calendar'
   const safeW = weekIdx < weeks.length ? weekIdx : 0;
   const weekRanges = getMonthWeekRanges(month, weeks.length || 4);
@@ -147,7 +149,7 @@ export default function CurriculumFilterBar({
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-            1. Chọn nhóm lớp
+            {t.step1Class}
           </span>
           {showClassName && (
             <div className="flex items-center gap-2">
@@ -156,7 +158,7 @@ export default function CurriculumFilterBar({
                 id="mx-lop"
                 value={classNameValue}
                 onChange={(e) => onChangeClassName?.(e.target.value)}
-                placeholder="Tên lớp riêng (VD: Leaf 2)"
+                placeholder={t.classNamePh}
                 className="w-48 sm:w-56 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:border-emerald-600"
               />
             </div>
@@ -218,7 +220,7 @@ export default function CurriculumFilterBar({
             }`}
           >
             <CalendarDays className="w-3.5 h-3.5" />
-            Chọn theo Lịch
+            {t.modeCalendar}
           </button>
           <button
             type="button"
@@ -230,7 +232,7 @@ export default function CurriculumFilterBar({
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
-            Theo Tháng & Tuần
+            {t.modeGrid}
           </button>
         </div>
 
@@ -266,10 +268,10 @@ export default function CurriculumFilterBar({
               </button>
               <div className="text-center">
                 <b className="font-display text-base text-emerald-900">
-                  Tháng {month} / {year}
+                  {t.monthLabel} {month} / {year}
                 </b>
                 <span className="block text-[10px] font-semibold text-slate-500">
-                  Bấm vào một ngày bất kỳ để chọn tuần
+                  {t.pickDayHint}
                 </span>
               </div>
               <button
@@ -352,7 +354,7 @@ export default function CurriculumFilterBar({
             {/* Nhảy nhanh tới ngày */}
             <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70">
               <label htmlFor="mx-jump-date" className="text-[11px] font-bold text-slate-500">
-                Chọn ngày:
+                {t.jumpDate}
               </label>
               <input
                 id="mx-jump-date"

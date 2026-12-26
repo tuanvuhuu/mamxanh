@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import * as Icons from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { NAV_MENU } from '../../data/menu';
+import { useLang } from '../../data/i18n';
 
 const CARD_THEMES = [
   {
@@ -22,15 +23,16 @@ const CARD_THEMES = [
 ];
 
 export default function QuanLyHubPage() {
+  const { t } = useLang();
   const ql = NAV_MENU.find((m) => m.id === 'quan-ly');
   const items = ql?.sub || [];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Quản lý & Vận hành · Mầm Xanh Preschool"
-        title="Công cụ điều hành trường hằng ngày"
-        description="Bảng tính lương, theo dõi học phí VietQR, điểm hòa vốn, lịch vận hành, hồ sơ và thực đơn bán trú — tất cả mở sẵn và lưu trực tiếp trên trình duyệt."
+        eyebrow={t.qlEyebrow}
+        title={t.qlTitle}
+        description={t.qlDesc}
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -55,7 +57,7 @@ export default function QuanLyHubPage() {
                 {item.desc}
               </p>
               <span className="relative self-start inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-bold text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white group-hover:border-emerald-700 transition">
-                Mở công cụ →
+                {t.openTool}
               </span>
             </>
           );

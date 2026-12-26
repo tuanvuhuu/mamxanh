@@ -4,12 +4,14 @@ import PageHeader from '../../components/layout/PageHeader';
 import CurriculumFilterBar from '../../components/common/CurriculumFilterBar';
 import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBridge';
+import { useLang } from '../../data/i18n';
 
 const LV = ['Thể chất', 'Tình cảm – xã hội', 'Ngôn ngữ', 'Nhận thức', 'Nghệ thuật'];
 const THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
 const GOC = ['Góc phân vai', 'Góc xây dựng – lắp ghép', 'Góc nghệ thuật', 'Góc học tập – sách', 'Góc thiên nhiên – khám phá'];
 
 export default function GiaoAnPage() {
+  const { t } = useLang();
   const [ageIdx, setAgeIdx] = useState(0);
   const [month, setMonth] = useState(9);
   const [weekIdx, setWeekIdx] = useState(0);
@@ -58,9 +60,9 @@ export default function GiaoAnPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Chuyên môn · Mầm Xanh Preschool"
-        title="Giáo án chi tiết Thứ 2 – Thứ 6"
-        description="Xem trực tiếp và tải file Word (.doc) cho đủ 5 nhóm lớp: Dew 1–2, Leaf 1–2, Cloud 1–2, River và Mountain."
+        eyebrow={t.khnEyebrow}
+        title={t.gaTitle}
+        description={t.gaDesc}
         actions={
           <div className="no-print flex flex-wrap gap-2">
             <button
@@ -69,7 +71,7 @@ export default function GiaoAnPage() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm cursor-pointer transition"
             >
               <FileDown className="w-4 h-4" />
-              Tải Word tuần này
+              {t.exportWeek}
             </button>
             <button
               type="button"
@@ -77,7 +79,7 @@ export default function GiaoAnPage() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm cursor-pointer transition"
             >
               <FileDown className="w-4 h-4" />
-              Tải Word cả tháng
+              {t.exportMonth}
             </button>
             <button
               type="button"
@@ -85,7 +87,7 @@ export default function GiaoAnPage() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm cursor-pointer transition"
             >
               <Printer className="w-4 h-4" />
-              In giáo án
+              {t.printLesson}
             </button>
           </div>
         }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { LangProvider } from './data/i18n';
 import AppLayout from './components/layout/AppLayout';
 import LoginPage from './features/auth/LoginPage';
 import { clearSession, getStoredSession } from './data/auth';
@@ -45,27 +46,33 @@ export default function App() {
   }
 
   if (!user) {
-    return <LoginPage onSuccess={setUser} />;
+    return (
+      <LangProvider>
+        <LoginPage onSuccess={setUser} />
+      </LangProvider>
+    );
   }
 
   return (
-    <BrowserRouter>
-      <AppLayout user={user} onLogout={handleLogout}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/van-hoa-quy-trinh" element={<VanHoaQuyTrinhPage />} />
-          <Route path="/ke-hoach-nam" element={<KeHoachNamPage />} />
-          <Route path="/ke-hoach-tuan" element={<KeHoachTuanPage />} />
-          <Route path="/giao-an" element={<GiaoAnPage />} />
-          <Route path="/quan-ly" element={<QuanLyHubPage />} />
-          <Route path="/bang-luong" element={<BangLuongPage />} />
-          <Route path="/hoc-phi" element={<HocPhiPage />} />
-          <Route path="/hoa-von" element={<HoaVonPage />} />
-          <Route path="/kho-cong-cu" element={<KhoCongCuPage />} />
-          <Route path="/cong-cu/:slug" element={<LegacyToolPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
-      </AppLayout>
-    </BrowserRouter>
+    <LangProvider>
+      <BrowserRouter>
+        <AppLayout user={user} onLogout={handleLogout}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/van-hoa-quy-trinh" element={<VanHoaQuyTrinhPage />} />
+            <Route path="/ke-hoach-nam" element={<KeHoachNamPage />} />
+            <Route path="/ke-hoach-tuan" element={<KeHoachTuanPage />} />
+            <Route path="/giao-an" element={<GiaoAnPage />} />
+            <Route path="/quan-ly" element={<QuanLyHubPage />} />
+            <Route path="/bang-luong" element={<BangLuongPage />} />
+            <Route path="/hoc-phi" element={<HocPhiPage />} />
+            <Route path="/hoa-von" element={<HoaVonPage />} />
+            <Route path="/kho-cong-cu" element={<KhoCongCuPage />} />
+            <Route path="/cong-cu/:slug" element={<LegacyToolPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </AppLayout>
+      </BrowserRouter>
+    </LangProvider>
   );
 }

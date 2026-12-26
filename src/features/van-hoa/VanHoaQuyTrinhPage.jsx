@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react';
 import { Printer, CheckSquare, Users, Sparkles } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { CULTURE_INFO, ROLES_SUMMARY, ROLE_DETAILS } from '../../data/cultureData';
+import { useLang } from '../../data/i18n';
 
 const CHK_KEY = 'mx-vh-checklist-v1';
 const DEFAULT_CHK = { a1: true, a2: true, a3: true, a4: true, a5: true, a6: true, b: false };
 
 export default function VanHoaQuyTrinhPage() {
+  const { t } = useLang();
   const [tab, setTab] = useState('a');
   const [checks, setChecks] = useState(() => {
     try {
@@ -28,8 +30,8 @@ export default function VanHoaQuyTrinhPage() {
     <div>
       <PageHeader
         eyebrow="Tài liệu nội bộ · Mầm Xanh Preschool"
-        title="Bộ khung Văn hoá & Quy trình vận hành"
-        description="Bản sắc văn hoá nhà trường, quy tắc ứng xử, mô tả công việc và lịch một ngày của từng vị trí — dùng để họp đội ngũ, đào tạo và vận hành nhất quán."
+        title={t.vhTitle}
+        description={t.vhDesc}
         actions={
           <button
             type="button"
@@ -37,7 +39,7 @@ export default function VanHoaQuyTrinhPage() {
             className="no-print inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm cursor-pointer transition"
           >
             <Printer className="w-4 h-4" />
-            In / Lưu PDF họp đội ngũ
+            {t.vhPrint}
           </button>
         }
       />

@@ -3,12 +3,14 @@ import { FileDown, RotateCcw, Upload } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getKHN } from '../../data/curriculumBridge';
+import { useLang } from '../../data/i18n';
 import { downloadYearPlanTemplate, parseYearPlanUpload } from '../../utils/planTemplate';
 
 const DOMAINS = ['Phát triển thể chất', 'Tình cảm – kỹ năng xã hội', 'Phát triển ngôn ngữ', 'Phát triển nhận thức', 'Phát triển thẩm mỹ / nghệ thuật'];
 const OVERRIDE_KEY = 'mx-khnam-overrides-v1';
 
 export default function KeHoachNamPage() {
+  const { t } = useLang();
   const [ageIdx, setAgeIdx] = useState(0);
   const [notice, setNotice] = useState(null);
   const fileRef = useRef(null);
@@ -71,9 +73,9 @@ export default function KeHoachNamPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Chuyên môn · Mầm Xanh Preschool"
-        title="Kế hoạch giáo dục năm học (9 tháng)"
-        description="Phân phối chủ đề, sự kiện và mục tiêu 5 lĩnh vực phát triển cho đủ 5 nhóm lớp: Dew 1–2, Leaf 1–2, Cloud 1–2, River và Mountain."
+        eyebrow={t.khnEyebrow}
+        title={t.khnTitle}
+        description={t.khnDesc}
         actions={
           <div className="no-print flex flex-wrap gap-2">
             <button
@@ -82,7 +84,7 @@ export default function KeHoachNamPage() {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer"
             >
               <FileDown className="w-4 h-4" />
-              Tải Template (.xlsx)
+              {t.downloadTpl}
             </button>
             <button
               type="button"
@@ -90,7 +92,7 @@ export default function KeHoachNamPage() {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
             >
               <Upload className="w-4 h-4" />
-              Upload kế hoạch
+              {t.uploadPlan}
             </button>
             {hasOverrides && (
               <button
@@ -99,7 +101,7 @@ export default function KeHoachNamPage() {
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-bold cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
-                Khôi phục
+                {t.restoreDefault}
               </button>
             )}
             <input

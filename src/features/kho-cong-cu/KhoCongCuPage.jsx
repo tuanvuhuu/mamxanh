@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import * as Icons from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import { NAV_MENU } from '../../data/menu';
+import { useLang } from '../../data/i18n';
 
 const CARD_THEMES = [
   {
@@ -22,15 +23,16 @@ const CARD_THEMES = [
 ];
 
 export default function KhoCongCuPage() {
+  const { t } = useLang();
   const kho = NAV_MENU.find((m) => m.id === 'kho-cong-cu');
   const items = kho?.sub || [];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Kho công cụ & Học liệu · Mầm Xanh Preschool"
-        title="Ấn phẩm, phiếu học tập & thẻ Montessori"
-        description="Tất cả mẫu văn bản, giấy khen, chứng nhận, phiếu bài tập, tranh tô màu, tạo hình và thẻ học đều dùng ngay, tự lưu và xuất file mang logo trường."
+        eyebrow={t.khoEyebrow}
+        title={t.khoTitle}
+        description={t.khoDesc}
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -59,7 +61,7 @@ export default function KhoCongCuPage() {
                 {item.desc}
               </p>
               <span className="relative self-start inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-bold text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white group-hover:border-emerald-700 transition">
-                Mở công cụ →
+                {t.openTool}
               </span>
             </Link>
           );
