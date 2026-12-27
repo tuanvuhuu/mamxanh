@@ -175,23 +175,50 @@ export default function KeHoachHoatDongPage() {
   };
 
   const handleExportExcel = () => {
-    if (!activeSchedule) return;
+    const target = activeSchedule || {
+      className: ageInfo.name,
+      teacher: 'Giáo viên phụ trách',
+      program: `CHƯƠNG TRÌNH HỌC TUẦN · ${ageInfo.name.toUpperCase()}`,
+      theme: 'Chủ đề tuần',
+      rows: buildStarterRows(ageInfo.short, ageIdx),
+    };
     const wb = XLSX.utils.book_new();
+    const morningRows = target.rows.filter((r) => r.session === 'morning');
+    const afternoonRows = target.rows.filter((r) => r.session === 'afternoon');
     const aoa = [
       ['KẾ HOẠCH HOẠT ĐỘNG TUẦN'],
-      ['', activeSchedule.program, '', '', '', '', 'Lớp/ Class:', activeSchedule.className],
-      ['', `CHỦ ĐỀ: ${activeSchedule.theme}`, '', '', '', '', 'Giáo viên/Teachers:', activeSchedule.teacher],
+      ['', target.program, '', '', '', '', 'Lớp/ Class:', target.className],
+      ['', `CHỦ ĐỀ: ${target.theme}`, '', '', '', '', 'Giáo viên/Teachers:', target.teacher],
       ['Thời gian', '', ...ACTIVITY_DAYS.map((d) => d.vi)],
-      ...activeSchedule.rows.map((r) => [
-        r.session === 'morning' ? 'Buổi sáng' : 'Buổi chiều',
+      ...morningRows.map((r, idx) => [
+        idx === 0 ? 'Buổi sáng' : '',
+        r.time,
+        ...ACTIVITY_DAYS.map((d) => r.cells?.[d.key] || ''),
+      ]),
+      ...afternoonRows.map((r, idx) => [
+        idx === 0 ? 'Buổi chiều' : '',
         r.time,
         ...ACTIVITY_DAYS.map((d) => r.cells?.[d.key] || ''),
       ]),
     ];
     const ws = XLSX.utils.aoa_to_sheet(aoa);
+    const merges = [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 7 } },
+      { s: { r: 1, c: 1 }, e: { r: 1, c: 5 } },
+      { s: { r: 2, c: 1 }, e: { r: 2, c: 5 } },
+      { s: { r: 3, c: 0 }, e: { r: 3, c: 1 } },
+    ];
+    if (morningRows.length > 1) {
+      merges.push({ s: { r: 4, c: 0 }, e: { r: 4 + morningRows.length - 1, c: 0 } });
+    }
+    if (afternoonRows.length > 1) {
+      const aStart = 4 + morningRows.length;
+      merges.push({ s: { r: aStart, c: 0 }, e: { r: aStart + afternoonRows.length - 1, c: 0 } });
+    }
+    ws['!merges'] = merges;
     ws['!cols'] = [{ wch: 12 }, { wch: 15 }, ...ACTIVITY_DAYS.map(() => ({ wch: 28 }))];
-    XLSX.utils.book_append_sheet(wb, ws, 'KeHoachTuan');
-    XLSX.writeFile(wb, `MamXanh-HoatDong-${activeSchedule.className}-${activeSchedule.id}.xlsx`);
+    XLSX.utils.book_append_sheet(wb, ws, 'KeHoachHoatDong');
+    XLSX.writeFile(wb, `Mau-KeHoachHoatDong-${target.className}.xlsx`);
   };
 
   const handleUploadExcel = async (e) => {
@@ -294,11 +321,10 @@ export default function KeHoachHoatDongPage() {
             <button
               type="button"
               onClick={handleExportExcel}
-              disabled={!activeSchedule}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
             >
               <FileDown className="w-4 h-4" />
-              {isEn ? 'Export Excel' : 'Xuất Excel (.xlsx)'}
+              {isEn ? 'Download Template (.xlsx)' : 'Tải file mẫu (.xlsx)'}
             </button>
             <button
               type="button"

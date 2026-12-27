@@ -153,28 +153,40 @@ export default function LichTiengAnhPage() {
 
   const handleDownloadTemplate = () => {
     const wb = XLSX.utils.book_new();
-    const header = [
-      ['MẦM XANH\'S SCHEDULE'],
+    const morningRows = (activeWeek?.rows || []).filter((r) => r.session === 'morning');
+    const afternoonRows = (activeWeek?.rows || []).filter((r) => r.session === 'afternoon');
+    const formatCell = (r, d) => {
+      const c = r.cells?.[d.key];
+      if (!c) return '';
+      const tName = teacherById(c.teacher).name;
+      return `${c.cls}-${c.program} (${c.duration}) [${tName}]`;
+    };
+    const aoa = [
+      ["MẦM XANH'S SCHEDULE"],
       [activeWeek?.titleEn || 'WEEK SCHEDULE'],
       ['Day', ...WEEK_DAYS.map((d) => d.en)],
-      ['Date', ...WEEK_DAYS.map((d) => activeWeek?.dates?.[d.key] || '')],
-      ['Afternoon'],
-    ];
-    const body = (activeWeek?.rows || [])
-      .filter((r) => r.session === 'afternoon')
-      .map((r) => [
+      ['Date', ...WEEK_DAYS.map((d) => activeWeek?.dates?.[d.key] || ''), '', ENGLISH_TEACHERS[0]?.name || ''],
+      ['Morning', '', '', '', '', '', '', '', ENGLISH_TEACHERS[1]?.name || ''],
+      ...morningRows.map((r, i) => [
         r.time,
-        ...WEEK_DAYS.map((d) => {
-          const c = r.cells?.[d.key];
-          if (!c) return '';
-          const tName = teacherById(c.teacher).name;
-          return `${c.cls}-${c.program} (${c.duration}) [${tName}]`;
-        }),
-      ]);
-    const ws = XLSX.utils.aoa_to_sheet([...header, ...body]);
-    ws['!cols'] = [{ wch: 18 }, ...WEEK_DAYS.map(() => ({ wch: 24 }))];
+        ...WEEK_DAYS.map((d) => formatCell(r, d)),
+        '',
+        ENGLISH_TEACHERS[i + 2]?.name || '',
+      ]),
+      ['Afternoon'],
+      ...afternoonRows.map((r) => [r.time, ...WEEK_DAYS.map((d) => formatCell(r, d))]),
+    ];
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    const afternoonHeaderRow = 5 + morningRows.length;
+    ws['!merges'] = [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
+      { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } },
+      { s: { r: 4, c: 0 }, e: { r: 4, c: 6 } },
+      { s: { r: afternoonHeaderRow, c: 0 }, e: { r: afternoonHeaderRow, c: 6 } },
+    ];
+    ws['!cols'] = [{ wch: 18 }, ...WEEK_DAYS.map(() => ({ wch: 24 })), { wch: 4 }, { wch: 14 }];
     XLSX.utils.book_append_sheet(wb, ws, 'Schedule');
-    XLSX.writeFile(wb, `MamXanh-English-Schedule-${activeWeek?.id || 'week'}.xlsx`);
+    XLSX.writeFile(wb, `Mau-LichTiengAnh-${activeWeek?.id || 'week'}.xlsx`);
   };
 
   const handleUploadExcel = async (e) => {
@@ -304,7 +316,7 @@ export default function LichTiengAnhPage() {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
             >
               <FileDown className="w-4 h-4" />
-              {isEn ? 'Export Excel (.xlsx)' : 'Xuất Excel (.xlsx)'}
+              {isEn ? 'Download Template (.xlsx)' : 'Tải file mẫu (.xlsx)'}
             </button>
             <button
               type="button"
