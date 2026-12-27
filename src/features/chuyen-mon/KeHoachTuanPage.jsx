@@ -4,6 +4,7 @@ import { FileDown, Maximize2, Printer, Sparkles, Upload, X, ZoomIn, ZoomOut } fr
 import PageHeader from '../../components/layout/PageHeader';
 import CurriculumFilterBar, {
   formatShortDate,
+  getCurrentSchoolPeriod,
   getMonthWeekRanges,
 } from '../../components/common/CurriculumFilterBar';
 import { MAM_XANH_CLASSES } from '../../data/classes';
@@ -29,8 +30,9 @@ export default function KeHoachTuanPage() {
   const [params] = useSearchParams();
   const initAge = Number(params.get('age'));
   const [ageIdx, setAgeIdx] = useState(initAge >= 0 && initAge <= 4 ? initAge : 0);
-  const [month, setMonth] = useState(9);
-  const [weekIdx, setWeekIdx] = useState(0);
+  const [initialPeriod] = useState(() => getCurrentSchoolPeriod());
+  const [month, setMonth] = useState(initialPeriod.month);
+  const [weekIdx, setWeekIdx] = useState(initialPeriod.weekIdx);
   const [className, setClassName] = useState('');
   const [zoom, setZoom] = useState(100);
   const [fullscreen, setFullscreen] = useState(false);

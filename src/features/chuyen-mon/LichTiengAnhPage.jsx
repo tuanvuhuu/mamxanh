@@ -28,6 +28,26 @@ const STORAGE_KEY = 'mx-english-schedule-v1';
 
 const teacherById = (id) => ENGLISH_TEACHERS.find((t) => t.id === id) || ENGLISH_TEACHERS[0];
 
+function parseDMY(str) {
+  const m = String(str || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return null;
+  return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+}
+
+function findCurrentEnglishWeekId(weeks, today = new Date()) {
+  const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  for (const w of weeks) {
+    const mon = parseDMY(w.dates?.mon);
+    const end = parseDMY(w.dates?.sat) || parseDMY(w.dates?.fri);
+    if (mon && end) {
+      const sun = new Date(end);
+      sun.setDate(end.getDate() + 1);
+      if (t >= mon && t <= sun) return w.id;
+    }
+  }
+  return weeks[0]?.id || '2026-12-w4';
+}
+
 const parseCellText = (raw) => {
   const txt = String(raw || '').trim();
   if (!txt) return null;
@@ -56,7 +76,7 @@ export default function LichTiengAnhPage() {
     return DEFAULT_ENGLISH_WEEKS;
   });
 
-  const [weekId, setWeekId] = useState(() => weeks[0]?.id || '2026-12-w5');
+  const [weekId, setWeekId] = useState(() => findCurrentEnglishWeekId(weeks));
   const [filterTeacher, setFilterTeacher] = useState('all');
   const [filterClass, setFilterClass] = useState('all');
   const [filterProgram, setFilterProgram] = useState('all');

@@ -15,6 +15,23 @@ export function getSchoolYear(month) {
   return month >= 9 ? 2026 : 2027;
 }
 
+/**
+ * Xác định tháng học & chỉ số tuần hiện tại dựa trên ngày thực tế (today).
+ */
+export function getCurrentSchoolPeriod(today = new Date()) {
+  const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  for (const m of SCHOOL_MONTHS) {
+    const ranges = getMonthWeekRanges(m, 4);
+    const hit = ranges.find((r) => t >= r.mon && t <= r.sun);
+    if (hit) return { month: m, weekIdx: hit.idx };
+  }
+  const calM = t.getMonth() + 1;
+  if (SCHOOL_MONTHS.includes(calM)) {
+    return { month: calM, weekIdx: 0 };
+  }
+  return { month: 9, weekIdx: 0 };
+}
+
 function pad2(n) {
   return String(n).padStart(2, '0');
 }

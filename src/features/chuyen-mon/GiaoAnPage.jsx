@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { FileDown, Printer } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
-import CurriculumFilterBar from '../../components/common/CurriculumFilterBar';
+import CurriculumFilterBar, {
+  getCurrentSchoolPeriod,
+} from '../../components/common/CurriculumFilterBar';
 import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getPastelTheme } from '../../data/pastelThemes';
 import { getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBridge';
@@ -17,8 +19,9 @@ const GOC_EN = ['Role-Play Corner', 'Blocks & Building', 'Art Corner', 'Books & 
 export default function GiaoAnPage() {
   const { lang, t } = useLang();
   const [ageIdx, setAgeIdx] = useState(0);
-  const [month, setMonth] = useState(9);
-  const [weekIdx, setWeekIdx] = useState(0);
+  const [initialPeriod] = useState(() => getCurrentSchoolPeriod());
+  const [month, setMonth] = useState(initialPeriod.month);
+  const [weekIdx, setWeekIdx] = useState(initialPeriod.weekIdx);
 
   const ageInfo = MAM_XANH_CLASSES[ageIdx] || MAM_XANH_CLASSES[0];
   const mo = getMonthData(ageIdx, month);
