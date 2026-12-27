@@ -22,6 +22,7 @@ import {
   DEFAULT_ACTIVITY_SCHEDULES,
   SIGNATURE_SUBJECTS,
   matchSignatureSubject,
+  translateActivityToEn,
 } from '../../data/dailyActivityScheduleData';
 
 const STORAGE_KEY = 'mx-daily-activity-schedules-v1';
@@ -514,10 +515,11 @@ export default function KeHoachHoatDongPage() {
           <div className="px-5 py-4 bg-gradient-to-r from-emerald-50/80 via-white to-orange-50/80 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">
-                {activeSchedule.program}
+                {isEn ? activeSchedule.programEn || activeSchedule.program : activeSchedule.program}
               </p>
               <h2 className="font-display text-lg font-extrabold text-slate-900">
-                {isEn ? 'Theme:' : 'Chủ đề:'} {activeSchedule.theme}
+                {isEn ? 'Theme:' : 'Chủ đề:'}{' '}
+                {isEn ? activeSchedule.themeEn || activeSchedule.theme : activeSchedule.theme}
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -668,6 +670,7 @@ function ActivityRow({ row, showSession, isEn, lockFixed, highlightSubj, onEdit 
         </td>
         {ACTIVITY_DAYS.map((d) => {
           const text = row.cells?.[d.key] || '';
+          const displayText = isEn ? translateActivityToEn(text) : text;
           const sig = matchSignatureSubject(text);
           const isLocked = Boolean(sig && lockFixed);
           const dimmed = highlightSubj !== 'all' && sig?.id !== highlightSubj;
@@ -688,11 +691,11 @@ function ActivityRow({ row, showSession, isEn, lockFixed, highlightSubj, onEdit 
                     </span>
                     {isLocked && <Lock className={`w-3 h-3 ${sig.text} opacity-70 shrink-0`} />}
                   </div>
-                  <p className={`text-[11px] font-semibold leading-snug ${sig.text}`}>{text}</p>
+                  <p className={`text-[11px] font-semibold leading-snug ${sig.text}`}>{displayText}</p>
                 </div>
               ) : (
                 <div className="p-1.5 rounded-xl hover:bg-emerald-50/40 text-[11px] text-slate-700 leading-snug flex items-start justify-between gap-1 group">
-                  <span>{text || '—'}</span>
+                  <span>{displayText || '—'}</span>
                   <Edit3 className="w-3 h-3 text-slate-300 group-hover:text-emerald-600 shrink-0 mt-0.5" />
                 </div>
               )}

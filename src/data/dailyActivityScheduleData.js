@@ -56,6 +56,66 @@ export function matchSignatureSubject(text) {
   return SIGNATURE_SUBJECTS.find((s) => s.keywords.some((kw) => lower.includes(kw))) || null;
 }
 
+const EXACT_EN_MAP = {
+  'Đón trẻ – Trò chuyện sáng – Ăn sáng': 'Arrival – Morning Circle – Breakfast',
+  'Đón trẻ, trò chuyện, ăn sáng, vận động nhẹ': 'Arrival, Morning Circle, Breakfast & Light Exercise',
+  'Vận động – Chào cờ – Thể dục sáng: hòa nhịp giáng sinh': 'Morning Movement – Flag Salute – Christmas Rhythm',
+  'Vận động – Chào cờ – Thể dục sáng: nhịp điệu': 'Morning Movement – Flag Salute – Rhythmics',
+  'Học tiền tiểu học cô Mưa (8h30–9h30)': 'Pre-Primary with Ms Mưa (08:30–09:30)',
+  'Làm quen với toán': 'Early Math Readiness',
+  'Luyện viết': 'Handwriting Practice',
+  'Uống sữa': 'Milk Time',
+  'Uống sữa – Vệ sinh': 'Milk Time – Hygiene',
+  'Khám phá khoa học: bé tìm hiểu về ngày giáng sinh': 'Science Discovery: Exploring Christmas Day',
+  'Toán tư duy về giáng sinh': 'Christmas Logical Math',
+  'Ôn lại các chữ cái đã học': 'Review Learned Letters',
+  'STEM làm cây thông Noel từ các nguyên liệu tái chế': 'STEM: Recycled Christmas Tree Craft',
+  'Cảm thụ âm nhạc: bài hát về Noel': 'Music Appreciation: Christmas Songs',
+  'Phát triển ngôn ngữ: kể truyện theo tranh chủ đề giáng sinh': 'Language Development: Christmas Picture Storytelling',
+  'Ăn trưa – Nghe nhạc chữa lành – Ngủ trưa': 'Lunch – Healing Music – Nap Time',
+  'Ăn trưa – Nghe nhạc chữa lành': 'Lunch – Healing Music',
+  'Ăn trưa': 'Lunch',
+  'Ngủ trưa': 'Nap Time',
+  'Dậy – Vệ sinh – Ăn nhẹ': 'Wake Up – Hygiene – Light Snack',
+  'Dậy, vệ sinh cá nhân, ăn nhẹ': 'Wake Up, Personal Hygiene & Light Snack',
+  'Học tiếng Anh': 'English Lesson',
+  'Hoạt động học tiếng Anh': 'English Learning Activity',
+  'Đánh vần, đọc bài': 'Phonics & Reading Practice',
+  'Học đánh vần': 'Phonics Practice',
+  'Học đánh vần + Luyện viết': 'Phonics & Handwriting Practice',
+  'Đọc truyện cảm xúc': 'Emotional Storytelling',
+  'Thiền biết ơn cơ thể mình': 'Gratitude Meditation (Body Appreciation)',
+  'Thiền biết ơn cơ thể mình – sinh hoạt cuối tuần': 'Gratitude Meditation – Weekend Circle',
+  'Thể dục, vận động nhẹ, thiền biết ơn': 'Morning Exercise & Gratitude Meditation',
+  'Ăn xế': 'Afternoon Snack',
+  'Ăn bữa xế': 'Afternoon Snack',
+  'Dọn lớp – Chơi tự do – Nghe nhạc TA': 'Tidy Up – Free Play – English Music',
+  'Dọn lớp – Chơi tự do – Nghe nhạc tiếng Anh': 'Tidy Up – Free Play – English Music',
+  'Trả trẻ – Trao đổi PH': 'Pick-up – Parent Updates',
+  'Trả trẻ – Trò chuyện với phụ huynh': 'Pick-up – Parent Check-in',
+  'Trả trẻ': 'Pick-up Time',
+  'Chơi tự do, trò chuyện cùng cô': 'Free Play & Teacher Chat',
+  'Hoạt động chiều theo chủ đề': 'Themed Afternoon Activity',
+  'Cảm thụ âm nhạc': 'Music Appreciation',
+  'Đọc thẻ tiềm thức (Glenn Doman)': 'Subconscious Flashcards (Glenn Doman)',
+};
+
+export function translateActivityToEn(text) {
+  const raw = String(text || '').trim();
+  if (!raw) return '';
+  if (EXACT_EN_MAP[raw]) return EXACT_EN_MAP[raw];
+  return raw
+    .replace(/Cảm thụ âm nhạc/gi, 'Music Appreciation')
+    .replace(/Thiền biết ơn/gi, 'Gratitude Meditation')
+    .replace(/Đọc thẻ tiềm thức \(Glenn Doman\)/gi, 'Subconscious Flashcards (Glenn Doman)')
+    .replace(/Đọc truyện cảm xúc/gi, 'Emotional Storytelling')
+    .replace(/Học tiền tiểu học cô Mưa/gi, 'Pre-Primary with Ms Mưa')
+    .replace(/Học đánh vần/gi, 'Phonics Practice')
+    .replace(/Hoạt động ngoài trời/gi, 'Outdoor Activity')
+    .replace(/Vận động ngoài trời/gi, 'Outdoor Movement')
+    .replace(/Chơi tự do/gi, 'Free Play');
+}
+
 const sameAll = (text) => ({
   mon: text,
   tue: text,
@@ -74,7 +134,9 @@ export const DEFAULT_ACTIVITY_SCHEDULES = [
     titleVi: 'Tuần 4 Tháng 12 · Mountain',
     titleEn: 'Week 4 Dec · Mountain',
     program: 'CHƯƠNG TRÌNH HỌC TUẦN 4 THÁNG 12',
+    programEn: 'WEEK 4 DECEMBER CURRICULUM',
     theme: 'Giáng sinh ấm áp',
+    themeEn: 'Warm Christmas',
     rows: [
       { id: 'r1', session: 'morning', time: '07:00–08:00', cells: sameAll('Đón trẻ – Trò chuyện sáng – Ăn sáng') },
       {
@@ -159,7 +221,9 @@ export const DEFAULT_ACTIVITY_SCHEDULES = [
     titleVi: 'Tuần 1 Tháng 12 · Mountain',
     titleEn: 'Week 1 Dec · Mountain',
     program: 'ƯỚC MƠ NGHỀ NGHIỆP CỦA EM',
+    programEn: 'MY CAREER DREAMS',
     theme: 'Xung quanh bé có biết bao nhiêu nghề',
+    themeEn: 'Professions Around Us',
     rows: [
       { id: 'w1-1', session: 'morning', time: '07:00–08:00', cells: sameAll('Đón trẻ – Trò chuyện sáng – Ăn sáng') },
       {
@@ -243,7 +307,9 @@ export const DEFAULT_ACTIVITY_SCHEDULES = [
     titleVi: 'Tuần 3 Tháng 6 · Ngôi Nhà Của Bé',
     titleEn: 'Week 3 Jun · My Home',
     program: 'CHƯƠNG TRÌNH HỌC TUẦN 3 THÁNG 6',
+    programEn: 'WEEK 3 JUNE CURRICULUM',
     theme: 'Ngôi Nhà Của Bé',
+    themeEn: 'My Home',
     rows: [
       { id: 'j3-1', session: 'morning', time: '07:00–08:00', cells: sameAll('Đón trẻ, trò chuyện, ăn sáng, vận động nhẹ') },
       {
@@ -341,7 +407,9 @@ export const DEFAULT_ACTIVITY_SCHEDULES = [
     titleVi: 'Tuần 4 Tháng 6 · Môi Trường Xung Quanh',
     titleEn: 'Week 4 Jun · Our Environment',
     program: 'CHƯƠNG TRÌNH HỌC TUẦN 4 THÁNG 6',
+    programEn: 'WEEK 4 JUNE CURRICULUM',
     theme: 'Môi Trường Xung Quanh',
+    themeEn: 'Our Environment',
     rows: [
       { id: 'j4-1', session: 'morning', time: '07:00–08:00', cells: sameAll('Đón trẻ, trò chuyện, ăn sáng, vận động nhẹ') },
       {

@@ -188,10 +188,12 @@ export default function HomePage() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[11px] font-extrabold uppercase tracking-wider">
-                Mới · Số 10/QC-MX/2027
+                {lang === 'en' ? 'New · No. 10/QC-MX/2027' : 'Mới · Số 10/QC-MX/2027'}
               </span>
               <span className="text-xs font-bold text-emerald-800">
-                08 lớp · 17 Giáo viên (08 chính · 09 phụ)
+                {lang === 'en'
+                  ? '08 Classes · 17 Teachers (08 Lead · 09 Assistants)'
+                  : '08 lớp · 17 Giáo viên (08 chính · 09 phụ)'}
               </span>
             </div>
             <h2 className="font-display text-lg sm:text-xl font-extrabold text-slate-900 mt-1">

@@ -30,6 +30,7 @@ import {
   ROADMAP_2027,
   TEACHERS_17_LIST,
   TEN_MANDATORY_RULES,
+  TEN_MANDATORY_RULES_EN,
   calcKpiRankAndBonus,
 } from '../../data/kpi2027Data';
 
@@ -43,8 +44,8 @@ export default function Kpi2027Page() {
   const { lang } = useLang();
   const isEn = lang === 'en';
   const [tab, setTab] = useState('rubric');
-  const [rubricRole, setRubricRole] = useState('main'); // 'main' | 'sub'
-  const [roleFilter, setRoleFilter] = useState('all'); // 'all' | 'main' | 'sub'
+  const [rubricRole, setRubricRole] = useState('main');
+  const [roleFilter, setRoleFilter] = useState('all');
   const [search, setSearch] = useState('');
 
   const [teacherScores, setTeacherScores] = useState(() => {
@@ -111,12 +112,12 @@ export default function Kpi2027Page() {
     let excellentCount = 0;
     TEACHERS_17_LIST.forEach((t) => {
       const sc = teacherScores[t.code];
-      const { label, bonus } = calcKpiRankAndBonus(sc, t.isMain);
+      const { bonus, isExcellent } = calcKpiRankAndBonus(sc, t.isMain, isEn);
       totalBonus += bonus;
-      if (label === 'Xuất sắc') excellentCount += 1;
+      if (isExcellent) excellentCount += 1;
     });
     return { totalBonus, excellentCount };
-  }, [teacherScores]);
+  }, [teacherScores, isEn]);
 
   const selfItems = selfRole === 'main' ? KPI_MAIN_TEACHER : KPI_SUB_TEACHER;
   const selfTotal = useMemo(() => {
@@ -126,14 +127,42 @@ export default function Kpi2027Page() {
       return sum + Math.max(0, Math.min(item.points, Number.isNaN(val) ? 0 : val));
     }, 0);
   }, [selfItems, selfRole, selfScores]);
-  const selfResult = calcKpiRankAndBonus(selfTotal, selfRole === 'main');
+  const selfResult = calcKpiRankAndBonus(selfTotal, selfRole === 'main', isEn);
+
+  const summaryCards = isEn
+    ? [
+        { k: 'Scope', v: '08 classes · 17 Teachers', sub: '08 Lead (02 Co-Managers) · 09 Assistants' },
+        { k: 'Total Score', v: '100 pts / month', sub: 'Attendance 10 · Punctuality 10 · Culture 5 · Ops 20 · Role 55' },
+        { k: 'Excellent Bonus (95–100)', v: '1,500,000 đ / 1,000,000 đ', sub: 'Lead/Manager: 1.5M · Assistant: 1.0M' },
+        { k: 'Rollout & Timeclock', v: 'From Jan 2027', sub: 'Jan 2027 trial · Feb–Mar 2027 official' },
+      ]
+    : [
+        { k: 'Phạm vi áp dụng', v: '08 lớp · 17 Giáo viên', sub: '08 GV chính (02 kiêm QL) · 09 GV phụ' },
+        { k: 'Tổng điểm chuẩn', v: '100 điểm / tháng', sub: 'Chuyên cần 10 · Đúng giờ 10 · VH 5 · VHành 20 · NV 55' },
+        { k: 'Thưởng Xuất sắc (95–100đ)', v: '1.500.000 đ / 1.000.000 đ', sub: 'GV chính/QL: 1,5tr · GV phụ: 1,0tr' },
+        { k: 'Chấm công & Áp dụng', v: 'Từ tháng 01/2027', sub: 'Tháng 01 thử nghiệm · 02–03/2027 chính thức' },
+      ];
+
+  const tabsList = isEn
+    ? [
+        { id: 'rubric', label: '1. KPI Rubric & Bonus (100 pts)', Icon: Award },
+        { id: 'teachers', label: '2. 17-Teacher Roster (App. 2)', Icon: Users },
+        { id: 'checklist', label: '3. Self-Eval & Daily Checklist', Icon: ClipboardCheck },
+        { id: 'rules', label: '4. Rules, Daily Flow & Roadmap', Icon: BookOpenCheck },
+      ]
+    : [
+        { id: 'rubric', label: '1. Bảng KPI & Mức thưởng (100đ)', Icon: Award },
+        { id: 'teachers', label: '2. Danh sách 17 Giáo viên (Phụ lục 2)', Icon: Users },
+        { id: 'checklist', label: '3. Phiếu tự chấm & Checklist ngày', Icon: ClipboardCheck },
+        { id: 'rules', label: '4. Nội quy, Lịch ngày & Lộ trình (Đ1–Đ17)', Icon: BookOpenCheck },
+      ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={`SỐ ${KPI_2027_META.code} · MẦM XANH PRESCHOOL`}
+        eyebrow={`${isEn ? 'NO.' : 'SỐ'} ${KPI_2027_META.code} · MẦM XANH PRESCHOOL`}
         title={isEn ? 'Teacher Rules & KPI Regulation 2027' : 'Nội quy & Quy chế KPI Giáo viên 2027'}
-        subtitle={`${KPI_2027_META.scope} · ${isEn ? 'Confirmed:' : 'Xác nhận:'} ${KPI_2027_META.confirmedDate} (${KPI_2027_META.signer})`}
+        subtitle={`${isEn ? KPI_2027_META.scopeEn : KPI_2027_META.scope} · ${isEn ? 'Confirmed:' : 'Xác nhận:'} ${KPI_2027_META.confirmedDate} (${KPI_2027_META.signer})`}
         actions={
           <button
             type="button"
@@ -148,12 +177,7 @@ export default function Kpi2027Page() {
 
       {/* 4 Key Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {[
-          { k: 'Phạm vi áp dụng', v: '08 lớp · 17 Giáo viên', sub: '08 GV chính (02 kiêm QL) · 09 GV phụ' },
-          { k: 'Tổng điểm chuẩn', v: '100 điểm / tháng', sub: 'Chuyên cần 10 · Đúng giờ 10 · VH 5 · VHành 20 · NV 55' },
-          { k: 'Thưởng Xuất sắc (95–100đ)', v: '1.500.000 đ / 1.000.000 đ', sub: 'GV chính/QL: 1,5tr · GV phụ: 1,0tr' },
-          { k: 'Chấm công & Áp dụng', v: 'Từ tháng 01/2027', sub: 'Tháng 01 thử nghiệm · 02–03/2027 chính thức' },
-        ].map((c, idx) => {
+        {summaryCards.map((c, idx) => {
           const theme = getPastelTheme(idx);
           return (
             <div key={c.k} className={`mx-soft-enter mx-stagger-${idx + 1} mx-soft-card rounded-3xl border p-4 shadow-xs ${theme.card} ${theme.border}`}>
@@ -171,12 +195,7 @@ export default function Kpi2027Page() {
 
       {/* Navigation Tabs */}
       <div className="no-print flex flex-wrap gap-2">
-        {[
-          { id: 'rubric', label: '1. Bảng KPI & Mức thưởng (100đ)', Icon: Award },
-          { id: 'teachers', label: '2. Danh sách 17 Giáo viên (Phụ lục 2)', Icon: Users },
-          { id: 'checklist', label: '3. Phiếu tự chấm & Checklist ngày', Icon: ClipboardCheck },
-          { id: 'rules', label: '4. Nội quy, Lịch ngày & Lộ trình (Đ1–Đ17)', Icon: BookOpenCheck },
-        ].map((item) => {
+        {tabsList.map((item) => {
           const Icon = item.Icon;
           const active = tab === item.id;
           return (
@@ -200,19 +219,20 @@ export default function Kpi2027Page() {
       {/* TAB 1: RUBRIC & BONUS */}
       {tab === 'rubric' && (
         <div key="rubric" className="mx-soft-enter space-y-6">
-          {/* Thang điểm & Mức thưởng */}
           <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-lg font-extrabold text-slate-900">
-                  Điều 11. Thang điểm KPI & Mức thưởng hiệu suất
+                  {isEn ? 'Article 11. KPI Scale & Performance Bonus' : 'Điều 11. Thang điểm KPI & Mức thưởng hiệu suất'}
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Điểm tiêu chí = MAX(0; điểm tối đa − điểm trừ đã xác minh). Không trừ một hành vi hai lần.
+                  {isEn
+                    ? 'Criterion Score = MAX(0; Max Score − Verified Deductions). No double deductions for a single action.'
+                    : 'Điểm tiêu chí = MAX(0; điểm tối đa − điểm trừ đã xác minh). Không trừ một hành vi hai lần.'}
                 </p>
               </div>
               <span className="px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-xs font-bold text-orange-800">
-                Tối đa 21.000.000 đ/tháng (17 cô Xuất sắc)
+                {isEn ? 'Up to 21,000,000 đ/month (17 Excellent)' : 'Tối đa 21.000.000 đ/tháng (17 cô Xuất sắc)'}
               </span>
             </div>
 
@@ -220,19 +240,19 @@ export default function Kpi2027Page() {
               <table className="w-full min-w-[600px] border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="bg-emerald-700 text-white">
-                    <th className="py-2.5 px-3 text-left rounded-tl-xl">Điểm KPI</th>
-                    <th className="py-2.5 px-3 text-left">Xếp loại</th>
-                    <th className="py-2.5 px-3 text-right">GV chính / quản lý (đ/tháng)</th>
-                    <th className="py-2.5 px-3 text-right rounded-tr-xl">GV phụ (đ/tháng)</th>
+                    <th className="py-2.5 px-3 text-left rounded-tl-xl">{isEn ? 'KPI Score' : 'Điểm KPI'}</th>
+                    <th className="py-2.5 px-3 text-left">{isEn ? 'Rating' : 'Xếp loại'}</th>
+                    <th className="py-2.5 px-3 text-right">{isEn ? 'Lead / Co-Manager (đ/mo)' : 'GV chính / quản lý (đ/tháng)'}</th>
+                    <th className="py-2.5 px-3 text-right rounded-tr-xl">{isEn ? 'Assistant (đ/mo)' : 'GV phụ (đ/tháng)'}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {KPI_BONUS_SCALE.map((row) => (
                     <tr key={row.range} className="border-b border-slate-100 hover:bg-slate-50/70">
-                      <td className="py-2.5 px-3 font-mono font-bold text-slate-800">{row.range}</td>
+                      <td className="py-2.5 px-3 font-mono font-bold text-slate-800">{isEn ? row.rangeEn : row.range}</td>
                       <td className="py-2.5 px-3">
                         <span className={`inline-block px-2.5 py-0.5 rounded-full border text-xs font-extrabold ${row.color}`}>
-                          {row.label}
+                          {isEn ? row.labelEn : row.label}
                         </span>
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono font-extrabold text-emerald-800">
@@ -248,24 +268,25 @@ export default function Kpi2027Page() {
             </div>
           </div>
 
-          {/* 45 điểm chung + 20 điểm vận hành */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-3">
               <h3 className="font-display text-base font-extrabold text-emerald-900">
-                Điều 12. KPI chung cho cả 17 giáo viên (25 điểm nền + 20đ vận hành = 45đ)
+                {isEn
+                  ? 'Article 12. Shared KPI for All 17 Teachers (25 Base + 20 Ops = 45 pts)'
+                  : 'Điều 12. KPI chung cho cả 17 giáo viên (25 điểm nền + 20đ vận hành = 45đ)'}
               </h3>
               <div className="space-y-2.5">
                 {KPI_COMMON_ITEMS.map((item) => (
                   <div key={item.code} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
                     <div className="flex items-center justify-between">
                       <b className="text-xs font-extrabold text-slate-900">
-                        {item.code} – {item.name}
+                        {item.code} – {isEn ? item.nameEn : item.name}
                       </b>
                       <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">
-                        {item.points} điểm
+                        {item.points} {isEn ? 'pts' : 'điểm'}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.rule}</p>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{isEn ? item.ruleEn : item.rule}</p>
                   </div>
                 ))}
               </div>
@@ -273,38 +294,47 @@ export default function Kpi2027Page() {
 
             <div className="rounded-3xl border border-orange-100 bg-white/95 p-5 shadow-xs space-y-3">
               <h3 className="font-display text-base font-extrabold text-orange-900">
-                Điều 12 (tiếp). Bốn tiêu chí vận hành (20 điểm · 5đ/tiêu chí)
+                {isEn
+                  ? 'Article 12 (cont.). Four Operations Criteria (20 pts · 5 pts each)'
+                  : 'Điều 12 (tiếp). Bốn tiêu chí vận hành (20 điểm · 5đ/tiêu chí)'}
               </h3>
               <div className="space-y-2.5">
                 {KPI_OPERATION_20.map((item) => (
                   <div key={item.code} className="rounded-2xl border border-orange-100/80 bg-orange-50/40 p-3">
                     <div className="flex items-center justify-between">
                       <b className="text-xs font-extrabold text-slate-900">
-                        {item.code} – {item.name}
+                        {item.code} – {isEn ? item.nameEn : item.name}
                       </b>
                       <span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 font-mono text-xs font-bold">
-                        {item.points} điểm
+                        {item.points} {isEn ? 'pts' : 'điểm'}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.rule}</p>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{isEn ? item.ruleEn : item.rule}</p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Bảng KPI 100 điểm theo vị trí */}
           <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="font-display text-lg font-extrabold text-slate-900">
                   {rubricRole === 'main'
-                    ? 'Điều 13. Bảng KPI Giáo viên chính (08 cô, gồm 02 kiêm quản lý)'
+                    ? isEn
+                      ? 'Article 13. Lead Teacher KPI Table (08 Teachers, incl. 02 Co-Managers)'
+                      : 'Điều 13. Bảng KPI Giáo viên chính (08 cô, gồm 02 kiêm quản lý)'
+                    : isEn
+                    ? 'Article 14. Assistant Teacher KPI Table (09 Teachers)'
                     : 'Điều 14. Bảng KPI Giáo viên phụ (09 cô)'}
                 </h3>
                 <p className="text-xs text-slate-500">
                   {rubricRole === 'main'
-                    ? 'Mục tiêu: Lớp an toàn, kế hoạch tốt, từng trẻ tiến bộ và ba mẹ được đồng hành.'
+                    ? isEn
+                      ? 'Goal: Safe classroom, strong planning, individual child progress, and parent partnership.'
+                      : 'Mục tiêu: Lớp an toàn, kế hoạch tốt, từng trẻ tiến bộ và ba mẹ được đồng hành.'
+                    : isEn
+                    ? 'Goal: Attentive, safe direct child care; clean, structured classroom and smooth teamwork.'
                     : 'Mục tiêu: Trẻ được chăm sóc trực tiếp chu đáo, an toàn; lớp sạch, nề nếp và phối hợp nhịp nhàng.'}
                 </p>
               </div>
@@ -316,7 +346,7 @@ export default function Kpi2027Page() {
                     rubricRole === 'main' ? 'bg-emerald-700 text-white shadow-xs' : 'text-slate-600'
                   }`}
                 >
-                  GV Chính (08 cô)
+                  {isEn ? 'Lead (08)' : 'GV Chính (08 cô)'}
                 </button>
                 <button
                   type="button"
@@ -325,7 +355,7 @@ export default function Kpi2027Page() {
                     rubricRole === 'sub' ? 'bg-orange-600 text-white shadow-xs' : 'text-slate-600'
                   }`}
                 >
-                  GV Phụ (09 cô)
+                  {isEn ? 'Assistant (09)' : 'GV Phụ (09 cô)'}
                 </button>
               </div>
             </div>
@@ -334,30 +364,32 @@ export default function Kpi2027Page() {
               <table className="w-full min-w-[680px] border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="bg-emerald-700 text-white">
-                    <th className="py-2.5 px-3 text-left w-20 rounded-tl-xl">Mã</th>
-                    <th className="py-2.5 px-3 text-left w-56">Tiêu chí</th>
-                    <th className="py-2.5 px-3 text-center w-20">Điểm</th>
-                    <th className="py-2.5 px-3 text-left rounded-tr-xl">Chuẩn và cách chấm</th>
+                    <th className="py-2.5 px-3 text-left w-20 rounded-tl-xl">{isEn ? 'Code' : 'Mã'}</th>
+                    <th className="py-2.5 px-3 text-left w-56">{isEn ? 'Criterion' : 'Tiêu chí'}</th>
+                    <th className="py-2.5 px-3 text-center w-20">{isEn ? 'Pts' : 'Điểm'}</th>
+                    <th className="py-2.5 px-3 text-left rounded-tr-xl">{isEn ? 'Standard & Scoring' : 'Chuẩn và cách chấm'}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {(rubricRole === 'main' ? KPI_MAIN_TEACHER : KPI_SUB_TEACHER).map((row) => (
                     <tr key={row.code} className="border-b border-slate-100 hover:bg-emerald-50/30">
                       <td className="py-2.5 px-3 font-mono font-extrabold text-emerald-800">{row.code}</td>
-                      <td className="py-2.5 px-3 font-bold text-slate-900">{row.name}</td>
+                      <td className="py-2.5 px-3 font-bold text-slate-900">{isEn ? row.nameEn : row.name}</td>
                       <td className="py-2.5 px-3 text-center font-mono font-extrabold text-orange-700">
                         {row.points}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-600">{row.desc}</td>
+                      <td className="py-2.5 px-3 text-slate-600">{isEn ? row.descEn : row.desc}</td>
                     </tr>
                   ))}
                   <tr className="bg-emerald-50 font-extrabold text-emerald-900">
                     <td className="py-2.5 px-3" colSpan={2}>
-                      TỔNG ĐIỂM
+                      {isEn ? 'TOTAL SCORE' : 'TỔNG ĐIỂM'}
                     </td>
                     <td className="py-2.5 px-3 text-center font-mono">100</td>
                     <td className="py-2.5 px-3 text-xs font-semibold text-emerald-700">
-                      Minh chứng: checklist an toàn/vệ sinh, lịch ca, giáo án, dự giờ, 1School, phiếu kiểm tra vận hành.
+                      {isEn
+                        ? 'Evidence: safety/hygiene checklists, shift logs, lesson plans, observations, 1School, ops audits.'
+                        : 'Minh chứng: checklist an toàn/vệ sinh, lịch ca, giáo án, dự giờ, 1School, phiếu kiểm tra vận hành.'}
                     </td>
                   </tr>
                 </tbody>
@@ -373,18 +405,20 @@ export default function Kpi2027Page() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-lg font-extrabold text-slate-900">
-                Phụ lục 2. Danh sách theo dõi 17 giáo viên (08 lớp)
+                {isEn ? 'Appendix 2. 17-Teacher Tracking Roster (08 Classes)' : 'Phụ lục 2. Danh sách theo dõi 17 giáo viên (08 lớp)'}
               </h2>
               <p className="text-xs text-slate-500">
-                Dew 1 có 02 cô phụ; các lớp còn lại có 01 cô phụ. Nhập điểm KPI để tự tính Xếp loại & Thưởng (tự lưu trên máy).
+                {isEn
+                  ? 'Dew 1 has 02 assistants; all other classes have 01 assistant. Enter KPI score to auto-calculate Rating & Bonus (saved locally).'
+                  : 'Dew 1 có 02 cô phụ; các lớp còn lại có 01 cô phụ. Nhập điểm KPI để tự tính Xếp loại & Thưởng (tự lưu trên máy).'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
-                Xuất sắc: {summaryStats.excellentCount}/17
+                {isEn ? 'Excellent:' : 'Xuất sắc:'} {summaryStats.excellentCount}/17
               </span>
               <span className="px-3 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-xs font-bold text-orange-800">
-                Tổng thưởng dự kiến: {fmtVND(summaryStats.totalBonus)}
+                {isEn ? 'Projected Bonus:' : 'Tổng thưởng dự kiến:'} {fmtVND(summaryStats.totalBonus)}
               </span>
             </div>
           </div>
@@ -392,9 +426,9 @@ export default function Kpi2027Page() {
           <div className="no-print flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
               {[
-                ['all', 'Tất cả (17)'],
-                ['main', 'GV Chủ nhiệm (08)'],
-                ['sub', 'GV Phụ (09)'],
+                ['all', isEn ? 'All (17)' : 'Tất cả (17)'],
+                ['main', isEn ? 'Lead Teachers (08)' : 'GV Chủ nhiệm (08)'],
+                ['sub', isEn ? 'Assistants (09)' : 'GV Phụ (09)'],
               ].map(([id, label]) => (
                 <button
                   key={id}
@@ -415,7 +449,7 @@ export default function Kpi2027Page() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Tìm tên cô, mã, lớp..."
+                placeholder={isEn ? 'Search name, code, class...' : 'Tìm tên cô, mã, lớp...'}
                 className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800"
               />
               <button
@@ -424,7 +458,7 @@ export default function Kpi2027Page() {
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-orange-50 hover:text-orange-700 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                Xóa điểm
+                {isEn ? 'Clear' : 'Xóa điểm'}
               </button>
             </div>
           </div>
@@ -433,19 +467,19 @@ export default function Kpi2027Page() {
             <table className="w-full min-w-[700px] border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="bg-emerald-700 text-white">
-                  <th className="py-2.5 px-3 text-left rounded-tl-xl">Mã</th>
-                  <th className="py-2.5 px-3 text-left">Vị trí</th>
-                  <th className="py-2.5 px-3 text-left">Lớp</th>
-                  <th className="py-2.5 px-3 text-left">Họ tên</th>
-                  <th className="py-2.5 px-3 text-center w-28">Điểm KPI</th>
-                  <th className="py-2.5 px-3 text-center">Xếp loại</th>
-                  <th className="py-2.5 px-3 text-right rounded-tr-xl">Thưởng (đ)</th>
+                  <th className="py-2.5 px-3 text-left rounded-tl-xl">{isEn ? 'Code' : 'Mã'}</th>
+                  <th className="py-2.5 px-3 text-left">{isEn ? 'Role' : 'Vị trí'}</th>
+                  <th className="py-2.5 px-3 text-left">{isEn ? 'Class' : 'Lớp'}</th>
+                  <th className="py-2.5 px-3 text-left">{isEn ? 'Full Name' : 'Họ tên'}</th>
+                  <th className="py-2.5 px-3 text-center w-28">{isEn ? 'KPI Score' : 'Điểm KPI'}</th>
+                  <th className="py-2.5 px-3 text-center">{isEn ? 'Rating' : 'Xếp loại'}</th>
+                  <th className="py-2.5 px-3 text-right rounded-tr-xl">{isEn ? 'Bonus (đ)' : 'Thưởng (đ)'}</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredTeachers.map((t) => {
                   const val = teacherScores[t.code] ?? '';
-                  const { label, bonus } = calcKpiRankAndBonus(val, t.isMain);
+                  const { label, bonus } = calcKpiRankAndBonus(val, t.isMain, isEn);
                   return (
                     <tr key={t.code} className="border-b border-slate-100 hover:bg-emerald-50/30">
                       <td className="py-2 px-3 font-mono font-bold text-slate-700">{t.code}</td>
@@ -457,7 +491,7 @@ export default function Kpi2027Page() {
                               : 'bg-orange-50 text-orange-800 border border-orange-200'
                           }`}
                         >
-                          {t.role}
+                          {isEn ? t.roleEn : t.role}
                         </span>
                       </td>
                       <td className="py-2 px-3 font-bold text-slate-800">{t.cls}</td>
@@ -491,21 +525,22 @@ export default function Kpi2027Page() {
       {/* TAB 3: SELF-EVAL & DAILY CHECKLIST */}
       {tab === 'checklist' && (
         <div key="checklist" className="mx-soft-enter grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {/* Checklist vận hành hằng ngày */}
           <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-display text-base font-extrabold text-slate-900">
-                  Phụ lục 1 (tiếp). Checklist vận hành hằng ngày
+                  {isEn ? 'Appendix 1 (cont.). Daily Operations Checklist' : 'Phụ lục 1 (tiếp). Checklist vận hành hằng ngày'}
                 </h3>
-                <p className="text-xs text-slate-500">Đ = đạt · CĐ = chưa đạt · KAD = không áp dụng</p>
+                <p className="text-xs text-slate-500">
+                  {isEn ? 'Đ = Pass · CĐ = Needs Fix · KAD = N/A' : 'Đ = đạt · CĐ = chưa đạt · KAD = không áp dụng'}
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setDailyChecks({})}
                 className="text-xs font-bold text-orange-700 hover:underline cursor-pointer"
               >
-                Làm mới
+                {isEn ? 'Reset' : 'Làm mới'}
               </button>
             </div>
             <div className="space-y-2">
@@ -514,8 +549,12 @@ export default function Kpi2027Page() {
                 return (
                   <div key={item.id} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <b className="block text-xs font-extrabold text-slate-900">{item.name}</b>
-                      <small className="text-[11px] text-slate-500">{item.req}</small>
+                      <b className="block text-xs font-extrabold text-slate-900">
+                        {isEn ? item.nameEn : item.name}
+                      </b>
+                      <small className="text-[11px] text-slate-500">
+                        {isEn ? item.reqEn : item.req}
+                      </small>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       {['Đ', 'CĐ', 'KAD'].map((opt) => (
@@ -543,16 +582,17 @@ export default function Kpi2027Page() {
             </div>
           </div>
 
-          {/* Phiếu tự chấm KPI cá nhân */}
           <div className="rounded-3xl border border-orange-100 bg-white/95 p-5 shadow-xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-display text-base font-extrabold text-slate-900">
-                  Phụ lục 1. Phiếu KPI cá nhân (Tự chấm thử)
+                  {isEn ? 'Appendix 1. Personal KPI Sheet (Self-Eval)' : 'Phụ lục 1. Phiếu KPI cá nhân (Tự chấm thử)'}
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Tổng tự chấm: <b className="text-emerald-800 font-mono">{selfTotal}/100</b> · Xếp loại:{' '}
-                  <b className="text-orange-700">{selfResult.label}</b> · Thưởng:{' '}
+                  {isEn ? 'Total:' : 'Tổng tự chấm:'}{' '}
+                  <b className="text-emerald-800 font-mono">{selfTotal}/100</b> ·{' '}
+                  {isEn ? 'Rating:' : 'Xếp loại:'} <b className="text-orange-700">{selfResult.label}</b> ·{' '}
+                  {isEn ? 'Bonus:' : 'Thưởng:'}{' '}
                   <b className="text-emerald-800 font-mono">{fmtVND(selfResult.bonus)}</b>
                 </p>
               </div>
@@ -564,7 +604,7 @@ export default function Kpi2027Page() {
                     selfRole === 'main' ? 'bg-emerald-700 text-white' : 'text-slate-600'
                   }`}
                 >
-                  GV Chính
+                  {isEn ? 'Lead' : 'GV Chính'}
                 </button>
                 <button
                   type="button"
@@ -573,7 +613,7 @@ export default function Kpi2027Page() {
                     selfRole === 'sub' ? 'bg-orange-600 text-white' : 'text-slate-600'
                   }`}
                 >
-                  GV Phụ
+                  {isEn ? 'Assistant' : 'GV Phụ'}
                 </button>
               </div>
             </div>
@@ -587,7 +627,7 @@ export default function Kpi2027Page() {
                     <div className="min-w-0">
                       <b className="text-slate-900">
                         <span className="font-mono text-emerald-700 mr-1.5">{item.code}</span>
-                        {item.name}
+                        {isEn ? item.nameEn : item.name}
                       </b>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -614,20 +654,19 @@ export default function Kpi2027Page() {
       {/* TAB 4: FULL RULES, DAILY WORKFLOW & ROADMAP */}
       {tab === 'rules' && (
         <div key="rules" className="mx-soft-enter space-y-5">
-          {/* 5 Giá trị + 10 Quy tắc */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-3">
               <div className="flex items-center gap-2">
                 <HeartHandshake className="w-5 h-5 text-emerald-700" />
                 <h3 className="font-display text-base font-extrabold text-slate-900">
-                  Điều 3. Văn hóa ứng xử – 2 cội nguồn, 3 gốc rễ
+                  {isEn ? 'Article 3. School Culture – 2 Roots, 3 Core Foundations' : 'Điều 3. Văn hóa ứng xử – 2 cội nguồn, 3 gốc rễ'}
                 </h3>
               </div>
               <div className="space-y-2">
                 {CORE_VALUES_5.map((v) => (
                   <div key={v.value} className="rounded-2xl bg-emerald-50/50 border border-emerald-100 p-3">
-                    <b className="text-xs font-extrabold text-emerald-900">{v.value}</b>
-                    <p className="text-xs text-slate-600 mt-0.5">{v.action}</p>
+                    <b className="text-xs font-extrabold text-emerald-900">{isEn ? v.valueEn : v.value}</b>
+                    <p className="text-xs text-slate-600 mt-0.5">{isEn ? v.actionEn : v.action}</p>
                   </div>
                 ))}
               </div>
@@ -637,11 +676,11 @@ export default function Kpi2027Page() {
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-orange-600" />
                 <h3 className="font-display text-base font-extrabold text-slate-900">
-                  10 quy tắc ứng xử bắt buộc
+                  {isEn ? '10 Mandatory Rules of Conduct' : '10 quy tắc ứng xử bắt buộc'}
                 </h3>
               </div>
               <ol className="space-y-1.5 text-xs text-slate-700 list-decimal pl-4">
-                {TEN_MANDATORY_RULES.map((r, i) => (
+                {(isEn ? TEN_MANDATORY_RULES_EN : TEN_MANDATORY_RULES).map((r, i) => (
                   <li key={i} className="leading-relaxed">
                     {r}
                   </li>
@@ -650,29 +689,28 @@ export default function Kpi2027Page() {
             </div>
           </div>
 
-          {/* Điều 5: Một ngày làm việc */}
           <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
               <Clock className="w-5 h-5 text-emerald-700" />
               <h3 className="font-display text-base font-extrabold text-slate-900">
-                Điều 5. Một ngày làm việc của lớp (06h50 – 17h30)
+                {isEn ? 'Article 5. Daily Classroom Workflow (06:50 – 17:30)' : 'Điều 5. Một ngày làm việc của lớp (06h50 – 17h30)'}
               </h3>
             </div>
             <div className="table-wrap overflow-x-auto">
               <table className="w-full min-w-[650px] border-collapse text-xs">
                 <thead>
                   <tr className="bg-emerald-700 text-white">
-                    <th className="py-2 px-3 text-left w-32 rounded-tl-xl">Khung giờ</th>
-                    <th className="py-2 px-3 text-left">GV chủ nhiệm</th>
-                    <th className="py-2 px-3 text-left rounded-tr-xl">GV phụ</th>
+                    <th className="py-2 px-3 text-left w-32 rounded-tl-xl">{isEn ? 'Time Slot' : 'Khung giờ'}</th>
+                    <th className="py-2 px-3 text-left">{isEn ? 'Lead Teacher' : 'GV chủ nhiệm'}</th>
+                    <th className="py-2 px-3 text-left rounded-tr-xl">{isEn ? 'Assistant Teacher' : 'GV phụ'}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {DAILY_WORKFLOW_5.map((row) => (
                     <tr key={row.time} className="border-b border-slate-100">
                       <td className="py-2 px-3 font-mono font-bold text-emerald-800 whitespace-nowrap">{row.time}</td>
-                      <td className="py-2 px-3 text-slate-700">{row.main}</td>
-                      <td className="py-2 px-3 text-slate-700">{row.sub}</td>
+                      <td className="py-2 px-3 text-slate-700">{isEn ? row.mainEn : row.main}</td>
+                      <td className="py-2 px-3 text-slate-700">{isEn ? row.subEn : row.sub}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -680,23 +718,22 @@ export default function Kpi2027Page() {
             </div>
           </div>
 
-          {/* Điều 16 & Điều 17 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-3">
               <div className="flex items-center gap-2">
                 <FileSpreadsheet className="w-5 h-5 text-emerald-700" />
                 <h3 className="font-display text-base font-extrabold text-slate-900">
-                  Điều 16. Quy trình chấm KPI hằng tháng
+                  {isEn ? 'Article 16. Monthly KPI Evaluation Process' : 'Điều 16. Quy trình chấm KPI hằng tháng'}
                 </h3>
               </div>
               <div className="space-y-2">
                 {MONTHLY_KPI_PROCESS.map((p) => (
                   <div key={p.when} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3 text-xs">
                     <div className="flex items-center justify-between">
-                      <b className="text-emerald-800">{p.when}</b>
-                      <span className="text-[11px] font-bold text-slate-500">{p.who}</span>
+                      <b className="text-emerald-800">{isEn ? p.whenEn : p.when}</b>
+                      <span className="text-[11px] font-bold text-slate-500">{isEn ? p.whoEn : p.who}</span>
                     </div>
-                    <p className="text-slate-600 mt-1">{p.what}</p>
+                    <p className="text-slate-600 mt-1">{isEn ? p.whatEn : p.what}</p>
                   </div>
                 ))}
               </div>
@@ -706,21 +743,22 @@ export default function Kpi2027Page() {
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-orange-600" />
                 <h3 className="font-display text-base font-extrabold text-slate-900">
-                  Điều 17. Lộ trình triển khai năm 2027
+                  {isEn ? 'Article 17. 2027 Rollout Roadmap' : 'Điều 17. Lộ trình triển khai năm 2027'}
                 </h3>
               </div>
               <div className="space-y-2">
                 {ROADMAP_2027.map((r) => (
                   <div key={r.phase} className="rounded-2xl border border-orange-100 bg-orange-50/40 p-3 text-xs">
-                    <b className="text-orange-800">{r.phase}</b>
-                    <p className="text-slate-700 mt-1">{r.focus}</p>
+                    <b className="text-orange-800">{isEn ? r.phaseEn : r.phase}</b>
+                    <p className="text-slate-700 mt-1">{isEn ? r.focusEn : r.focus}</p>
                   </div>
                 ))}
               </div>
               <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" />
                 <span>
-                  Đại diện Ban lãnh đạo: <b>{KPI_2027_META.signer}</b> · Dự thảo trình Ban lãnh đạo duyệt.
+                  {isEn ? 'Leadership Representative:' : 'Đại diện Ban lãnh đạo:'} <b>{KPI_2027_META.signer}</b> ·{' '}
+                  {isEn ? 'Draft for Leadership approval.' : 'Dự thảo trình Ban lãnh đạo duyệt.'}
                 </span>
               </div>
             </div>
