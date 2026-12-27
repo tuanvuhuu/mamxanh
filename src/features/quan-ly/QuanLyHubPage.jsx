@@ -29,7 +29,7 @@ export default function QuanLyHubPage() {
                 className={`pointer-events-none absolute -top-8 -right-8 w-28 h-28 rounded-full ${theme.blob} transition-transform duration-300 group-hover:scale-125`}
               />
               <span
-                className={`relative w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs ${theme.icon}`}
+                className={`relative w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${theme.icon}`}
               >
                 <Icon className="w-5 h-5" />
               </span>
@@ -44,13 +44,14 @@ export default function QuanLyHubPage() {
               </span>
             </>
           );
-          const cls = `group relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-1.5 ${theme.bg}`;
+          const cls = `mx-soft-enter mx-soft-card group relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 shadow-xs flex flex-col gap-1.5 ${theme.bg}`;
+          const style = { animationDelay: `${idx * 55}ms` };
           return item.to ? (
-            <Link key={item.label} to={item.to} className={cls}>
+            <Link key={item.label} to={item.to} style={style} className={cls}>
               {inner}
             </Link>
           ) : (
-            <a key={item.label} href={item.href} className={cls}>
+            <a key={item.label} href={item.href} style={style} className={cls}>
               {inner}
             </a>
           );

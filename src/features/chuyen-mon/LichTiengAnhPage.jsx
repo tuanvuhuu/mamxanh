@@ -370,8 +370,9 @@ export default function LichTiengAnhPage() {
             <button
               key={teacher.id}
               type="button"
+              style={{ animationDelay: `${idx * 55}ms` }}
               onClick={() => setFilterTeacher(active ? 'all' : teacher.id)}
-              className={`text-left rounded-2xl border p-3.5 transition cursor-pointer ${
+              className={`mx-soft-enter mx-soft-card text-left rounded-2xl border p-3.5 cursor-pointer ${
                 active
                   ? 'ring-2 ring-emerald-500 border-emerald-400 bg-white shadow-sm'
                   : `${theme.card} ${theme.border} hover:shadow-sm`

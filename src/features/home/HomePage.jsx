@@ -370,7 +370,11 @@ export default function HomePage() {
           {MAM_XANH_CLASSES.map((c, idx) => {
             const isWarm = c.tone === 'warm';
             return (
-              <div key={c.id} className="relative pl-5">
+              <div
+                key={c.id}
+                style={{ animationDelay: `${idx * 70}ms` }}
+                className="mx-soft-enter relative pl-5"
+              >
                 <span
                   className={`absolute -left-6 top-4 w-9 h-9 rounded-full border-2 ring-4 ring-white shadow-xs flex items-center justify-center font-mono text-xs font-extrabold ${
                     isWarm
@@ -449,7 +453,7 @@ export default function HomePage() {
                   className={`absolute -top-8 -right-8 w-28 h-28 rounded-full ${theme.blob} transition-transform duration-300 group-hover:scale-125`}
                 />
                 <div className="relative flex items-center justify-between gap-2">
-                  <span className={`w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs ${theme.icon}`}>
+                  <span className={`w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${theme.icon}`}>
                     <Icon className="w-5 h-5" />
                   </span>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/80 border border-slate-200/70 text-slate-600">
@@ -462,19 +466,20 @@ export default function HomePage() {
                 <p className="relative text-sm text-slate-600 leading-relaxed flex-1">
                   {lang === 'en' ? item.descEn : item.desc}
                 </p>
-                <span className="relative self-start inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-bold text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white group-hover:border-emerald-700 transition">
+                <span className="relative self-start inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-bold text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white group-hover:border-emerald-700 transition-colors duration-200">
                   {lang === 'en' ? item.ctaEn : item.cta}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </>
             );
-            const cls = `group relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 ${theme.bg}`;
+            const cls = `mx-soft-enter mx-soft-card group relative overflow-hidden rounded-3xl border bg-gradient-to-br p-5 shadow-xs flex flex-col gap-2 ${theme.bg}`;
+            const style = { animationDelay: `${idx * 55}ms` };
             return item.to ? (
-              <Link key={item.title} to={item.to} className={cls}>
+              <Link key={`${toolFilter}-${item.title}`} to={item.to} style={style} className={cls}>
                 {inner}
               </Link>
             ) : (
-              <a key={item.title} href={item.href} className={cls}>
+              <a key={`${toolFilter}-${item.title}`} href={item.href} style={style} className={cls}>
                 {inner}
               </a>
             );
