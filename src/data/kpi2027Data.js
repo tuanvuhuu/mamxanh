@@ -110,21 +110,21 @@ export const KPI_SUB_TEACHER = [
 export const TEACHERS_17_LIST = [
   { code: 'CN01', role: 'Chủ nhiệm', isMain: true, cls: 'Dew 1', name: 'Nguyễn Thị Giang' },
   { code: 'CN02', role: 'Chủ nhiệm', isMain: true, cls: 'Dew 2', name: 'Phùng Thị Minh Mẫn' },
-  { code: 'CN03', role: 'Chủ nhiệm', isMain: true, cls: 'Leaf 1', name: 'Nguyễn Thúy Mẫn' },
+  { code: 'CN03', role: 'Chủ nhiệm', isMain: true, cls: 'Leaf 1', name: 'Nguyễn Thị Thuý Mẫn' },
   { code: 'CN04', role: 'Chủ nhiệm', isMain: true, cls: 'Leaf 2', name: 'Nguyễn Thị Hiền' },
   { code: 'CN05', role: 'Chủ nhiệm', isMain: true, cls: 'Cloud 1', name: 'Vũ Vân Anh' },
   { code: 'CN06', role: 'Chủ nhiệm', isMain: true, cls: 'Cloud 2', name: 'Đào Thị Thanh Tâm' },
   { code: 'CN07', role: 'Chủ nhiệm', isMain: true, cls: 'River', name: 'Triệu Thị Chung' },
   { code: 'CN08', role: 'Chủ nhiệm', isMain: true, cls: 'Mountain', name: 'Nguyễn Thị Anh Châm' },
-  { code: 'GP01', role: 'Phụ', isMain: false, cls: 'Dew 1', name: 'Hoàng Thị Hiếu' },
+  { code: 'GP01', role: 'Phụ', isMain: false, cls: 'Dew 1', name: 'Trịnh Thị Hoàng Hiếu' },
   { code: 'GP02', role: 'Phụ', isMain: false, cls: 'Dew 1', name: 'Lê Thị Nhung' },
   { code: 'GP03', role: 'Phụ', isMain: false, cls: 'Dew 2', name: 'Nguyễn Thị Anh Thư' },
   { code: 'GP04', role: 'Phụ', isMain: false, cls: 'Leaf 1', name: 'Nguyễn Thị Hảo' },
   { code: 'GP05', role: 'Phụ', isMain: false, cls: 'Leaf 2', name: 'Nguyễn Thị Hồng Nhung' },
-  { code: 'GP06', role: 'Phụ', isMain: false, cls: 'Cloud 1', name: 'Nguyễn Thị Thu Thủy' },
+  { code: 'GP06', role: 'Phụ', isMain: false, cls: 'Cloud 1', name: 'Hoàng Thị Thuỷ' },
   { code: 'GP07', role: 'Phụ', isMain: false, cls: 'Cloud 2', name: 'Nguyễn Thị Thơm' },
-  { code: 'GP08', role: 'Phụ', isMain: false, cls: 'River', name: 'Nguyễn Thị Thảo' },
-  { code: 'GP09', role: 'Phụ', isMain: false, cls: 'Mountain', name: 'Nguyễn Ngọc Huyền' },
+  { code: 'GP08', role: 'Phụ', isMain: false, cls: 'River', name: 'Nguyễn Thanh Thảo' },
+  { code: 'GP09', role: 'Phụ', isMain: false, cls: 'Mountain', name: 'Nguyễn Thị Ngọc Huyền' },
 ];
 
 export const CORE_VALUES_5 = [
