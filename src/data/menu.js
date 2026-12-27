@@ -22,6 +22,7 @@ export const NAV_MENU = [
     sub: [
       { to: '/ke-hoach-nam', label: 'Kế hoạch năm học', labelEn: 'Annual Plan', desc: 'Khung 9 tháng · 5 nhóm lớp', descEn: '9-month framework · 5 classes', icon: 'CalendarDays' },
       { to: '/ke-hoach-tuan', label: 'Kế hoạch tuần (5 lớp)', labelEn: 'Weekly Plan (5 Classes)', desc: 'Dew · Leaf · Cloud · River · Mountain', descEn: 'Dew · Leaf · Cloud · River · Mountain', icon: 'Table2' },
+      { to: '/ke-hoach-hoat-dong', label: 'Kế hoạch hoạt động T2–T7', labelEn: 'Daily Activity Schedule (Mon–Sat)', desc: 'Khung giờ 07:00–17:30 & 4 môn cố định', descEn: '07:00–17:30 timetable & 4 fixed subjects', icon: 'Clock' },
       { to: '/giao-an', label: 'Giáo án chi tiết T2–T6', labelEn: 'Daily Lesson Plans (Mon–Fri)', desc: 'Xem & tải file Word theo tuần/tháng', descEn: 'View & export Word files', icon: 'FileText' },
       { to: '/lich-tieng-anh', label: 'Lịch học Tiếng Anh', labelEn: 'English Schedule', desc: 'Littleseed & Grapeseed theo tuần', descEn: 'Littleseed & Grapeseed timetable', icon: 'Globe' },
       { to: '/cong-cu/giao-an-khoa-hoc', label: '10 Giáo án khoa học vui', labelEn: '10 Fun Science Lessons', desc: 'Khám phá & thí nghiệm cho bé', descEn: 'Discovery & kids experiments', icon: 'FlaskConical' },
