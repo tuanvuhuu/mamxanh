@@ -23,6 +23,7 @@ export const NAV_MENU = [
       { to: '/ke-hoach-nam', label: 'Kế hoạch năm học', labelEn: 'Annual Plan', desc: 'Khung 9 tháng · 5 nhóm lớp', descEn: '9-month framework · 5 classes', icon: 'CalendarDays' },
       { to: '/ke-hoach-tuan', label: 'Kế hoạch tuần (5 lớp)', labelEn: 'Weekly Plan (5 Classes)', desc: 'Dew · Leaf · Cloud · River · Mountain', descEn: 'Dew · Leaf · Cloud · River · Mountain', icon: 'Table2' },
       { to: '/giao-an', label: 'Giáo án chi tiết T2–T6', labelEn: 'Daily Lesson Plans (Mon–Fri)', desc: 'Xem & tải file Word theo tuần/tháng', descEn: 'View & export Word files', icon: 'FileText' },
+      { to: '/lich-tieng-anh', label: 'Lịch học Tiếng Anh', labelEn: 'English Schedule', desc: 'Littleseed & Grapeseed theo tuần', descEn: 'Littleseed & Grapeseed timetable', icon: 'Globe' },
       { to: '/cong-cu/giao-an-khoa-hoc', label: '10 Giáo án khoa học vui', labelEn: '10 Fun Science Lessons', desc: 'Khám phá & thí nghiệm cho bé', descEn: 'Discovery & kids experiments', icon: 'FlaskConical' },
       { to: '/cong-cu/phieu-du-gio', label: 'Phiếu dự giờ giáo viên', labelEn: 'Teacher Observation Form', desc: 'Chấm điểm & góp ý tiết dạy', descEn: 'Scoring & class feedback', icon: 'ClipboardCheck' },
       { to: '/cong-cu/nhan-xet-be', label: 'Phiếu nhận xét bé', labelEn: 'Student Progress Note', desc: 'Nhận xét theo tháng & độ tuổi', descEn: 'Monthly developmental notes', icon: 'MessageSquareHeart' },

@@ -10,6 +10,7 @@ import VanHoaQuyTrinhPage from './features/van-hoa/VanHoaQuyTrinhPage';
 import KeHoachNamPage from './features/chuyen-mon/KeHoachNamPage';
 import KeHoachTuanPage from './features/chuyen-mon/KeHoachTuanPage';
 import GiaoAnPage from './features/chuyen-mon/GiaoAnPage';
+import LichTiengAnhPage from './features/chuyen-mon/LichTiengAnhPage';
 import QuanLyHubPage from './features/quan-ly/QuanLyHubPage';
 import BangLuongPage from './features/quan-ly/BangLuongPage';
 import HocPhiPage from './features/quan-ly/HocPhiPage';
@@ -63,6 +64,7 @@ export default function App() {
             <Route path="/ke-hoach-nam" element={<KeHoachNamPage />} />
             <Route path="/ke-hoach-tuan" element={<KeHoachTuanPage />} />
             <Route path="/giao-an" element={<GiaoAnPage />} />
+            <Route path="/lich-tieng-anh" element={<LichTiengAnhPage />} />
             <Route path="/quan-ly" element={<QuanLyHubPage />} />
             <Route path="/bang-luong" element={<BangLuongPage />} />
             <Route path="/hoc-phi" element={<HocPhiPage />} />
