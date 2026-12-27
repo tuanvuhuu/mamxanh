@@ -11,11 +11,28 @@ import {
   Utensils,
   LayoutGrid,
   ArrowRight,
+  Award,
 } from 'lucide-react';
 import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getPastelTheme } from '../../data/pastelThemes';
 
 const QUICK_TOOLS = [
+  {
+    to: '/kpi-2027',
+    cat: 'KPI 2027',
+    catEn: 'KPI 2027',
+    group: 'admin',
+    title: 'Nội quy & KPI Giáo viên 2027',
+    titleEn: 'Teacher Rules & KPI 2027',
+    desc: 'Số 10/QC-MX/2027 · Thang điểm 100, mức thưởng 1,5tr/1tr, danh sách 17 cô & checklist ngày.',
+    descEn: '10/QC-MX/2027 · 100-pt rubric, bonus tiers, 17-teacher roster & daily checklist.',
+    cta: 'Xem bảng KPI 2027',
+    ctaEn: 'Open KPI 2027',
+    icon: Award,
+    tone: 'bg-emerald-100/80 text-emerald-800 border-emerald-200',
+    cardBg: 'from-emerald-50/80 via-white to-orange-50/40 border-emerald-200 hover:border-emerald-400',
+    blob: 'bg-emerald-200/30',
+  },
   {
     to: '/van-hoa-quy-trinh',
     cat: 'Quản trị',
@@ -162,6 +179,42 @@ export default function HomePage() {
 
   return (
     <div className="space-y-10">
+      {/* KPI 2027 Highlight Banner */}
+      <section className="rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-orange-50/80 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <span className="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <Award className="w-6 h-6" />
+          </span>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[11px] font-extrabold uppercase tracking-wider">
+                Mới · Số 10/QC-MX/2027
+              </span>
+              <span className="text-xs font-bold text-emerald-800">
+                08 lớp · 17 Giáo viên (08 chính · 09 phụ)
+              </span>
+            </div>
+            <h2 className="font-display text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+              {lang === 'en'
+                ? 'Teacher Rules & KPI Regulation 2027'
+                : 'Nội quy & Quy chế KPI Giáo viên năm 2027'}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+              {lang === 'en'
+                ? '100-point rubric, performance bonus (1,500,000đ / 1,000,000đ), 17-teacher roster, daily checklist & 2027 roadmap.'
+                : 'Thang điểm 100, mức thưởng hiệu suất (1.500.000đ / 1.000.000đ), danh sách 17 giáo viên, phiếu tự chấm & checklist hằng ngày.'}
+            </p>
+          </div>
+        </div>
+        <Link
+          to="/kpi-2027"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-extrabold shadow-sm shrink-0 transition"
+        >
+          {lang === 'en' ? 'Open KPI 2027' : 'Xem ngay KPI 2027'}
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </section>
+
       {/* Hero */}
       <section className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-orange-50/60 p-6 sm:p-10 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 space-y-4">

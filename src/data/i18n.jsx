@@ -20,7 +20,7 @@ const DICT = {
     // Nav
     nav: {
       home: 'Trang chủ',
-      'van-hoa': 'Văn hoá & Quy trình',
+      'van-hoa': 'Văn hoá & KPI 2027',
       'chuyen-mon': 'Chuyên môn',
       'quan-ly': 'Quản lý',
       'kho-cong-cu': 'Kho công cụ',
@@ -138,7 +138,7 @@ const DICT = {
     // Nav
     nav: {
       home: 'Home',
-      'van-hoa': 'Culture & SOPs',
+      'van-hoa': 'Culture & KPI 2027',
       'chuyen-mon': 'Curriculum',
       'quan-ly': 'Management',
       'kho-cong-cu': 'Toolkits',

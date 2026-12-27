@@ -8,10 +8,14 @@ export const NAV_MENU = [
   },
   {
     id: 'van-hoa',
-    label: 'Văn hoá & Quy trình',
-    labelEn: 'Culture & SOPs',
-    to: '/van-hoa-quy-trinh',
+    label: 'Văn hoá & KPI 2027',
+    labelEn: 'Culture & KPI 2027',
+    to: '/kpi-2027',
     icon: 'HeartHandshake',
+    sub: [
+      { to: '/kpi-2027', label: 'Nội quy & KPI Giáo viên 2027', labelEn: 'Teacher Rules & KPI 2027', desc: 'Số 10/QC-MX/2027 · 08 lớp · 17 GV', descEn: '10/QC-MX/2027 · 8 classes · 17 teachers', icon: 'Award' },
+      { to: '/van-hoa-quy-trinh', label: 'Văn hoá & Quy trình', labelEn: 'Culture & SOPs', desc: 'Bộ khung văn hoá & vị trí công tác', descEn: 'School culture & role SOPs', icon: 'HeartHandshake' },
+    ],
   },
   {
     id: 'chuyen-mon',

@@ -7,6 +7,7 @@ import { clearSession, getStoredSession } from './data/auth';
 import { installClientProtection } from './utils/security';
 import HomePage from './features/home/HomePage';
 import VanHoaQuyTrinhPage from './features/van-hoa/VanHoaQuyTrinhPage';
+import Kpi2027Page from './features/van-hoa/Kpi2027Page';
 import KeHoachNamPage from './features/chuyen-mon/KeHoachNamPage';
 import KeHoachTuanPage from './features/chuyen-mon/KeHoachTuanPage';
 import GiaoAnPage from './features/chuyen-mon/GiaoAnPage';
@@ -62,6 +63,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/van-hoa-quy-trinh" element={<VanHoaQuyTrinhPage />} />
+            <Route path="/kpi-2027" element={<Kpi2027Page />} />
             <Route path="/ke-hoach-nam" element={<KeHoachNamPage />} />
             <Route path="/ke-hoach-tuan" element={<KeHoachTuanPage />} />
             <Route path="/giao-an" element={<GiaoAnPage />} />
