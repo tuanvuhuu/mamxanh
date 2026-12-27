@@ -316,10 +316,11 @@ export default function HomePage() {
               return (
                 <div
                   key={c.id}
-                  className={`mx-soft-enter mx-stagger-${idx + 1} flex flex-col items-center ${isLow ? 'mt-12' : 'mt-0'}`}
+                  style={{ '--wave-delay': `${idx * 0.65}s` }}
+                  className={`mx-soft-enter mx-stagger-${idx + 1} mx-card-wave group flex flex-col items-center ${isLow ? 'mt-12' : 'mt-0'}`}
                 >
                   {/* Điểm mốc tròn trên đường uốn lượn */}
-                  <div className="relative z-10 rounded-full bg-white ring-4 ring-white shadow-sm">
+                  <div className="relative z-10 rounded-full bg-white ring-4 ring-white shadow-sm transition-transform duration-300 group-hover:scale-110">
                     <div
                       className={`w-11 h-11 rounded-full border-2 flex items-center justify-center font-mono text-sm font-extrabold ${
                         getPastelTheme(idx).pill
@@ -350,7 +351,7 @@ export default function HomePage() {
                     <p className="text-xs sm:text-sm text-slate-500 leading-relaxed flex-1">
                       {lang === 'en' ? c.descEn : c.desc}
                     </p>
-                    <span className="text-xs font-bold text-emerald-700 pt-1">
+                    <span className="text-xs font-bold text-emerald-700 pt-1 inline-flex items-center gap-1 transition-transform duration-300 group-hover:translate-x-1">
                       {t.viewPlan}
                     </span>
                   </Link>

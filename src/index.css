@@ -249,6 +249,15 @@
   }
 }
 
+@keyframes mx-card-wave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
 .mx-soft-enter {
   will-change: transform, opacity;
   animation: mx-soft-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -266,6 +275,16 @@
 
 .mx-wave-flow {
   animation: mx-wave-flow 4s linear infinite;
+}
+
+.mx-card-wave {
+  will-change: transform;
+  animation: mx-card-wave 4.2s ease-in-out infinite;
+  animation-delay: var(--wave-delay, 0s);
+}
+
+.mx-card-wave:hover {
+  animation-play-state: paused;
 }
 
 .mx-soft-card {
@@ -297,7 +316,8 @@
   .mx-soft-enter,
   .mx-dropdown-in,
   .mx-gentle-float,
-  .mx-wave-flow {
+  .mx-wave-flow,
+  .mx-card-wave {
     animation: none !important;
   }
   .mx-soft-card,
