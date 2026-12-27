@@ -26,44 +26,70 @@ import {
 
 const STORAGE_KEY = 'mx-daily-activity-schedules-v1';
 
-const buildStarterRows = (className) => [
-  { id: 's1', session: 'morning', time: '07:00–08:00', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Đón trẻ – Trò chuyện sáng – Ăn sáng'])) },
-  { id: 's2', session: 'morning', time: '08:00–08:30', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Thể dục sáng – Vận động nhẹ – Thiền biết ơn'])) },
-  { id: 's3', session: 'morning', time: '08:30–09:00', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, `Hoạt động trọng tâm lớp ${className}`])) },
-  { id: 's4', session: 'morning', time: '09:00–09:15', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Uống sữa – Vệ sinh'])) },
-  {
-    id: 's5',
-    session: 'morning',
-    time: '09:15–10:00',
-    cells: {
-      mon: 'Khám phá khoa học theo chủ đề',
-      tue: 'Cảm thụ âm nhạc',
-      wed: 'Đọc thẻ tiềm thức (Glenn Doman)',
-      thu: 'Tạo hình / STEM sáng tạo',
-      fri: 'Cảm thụ âm nhạc',
-      sat: 'Phát triển ngôn ngữ – Sinh hoạt cuối tuần',
+const buildStarterRows = (className, classIdx) => {
+  const isMountain = classIdx === 4;
+  return [
+    { id: 's1', session: 'morning', time: '07:00–08:00', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Đón trẻ – Trò chuyện sáng – Ăn sáng'])) },
+    { id: 's2', session: 'morning', time: '08:00–08:30', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Thể dục sáng – Vận động nhẹ – Thiền biết ơn'])) },
+    {
+      id: 's3',
+      session: 'morning',
+      time: isMountain ? '08:30–09:30' : '08:30–09:00',
+      cells: isMountain
+        ? {
+            mon: 'Học tiền tiểu học cô Mưa (8h30–9h30)',
+            tue: 'Làm quen với toán',
+            wed: 'Học tiền tiểu học cô Mưa (8h30–9h30)',
+            thu: 'Luyện viết',
+            fri: 'Học tiền tiểu học cô Mưa (8h30–9h30)',
+            sat: 'Luyện viết',
+          }
+        : Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, `Hoạt động trọng tâm lớp ${className}`])),
     },
-  },
-  { id: 's6', session: 'morning', time: '10:15–11:15', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Ăn trưa – Nghe nhạc chữa lành – Ngủ trưa'])) },
-  { id: 's7', session: 'afternoon', time: '13:45–14:30', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Dậy – Vệ sinh – Ăn nhẹ'])) },
-  { id: 's8', session: 'afternoon', time: '14:30–15:00', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Học tiếng Anh'])) },
-  {
-    id: 's9',
-    session: 'afternoon',
-    time: '15:00–15:30',
-    cells: {
-      mon: 'Đọc thẻ tiềm thức (Glenn Doman)',
-      tue: 'Đọc truyện cảm xúc',
-      wed: 'Trò chơi vận động & giác quan',
-      thu: 'Đọc truyện cảm xúc',
-      fri: 'Ôn tập kỹ năng tuần',
-      sat: 'Đọc truyện cảm xúc',
+    { id: 's4', session: 'morning', time: isMountain ? '09:30–09:45' : '09:00–09:15', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Uống sữa – Vệ sinh'])) },
+    {
+      id: 's5',
+      session: 'morning',
+      time: isMountain ? '09:45–10:15' : '09:15–10:00',
+      cells: {
+        mon: 'Khám phá khoa học theo chủ đề',
+        tue: 'Cảm thụ âm nhạc',
+        wed: isMountain ? 'Ôn lại chữ cái & toán tư duy' : 'Đọc thẻ tiềm thức (Glenn Doman)',
+        thu: 'Tạo hình / STEM sáng tạo',
+        fri: 'Cảm thụ âm nhạc',
+        sat: 'Phát triển ngôn ngữ – Sinh hoạt cuối tuần',
+      },
     },
-  },
-  { id: 's10', session: 'afternoon', time: '15:30–16:00', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Thiền biết ơn cơ thể mình'])) },
-  { id: 's11', session: 'afternoon', time: '16:00–17:00', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Ăn xế – Dọn lớp – Chơi tự do'])) },
-  { id: 's12', session: 'afternoon', time: '17:00–17:30', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Trả trẻ – Trao đổi phụ huynh'])) },
-];
+    { id: 's6', session: 'morning', time: '10:15–11:15', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Ăn trưa – Nghe nhạc chữa lành – Ngủ trưa'])) },
+    { id: 's7', session: 'afternoon', time: '13:45–14:30', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Dậy – Vệ sinh – Ăn nhẹ'])) },
+    { id: 's8', session: 'afternoon', time: '14:30–15:00', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Học tiếng Anh'])) },
+    {
+      id: 's9',
+      session: 'afternoon',
+      time: '15:00–15:30',
+      cells: isMountain
+        ? {
+            mon: 'Học đánh vần',
+            tue: 'Đọc truyện cảm xúc',
+            wed: 'Học đánh vần',
+            thu: 'Đọc truyện cảm xúc',
+            fri: 'Học đánh vần',
+            sat: 'Đọc truyện cảm xúc',
+          }
+        : {
+            mon: 'Đọc thẻ tiềm thức (Glenn Doman)',
+            tue: 'Đọc truyện cảm xúc',
+            wed: 'Trò chơi vận động & giác quan',
+            thu: 'Đọc truyện cảm xúc',
+            fri: 'Ôn tập kỹ năng tuần',
+            sat: 'Đọc truyện cảm xúc',
+          },
+    },
+    { id: 's10', session: 'afternoon', time: '15:30–16:00', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Thiền biết ơn cơ thể mình'])) },
+    { id: 's11', session: 'afternoon', time: '16:00–17:00', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Ăn xế – Dọn lớp – Chơi tự do'])) },
+    { id: 's12', session: 'afternoon', time: '17:00–17:30', cells: Object.fromEntries(ACTIVITY_DAYS.map((d) => [d.key, 'Trả trẻ – Trao đổi phụ huynh'])) },
+  ];
+};
 
 export default function KeHoachHoatDongPage() {
   const { lang } = useLang();
@@ -119,7 +145,7 @@ export default function KeHoachHoatDongPage() {
       titleEn: `Standard Week · ${ageInfo.name}`,
       program: `CHƯƠNG TRÌNH HOẠT ĐỘNG TUẦN · ${ageInfo.name.toUpperCase()}`,
       theme: isEn ? 'Weekly Theme' : 'Chủ đề tuần',
-      rows: buildStarterRows(ageInfo.short),
+      rows: buildStarterRows(ageInfo.short, ageIdx),
     };
     setSchedules((prev) => [newItem, ...prev]);
     setSelectedId(newId);
@@ -338,23 +364,33 @@ export default function KeHoachHoatDongPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           {SIGNATURE_SUBJECTS.map((subj) => {
             const active = highlightSubj === subj.id;
+            const notForMountain = ageIdx === 4 && subj.id === 'flashcard';
             return (
               <button
                 key={subj.id}
                 type="button"
+                disabled={notForMountain}
                 onClick={() => setHighlightSubj(active ? 'all' : subj.id)}
-                className={`text-left rounded-2xl border px-3.5 py-2.5 transition cursor-pointer ${subj.bg} ${subj.border} ${
-                  active ? 'ring-2 ring-emerald-500 shadow-sm' : 'hover:shadow-xs'
+                className={`text-left rounded-2xl border px-3.5 py-2.5 transition ${subj.bg} ${subj.border} ${
+                  notForMountain
+                    ? 'opacity-45 cursor-not-allowed'
+                    : active
+                    ? 'ring-2 ring-emerald-500 shadow-sm cursor-pointer'
+                    : 'hover:shadow-xs cursor-pointer'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <b className={`text-xs font-extrabold ${subj.text}`}>
+                  <b className={`text-xs font-extrabold ${subj.text} ${notForMountain ? 'line-through' : ''}`}>
                     {isEn ? subj.en : subj.vi}
                   </b>
-                  {lockFixed && <Lock className={`w-3.5 h-3.5 ${subj.text} opacity-70`} />}
+                  {lockFixed && !notForMountain && <Lock className={`w-3.5 h-3.5 ${subj.text} opacity-70`} />}
                 </div>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  {active
+                  {notForMountain
+                    ? isEn
+                      ? 'Not applied for Mountain (Phonics instead)'
+                      : 'Mountain không học (thay bằng Tiền tiểu học & Đánh vần)'
+                    : active
                     ? isEn ? 'Highlighting · Click to show all' : 'Đang làm nổi bật · Bấm để hiện tất cả'
                     : isEn ? 'Click to highlight in timetable' : 'Bấm để làm nổi bật trên lịch'}
                 </p>
@@ -362,6 +398,14 @@ export default function KeHoachHoatDongPage() {
             );
           })}
         </div>
+
+        {ageIdx === 4 && (
+          <div className="rounded-2xl bg-orange-50/80 border border-orange-200 px-3.5 py-2 text-xs font-bold text-orange-900">
+            {isEn
+              ? 'Mountain Rule: Mon–Wed–Fri Morning (08:30–09:30) Pre-Primary with Ms Mưa · Afternoon Mon–Wed–Fri Phonics & Reading · No Subconscious Flashcards.'
+              : 'Quy định riêng lớp Mountain: Sáng Thứ 2–4–6 (08:30–09:30) Học tiền tiểu học cô Mưa · Chiều Thứ 2–4–6 Học đánh vần · Không học thẻ tiềm thức.'}
+          </div>
+        )}
       </div>
 
       {/* 5 Class Selector + Week Selector */}
