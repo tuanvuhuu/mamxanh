@@ -319,12 +319,14 @@ export default function HomePage() {
                   className={`mx-soft-enter mx-stagger-${idx + 1} flex flex-col items-center ${isLow ? 'mt-12' : 'mt-0'}`}
                 >
                   {/* Điểm mốc tròn trên đường uốn lượn */}
-                  <div
-                    className={`w-11 h-11 rounded-full border-2 ring-4 ring-white shadow-sm flex items-center justify-center font-mono text-sm font-extrabold ${
-                      getPastelTheme(idx).pill
-                    }`}
-                  >
-                    0{idx + 1}
+                  <div className="relative z-10 rounded-full bg-white ring-4 ring-white shadow-sm">
+                    <div
+                      className={`w-11 h-11 rounded-full border-2 flex items-center justify-center font-mono text-sm font-extrabold ${
+                        getPastelTheme(idx).pill
+                      }`}
+                    >
+                      0{idx + 1}
+                    </div>
                   </div>
                   <div
                     className={`w-0.5 h-4 ${
