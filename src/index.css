@@ -209,6 +209,83 @@
   animation: mx-bg-pan 22s ease-in-out infinite;
 }
 
+@keyframes mx-soft-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mx-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mx-gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+@keyframes mx-wave-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.mx-soft-enter {
+  will-change: transform, opacity;
+  animation: mx-soft-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mx-dropdown-in {
+  will-change: transform, opacity;
+  animation: mx-dropdown-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mx-gentle-float {
+  will-change: transform;
+  animation: mx-gentle-float 4.5s ease-in-out infinite;
+}
+
+.mx-wave-flow {
+  animation: mx-wave-flow 4s linear infinite;
+}
+
+.mx-soft-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.mx-soft-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 14px 28px -12px rgba(21, 128, 61, 0.14), 0 6px 14px -8px rgba(15, 23, 42, 0.08);
+}
+
+.mx-stagger-1 { animation-delay: 50ms; }
+.mx-stagger-2 { animation-delay: 110ms; }
+.mx-stagger-3 { animation-delay: 170ms; }
+.mx-stagger-4 { animation-delay: 230ms; }
+.mx-stagger-5 { animation-delay: 290ms; }
+
 @media (prefers-reduced-motion: reduce) {
   .mx-page-enter,
   .mx-snowflake,
@@ -216,7 +293,16 @@
   .mx-logo-grow,
   .mx-santa-fly,
   .mx-tree-sway,
-  .mx-bg-pan {
+  .mx-bg-pan,
+  .mx-soft-enter,
+  .mx-dropdown-in,
+  .mx-gentle-float,
+  .mx-wave-flow {
     animation: none !important;
+  }
+  .mx-soft-card,
+  .mx-soft-card:hover {
+    transition: none !important;
+    transform: none !important;
   }
 }

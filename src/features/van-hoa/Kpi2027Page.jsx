@@ -156,7 +156,7 @@ export default function Kpi2027Page() {
         ].map((c, idx) => {
           const theme = getPastelTheme(idx);
           return (
-            <div key={c.k} className={`rounded-3xl border p-4 shadow-xs ${theme.card} ${theme.border}`}>
+            <div key={c.k} className={`mx-soft-enter mx-stagger-${idx + 1} mx-soft-card rounded-3xl border p-4 shadow-xs ${theme.card} ${theme.border}`}>
               <small className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                 {c.k}
               </small>
@@ -199,7 +199,7 @@ export default function Kpi2027Page() {
 
       {/* TAB 1: RUBRIC & BONUS */}
       {tab === 'rubric' && (
-        <div className="space-y-6">
+        <div key="rubric" className="mx-soft-enter space-y-6">
           {/* Thang điểm & Mức thưởng */}
           <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -369,7 +369,7 @@ export default function Kpi2027Page() {
 
       {/* TAB 2: 17 TEACHERS TRACKER */}
       {tab === 'teachers' && (
-        <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-4">
+        <div key="teachers" className="mx-soft-enter rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-lg font-extrabold text-slate-900">
@@ -490,7 +490,7 @@ export default function Kpi2027Page() {
 
       {/* TAB 3: SELF-EVAL & DAILY CHECKLIST */}
       {tab === 'checklist' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div key="checklist" className="mx-soft-enter grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Checklist vận hành hằng ngày */}
           <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between">
@@ -613,7 +613,7 @@ export default function Kpi2027Page() {
 
       {/* TAB 4: FULL RULES, DAILY WORKFLOW & ROADMAP */}
       {tab === 'rules' && (
-        <div className="space-y-5">
+        <div key="rules" className="mx-soft-enter space-y-5">
           {/* 5 Giá trị + 10 Quy tắc */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xs space-y-3">

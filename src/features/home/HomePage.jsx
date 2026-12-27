@@ -180,9 +180,9 @@ export default function HomePage() {
   return (
     <div className="space-y-10">
       {/* KPI 2027 Highlight Banner */}
-      <section className="rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-orange-50/80 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section className="mx-soft-enter mx-soft-card rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-orange-50/80 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <span className="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <span className="mx-gentle-float w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-xs">
             <Award className="w-6 h-6" />
           </span>
           <div>
@@ -216,7 +216,7 @@ export default function HomePage() {
       </section>
 
       {/* Hero */}
-      <section className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-orange-50/60 p-6 sm:p-10 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
+      <section className="mx-soft-enter mx-stagger-1 rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-orange-50/60 p-6 sm:p-10 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 space-y-4">
           <p className="text-xs font-extrabold uppercase tracking-widest text-orange-600">
             {t.heroEyebrow}
@@ -258,7 +258,7 @@ export default function HomePage() {
             [t.kpi3Big, t.kpi3Sub, 'from-teal-50/70 via-white to-emerald-50/40 border-teal-100'],
             [t.kpi4Big, t.kpi4Sub, 'from-amber-50/70 via-white to-orange-50/40 border-orange-100'],
           ].map(([big, sub, tone]) => (
-            <div key={big} className={`rounded-3xl border bg-gradient-to-br p-5 shadow-xs ${tone}`}>
+            <div key={big} className={`mx-soft-card rounded-3xl border bg-gradient-to-br p-5 shadow-xs ${tone}`}>
               <b className="font-display text-2xl font-extrabold text-emerald-800 block">{big}</b>
               <span className="text-xs sm:text-sm font-semibold text-slate-600 mt-1 block">{sub}</span>
             </div>
@@ -299,6 +299,7 @@ export default function HomePage() {
               strokeLinecap="round"
               strokeDasharray="10 8"
               opacity="0.45"
+              className="mx-wave-flow"
             />
             <path
               d="M 100,82 C 200,82 200,30 300,30 C 400,30 400,82 500,82 C 600,82 600,30 700,30 C 800,30 800,82 900,82"
@@ -315,7 +316,7 @@ export default function HomePage() {
               return (
                 <div
                   key={c.id}
-                  className={`flex flex-col items-center ${isLow ? 'mt-12' : 'mt-0'}`}
+                  className={`mx-soft-enter mx-stagger-${idx + 1} flex flex-col items-center ${isLow ? 'mt-12' : 'mt-0'}`}
                 >
                   {/* Điểm mốc tròn trên đường uốn lượn */}
                   <div
@@ -332,7 +333,7 @@ export default function HomePage() {
                   />
                   <Link
                     to={`/ke-hoach-tuan?age=${c.id}`}
-                    className={`w-full flex-1 rounded-3xl border bg-gradient-to-br p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2 ${
+                    className={`mx-soft-card w-full flex-1 rounded-3xl border bg-gradient-to-br p-4 shadow-xs flex flex-col gap-2 ${
                       getPastelTheme(idx).bg
                     }`}
                   >

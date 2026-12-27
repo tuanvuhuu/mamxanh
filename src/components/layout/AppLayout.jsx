@@ -226,7 +226,7 @@ export default function AppLayout({ children, user, onLogout }) {
 
                   {isOpen && (
                     <div
-                      className={`absolute top-full pt-2 z-50 max-w-[calc(100vw-2rem)] ${
+                      className={`mx-dropdown-in absolute top-full pt-2 z-50 max-w-[calc(100vw-2rem)] ${
                         item.wide ? 'right-0 w-[560px]' : 'left-0 w-[340px]'
                       }`}
                     >
@@ -352,7 +352,7 @@ export default function AppLayout({ children, user, onLogout }) {
               </button>
 
               {themeMenuOpen && (
-                <div className="absolute right-0 top-full mt-2 z-50 w-52 rounded-3xl border border-emerald-100 bg-white/95 backdrop-blur p-2 shadow-xl space-y-1">
+                <div className="mx-dropdown-in absolute right-0 top-full mt-2 z-50 w-52 rounded-3xl border border-emerald-100 bg-white/95 backdrop-blur p-2 shadow-xl space-y-1">
                   <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2.5 py-1">
                     {lang === 'en' ? 'Background theme' : 'Chọn hiệu ứng nền'}
                   </div>
@@ -435,7 +435,7 @@ export default function AppLayout({ children, user, onLogout }) {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 max-h-[80vh] overflow-y-auto">
+          <div className="mx-dropdown-in lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 max-h-[80vh] overflow-y-auto">
             {NAV_MENU.map((item) => (
               <div key={item.id} className="rounded-xl border border-slate-100 bg-slate-50/50 p-2">
                 <Link
