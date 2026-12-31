@@ -1,4 +1,9 @@
-import * as XLSX from 'xlsx';
+import {
+  EXCEL_STYLES,
+  XLSX,
+  applyRowHeights,
+  setCellStyle,
+} from './excelStyler';
 import { getYCText, pickAgeValue } from '../data/curriculumBridge';
 
 const THU_COLS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
@@ -126,6 +131,10 @@ export function downloadWeekPlanTemplate({
 
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!merges'] = [
+    { s: { r: 1, c: 1 }, e: { r: 1, c: 5 } },
+    { s: { r: 2, c: 1 }, e: { r: 2, c: 5 } },
+  ];
   ws['!cols'] = [
     { wch: 24 },
     { wch: 32 },
@@ -134,6 +143,14 @@ export function downloadWeekPlanTemplate({
     { wch: 32 },
     { wch: 32 },
   ];
+  applyRowHeights(ws, aoa, 28);
+  for (let c = 0; c <= 5; c += 1) setCellStyle(ws, 0, c, EXCEL_STYLES.tableHeader);
+  for (let r = 1; r < aoa.length; r += 1) {
+    setCellStyle(ws, r, 0, EXCEL_STYLES.timeCol);
+    for (let c = 1; c <= 5; c += 1) {
+      setCellStyle(ws, r, c, r % 2 === 1 ? EXCEL_STYLES.cellDefault : EXCEL_STYLES.cellAlt);
+    }
+  }
   XLSX.utils.book_append_sheet(wb, ws, `Tuan${weekIdx + 1}_Thang${month}`);
   XLSX.writeFile(wb, `Template-Ke-Hoach-Tuan${weekIdx + 1}-T${month}-${ageInfo.code}.xlsx`);
 }
@@ -232,7 +249,22 @@ export function downloadAllClassesWeekPlan(classes, getMonthDataFn, month, weekI
       ['Hoạt động chiều', ...chieuTexts],
     ];
     const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!merges'] = [
+      { s: { r: 2, c: 1 }, e: { r: 2, c: 5 } },
+      { s: { r: 3, c: 1 }, e: { r: 3, c: 5 } },
+    ];
     ws['!cols'] = [{ wch: 24 }, { wch: 28 }, { wch: 28 }, { wch: 28 }, { wch: 28 }, { wch: 28 }];
+    applyRowHeights(ws, aoa, 28);
+    for (let c = 0; c <= 5; c += 1) {
+      setCellStyle(ws, 0, c, EXCEL_STYLES.subBanner);
+      setCellStyle(ws, 1, c, EXCEL_STYLES.tableHeader);
+    }
+    for (let r = 2; r < aoa.length; r += 1) {
+      setCellStyle(ws, r, 0, EXCEL_STYLES.timeCol);
+      for (let c = 1; c <= 5; c += 1) {
+        setCellStyle(ws, r, c, r % 2 === 0 ? EXCEL_STYLES.cellDefault : EXCEL_STYLES.cellAlt);
+      }
+    }
     const sheetName = (ageInfo.short || ageInfo.name).replace(/[,/\\?*[\]:]/g, '').slice(0, 31);
     XLSX.utils.book_append_sheet(wb, ws, sheetName);
   });
@@ -270,6 +302,14 @@ export function download1SchoolTKBMN({ ageInfo, ageIdx, wk, getVal }) {
   const ws = XLSX.utils.aoa_to_sheet(aoa);
   ws['!merges'] = merges;
   ws['!cols'] = [{ wch: 8 }, { wch: 30 }, { wch: 30 }, { wch: 30 }, { wch: 30 }, { wch: 30 }, { wch: 24 }];
+  applyRowHeights(ws, aoa, 28);
+  for (let c = 0; c <= 6; c += 1) setCellStyle(ws, 0, c, EXCEL_STYLES.oneSchoolHeader);
+  for (let r = 1; r < aoa.length; r += 1) {
+    setCellStyle(ws, r, 0, EXCEL_STYLES.timeCol);
+    for (let c = 1; c <= 6; c += 1) {
+      setCellStyle(ws, r, c, r % 2 === 1 ? EXCEL_STYLES.cellDefault : EXCEL_STYLES.cellAlt);
+    }
+  }
   XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
   XLSX.writeFile(wb, `ImportTKBMN-${ageInfo.code}.xlsx`);
 }

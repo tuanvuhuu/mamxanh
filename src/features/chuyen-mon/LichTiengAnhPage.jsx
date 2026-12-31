@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import * as XLSX from 'xlsx';
+import {
+  EXCEL_STYLES,
+  XLSX,
+  applyRowHeights,
+  makePastelCellStyle,
+  setCellStyle,
+} from '../../utils/excelStyler';
 import {
   CalendarDays,
   Check,
@@ -184,7 +190,36 @@ export default function LichTiengAnhPage() {
       { s: { r: 4, c: 0 }, e: { r: 4, c: 6 } },
       { s: { r: afternoonHeaderRow, c: 0 }, e: { r: afternoonHeaderRow, c: 6 } },
     ];
-    ws['!cols'] = [{ wch: 18 }, ...WEEK_DAYS.map(() => ({ wch: 24 })), { wch: 4 }, { wch: 14 }];
+    ws['!cols'] = [{ wch: 18 }, ...WEEK_DAYS.map(() => ({ wch: 24 })), { wch: 4 }, { wch: 16 }];
+    applyRowHeights(ws, aoa, 24);
+
+    for (let c = 0; c <= 6; c += 1) {
+      setCellStyle(ws, 0, c, EXCEL_STYLES.titleBanner);
+      setCellStyle(ws, 1, c, EXCEL_STYLES.subBanner);
+      setCellStyle(ws, 2, c, EXCEL_STYLES.tableHeader);
+      setCellStyle(ws, 3, c, EXCEL_STYLES.metaValue);
+      setCellStyle(ws, 4, c, EXCEL_STYLES.sessionCol);
+      setCellStyle(ws, afternoonHeaderRow, c, EXCEL_STYLES.sessionCol);
+    }
+    const styleDataRow = (rIdx, rowObj) => {
+      setCellStyle(ws, rIdx, 0, EXCEL_STYLES.timeCol);
+      WEEK_DAYS.forEach((d, dIdx) => {
+        const cell = rowObj?.cells?.[d.key];
+        if (cell) {
+          const tHex = teacherById(cell.teacher).hex || 'FFFFFF';
+          setCellStyle(ws, rIdx, dIdx + 1, makePastelCellStyle(tHex, true, true));
+        } else {
+          setCellStyle(ws, rIdx, dIdx + 1, EXCEL_STYLES.cellDefault);
+        }
+      });
+    };
+    morningRows.forEach((rObj, idx) => styleDataRow(5 + idx, rObj));
+    afternoonRows.forEach((rObj, idx) => styleDataRow(afternoonHeaderRow + 1 + idx, rObj));
+    ENGLISH_TEACHERS.forEach((t, idx) => {
+      if (aoa[3 + idx] && aoa[3 + idx][8]) {
+        setCellStyle(ws, 3 + idx, 8, makePastelCellStyle(t.hex, true, true));
+      }
+    });
     XLSX.utils.book_append_sheet(wb, ws, 'Schedule');
     XLSX.writeFile(wb, `Mau-LichTiengAnh-${activeWeek?.id || 'week'}.xlsx`);
   };

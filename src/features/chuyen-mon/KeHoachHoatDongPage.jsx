@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import * as XLSX from 'xlsx';
+import {
+  EXCEL_STYLES,
+  XLSX,
+  applyRowHeights,
+  makePastelCellStyle,
+  setCellStyle,
+} from '../../utils/excelStyler';
 import {
   CalendarDays,
   Check,
@@ -175,13 +181,20 @@ export default function KeHoachHoatDongPage() {
     setEditingCell(null);
   };
 
+  const SIG_RGB = {
+    music: 'E0F2FE',
+    meditation: 'DCFCE7',
+    flashcard: 'FEF3C7',
+    story: 'FFE4E6',
+  };
+
   const buildSheetForSchedule = (target) => {
     const morningRows = target.rows.filter((r) => r.session === 'morning');
     const afternoonRows = target.rows.filter((r) => r.session === 'afternoon');
     const aoa = [
-      ['KẾ HOẠCH HOẠT ĐỘNG TUẦN'],
-      ['', target.program, '', '', '', '', 'Lớp/ Class:', target.className],
-      ['', `CHỦ ĐỀ: ${target.theme}`, '', '', '', '', 'Giáo viên/Teachers:', target.teacher],
+      ['KẾ HOẠCH HOẠT ĐỘNG TUẦN · MẦM XANH PRESCHOOL', '', '', '', '', '', '', ''],
+      ['', target.program, '', '', '', '', 'Lớp / Class:', target.className],
+      ['', `CHỦ ĐỀ: ${target.theme}`, '', '', '', '', 'Giáo viên / Teachers:', target.teacher],
       ['Thời gian', '', ...ACTIVITY_DAYS.map((d) => d.vi)],
       ...morningRows.map((r, idx) => [
         idx === 0 ? 'Buổi sáng' : '',
@@ -209,7 +222,33 @@ export default function KeHoachHoatDongPage() {
       merges.push({ s: { r: aStart, c: 0 }, e: { r: aStart + afternoonRows.length - 1, c: 0 } });
     }
     ws['!merges'] = merges;
-    ws['!cols'] = [{ wch: 12 }, { wch: 15 }, ...ACTIVITY_DAYS.map(() => ({ wch: 28 }))];
+    ws['!cols'] = [{ wch: 13 }, { wch: 15 }, ...ACTIVITY_DAYS.map(() => ({ wch: 28 }))];
+    applyRowHeights(ws, aoa, 28);
+
+    // Style rows 0..3
+    for (let c = 0; c <= 7; c += 1) {
+      setCellStyle(ws, 0, c, EXCEL_STYLES.titleBanner);
+      setCellStyle(ws, 3, c, EXCEL_STYLES.tableHeader);
+    }
+    for (let r = 1; r <= 2; r += 1) {
+      for (let c = 0; c <= 5; c += 1) setCellStyle(ws, r, c, EXCEL_STYLES.subBanner);
+      setCellStyle(ws, r, 6, EXCEL_STYLES.metaLabel);
+      setCellStyle(ws, r, 7, EXCEL_STYLES.metaValue);
+    }
+    // Style data rows
+    for (let r = 4; r < aoa.length; r += 1) {
+      setCellStyle(ws, r, 0, EXCEL_STYLES.sessionCol);
+      setCellStyle(ws, r, 1, EXCEL_STYLES.timeCol);
+      for (let c = 2; c <= 7; c += 1) {
+        const val = aoa[r][c];
+        const sig = matchSignatureSubject(val);
+        if (sig && SIG_RGB[sig.id]) {
+          setCellStyle(ws, r, c, makePastelCellStyle(SIG_RGB[sig.id], true, false));
+        } else {
+          setCellStyle(ws, r, c, r % 2 === 0 ? EXCEL_STYLES.cellDefault : EXCEL_STYLES.cellAlt);
+        }
+      }
+    }
     return ws;
   };
 
@@ -264,6 +303,23 @@ export default function KeHoachHoatDongPage() {
     const ws = XLSX.utils.aoa_to_sheet(aoa);
     ws['!merges'] = merges;
     ws['!cols'] = [{ wch: 8 }, ...ACTIVITY_DAYS.map(() => ({ wch: 30 }))];
+    applyRowHeights(ws, aoa, 28);
+
+    for (let c = 0; c <= 6; c += 1) {
+      setCellStyle(ws, 0, c, EXCEL_STYLES.oneSchoolHeader);
+    }
+    for (let r = 1; r < aoa.length; r += 1) {
+      setCellStyle(ws, r, 0, EXCEL_STYLES.timeCol);
+      for (let c = 1; c <= 6; c += 1) {
+        const val = aoa[r][c];
+        const sig = matchSignatureSubject(val);
+        if (sig && SIG_RGB[sig.id]) {
+          setCellStyle(ws, r, c, makePastelCellStyle(SIG_RGB[sig.id], true, false));
+        } else {
+          setCellStyle(ws, r, c, r % 2 === 0 ? EXCEL_STYLES.cellDefault : EXCEL_STYLES.cellAlt);
+        }
+      }
+    }
     XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
     XLSX.writeFile(wb, `ImportTKBMN-${target.className}.xlsx`);
     setNotice({
