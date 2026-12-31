@@ -10,7 +10,11 @@ import CurriculumFilterBar, {
 import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getKHN, getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBridge';
 import { useLang } from '../../data/i18n';
-import { downloadWeekPlanTemplate, parseWeekPlanUpload } from '../../utils/planTemplate';
+import {
+  downloadAllClassesWeekPlan,
+  downloadWeekPlanTemplate,
+  parseWeekPlanUpload,
+} from '../../utils/planTemplate';
 
 const LV = [
   ['Thể chất', 'bg-emerald-50 text-emerald-800 border-emerald-200'],
@@ -355,6 +359,14 @@ export default function KeHoachTuanPage() {
           >
             <FileDown className="w-3.5 h-3.5" />
             {t.downloadTpl}
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadAllClassesWeekPlan(MAM_XANH_CLASSES, getMonthData, month, safeW, edits)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 cursor-pointer"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            {lang === 'en' ? 'Export 5 Classes (.xlsx)' : 'Export 5 lớp (.xlsx)'}
           </button>
           <button
             type="button"

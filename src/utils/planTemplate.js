@@ -190,3 +190,51 @@ export async function parseWeekPlanUpload(file) {
   }
   return updates;
 }
+
+/**
+ * Xuất file Excel Kế hoạch tuần gồm 5 sheet cho cả 5 nhóm lớp (Dew, Leaf, Cloud, River, Mountain).
+ */
+export function downloadAllClassesWeekPlan(classes, getMonthDataFn, month, weekIdx, edits = {}) {
+  const wb = XLSX.utils.book_new();
+  classes.forEach((ageInfo, ageIdx) => {
+    const mo = getMonthDataFn(ageIdx, month);
+    const weeks = mo?.w || [];
+    const safeW = weekIdx < weeks.length ? weekIdx : 0;
+    const wk = weeks[safeW] || { t: '', dt: [], hh: [], o: [], g: [], c: [] };
+    const weekKey = `${ageIdx}-${month}-${safeW}`;
+    const getVal = (slot, fallback) => (`${weekKey}-${slot}` in edits ? edits[`${weekKey}-${slot}`] : fallback);
+
+    const dtText = getVal('dt', (wk.dt || []).map((x) => pickAgeValue(x, ageIdx)).join(' · '));
+    const tdText = getVal('td', pickAgeValue(wk.td, ageIdx) || 'Hít thở · Vươn tay · Cúi người · Bật tại chỗ');
+    const hhTexts = [0, 1, 2, 3, 4].map((i) => {
+      const h = wk.hh?.[i];
+      const def = h ? `[${pickAgeValue(h[1], ageIdx)}] ${pickAgeValue(h[2], ageIdx)}` : '';
+      return getVal(`hh-${i}`, def);
+    });
+    const outTexts = [0, 1, 2, 3, 4].map((i) =>
+      getVal(`o-${i}`, wk.o?.[i] ? pickAgeValue(wk.o[i], ageIdx) : '')
+    );
+    const gocTexts = [0, 1, 2, 3, 4].map((i) =>
+      getVal(`g-${i}`, wk.g?.[i] ? pickAgeValue(wk.g[i], ageIdx) : '')
+    );
+    const chieuTexts = [0, 1, 2, 3, 4].map((i) =>
+      getVal(`c-${i}`, wk.c?.[i] ? pickAgeValue(wk.c[i], ageIdx) : '')
+    );
+
+    const aoa = [
+      ['MẦM XANH PRESCHOOL – KẾ HOẠCH TUẦN', `Tháng ${month} · Tuần ${safeW + 1}`, `Lớp: ${ageInfo.name}`],
+      ['Hoạt động', ...THU_COLS],
+      ['Đón trẻ, trò chuyện', dtText, '', '', '', ''],
+      ['Thể dục sáng', tdText, '', '', '', ''],
+      ['Hoạt động học', ...hhTexts],
+      ['Hoạt động ngoài trời', ...outTexts],
+      ['Hoạt động góc', ...gocTexts],
+      ['Hoạt động chiều', ...chieuTexts],
+    ];
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = [{ wch: 24 }, { wch: 28 }, { wch: 28 }, { wch: 28 }, { wch: 28 }, { wch: 28 }];
+    const sheetName = (ageInfo.short || ageInfo.name).replace(/[,/\\?*[\]:]/g, '').slice(0, 31);
+    XLSX.utils.book_append_sheet(wb, ws, sheetName);
+  });
+  XLSX.writeFile(wb, `MamXanh-KeHoachTuan-T${month}-Tuan${weekIdx + 1}-5-Lop.xlsx`);
+}

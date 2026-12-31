@@ -175,15 +175,7 @@ export default function KeHoachHoatDongPage() {
     setEditingCell(null);
   };
 
-  const handleExportExcel = () => {
-    const target = activeSchedule || {
-      className: ageInfo.name,
-      teacher: 'Giáo viên phụ trách',
-      program: `CHƯƠNG TRÌNH HỌC TUẦN · ${ageInfo.name.toUpperCase()}`,
-      theme: 'Chủ đề tuần',
-      rows: buildStarterRows(ageInfo.short, ageIdx),
-    };
-    const wb = XLSX.utils.book_new();
+  const buildSheetForSchedule = (target) => {
     const morningRows = target.rows.filter((r) => r.session === 'morning');
     const afternoonRows = target.rows.filter((r) => r.session === 'afternoon');
     const aoa = [
@@ -218,8 +210,43 @@ export default function KeHoachHoatDongPage() {
     }
     ws['!merges'] = merges;
     ws['!cols'] = [{ wch: 12 }, { wch: 15 }, ...ACTIVITY_DAYS.map(() => ({ wch: 28 }))];
-    XLSX.utils.book_append_sheet(wb, ws, 'KeHoachHoatDong');
+    return ws;
+  };
+
+  const handleExportExcel = () => {
+    const target = activeSchedule || {
+      className: ageInfo.name,
+      teacher: 'Giáo viên phụ trách',
+      program: `CHƯƠNG TRÌNH HỌC TUẦN · ${ageInfo.name.toUpperCase()}`,
+      theme: 'Chủ đề tuần',
+      rows: buildStarterRows(ageInfo.short, ageIdx),
+    };
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, buildSheetForSchedule(target), 'KeHoachHoatDong');
     XLSX.writeFile(wb, `Mau-KeHoachHoatDong-${target.className}.xlsx`);
+  };
+
+  const handleExportAllClasses = () => {
+    const wb = XLSX.utils.book_new();
+    MAM_XANH_CLASSES.forEach((cls, idx) => {
+      const existing = schedules.find((s) => s.classIdx === idx);
+      const target = existing || {
+        className: cls.name,
+        teacher: 'Giáo viên phụ trách',
+        program: `CHƯƠNG TRÌNH HỌC TUẦN · ${cls.name.toUpperCase()}`,
+        theme: 'Chủ đề tuần',
+        rows: buildStarterRows(cls.short, idx),
+      };
+      const sheetName = cls.short.replace(/[,/\\?*[\]:]/g, '').slice(0, 31);
+      XLSX.utils.book_append_sheet(wb, buildSheetForSchedule(target), sheetName);
+    });
+    XLSX.writeFile(wb, 'MamXanh-KeHoachHoatDong-5-Lop.xlsx');
+    setNotice({
+      type: 'ok',
+      text: isEn
+        ? 'Exported 5-sheet Excel workbook for all 5 class groups.'
+        : 'Đã xuất file Excel gồm 5 sheet cho đủ 5 nhóm lớp (Dew, Leaf, Cloud, River, Mountain).',
+    });
   };
 
   const handleUploadExcel = async (e) => {
@@ -326,6 +353,14 @@ export default function KeHoachHoatDongPage() {
             >
               <FileDown className="w-4 h-4" />
               {isEn ? 'Download Template (.xlsx)' : 'Tải file mẫu (.xlsx)'}
+            </button>
+            <button
+              type="button"
+              onClick={handleExportAllClasses}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+            >
+              <FileDown className="w-4 h-4" />
+              {isEn ? 'Export All 5 Classes (.xlsx)' : 'Export 5 lớp (.xlsx)'}
             </button>
             <button
               type="button"
