@@ -238,3 +238,38 @@ export function downloadAllClassesWeekPlan(classes, getMonthDataFn, month, weekI
   });
   XLSX.writeFile(wb, `MamXanh-KeHoachTuan-T${month}-Tuan${weekIdx + 1}-5-Lop.xlsx`);
 }
+
+/**
+ * Xuất file Excel chuẩn ImportTKBMN.xlsx của 1School (Sheet1: Tiết | Thứ hai .. Thứ 7).
+ */
+export function download1SchoolTKBMN({ ageInfo, ageIdx, wk, getVal }) {
+  const dtText = getVal('dt', (wk.dt || []).map((x) => pickAgeValue(x, ageIdx)).join(' · '));
+  const tdText = getVal('td', pickAgeValue(wk.td, ageIdx) || 'Hít thở · Vươn tay · Cúi người · Bật tại chỗ');
+  const rowsData = [
+    [dtText, dtText, dtText, dtText, dtText, ''],
+    [tdText, tdText, tdText, tdText, tdText, ''],
+    ...[0, 1, 2, 3, 4].map((i) => {
+      const h = wk.hh?.[i];
+      const def = h ? `[${pickAgeValue(h[1], ageIdx)}] ${pickAgeValue(h[2], ageIdx)}` : '';
+      return getVal(`hh-${i}`, def);
+    }).concat(['']).reduce((acc, v, idx, arr) => (idx === 0 ? [arr.slice(0, 6)] : acc), []),
+    [...[0, 1, 2, 3, 4].map((i) => getVal(`o-${i}`, wk.o?.[i] ? pickAgeValue(wk.o[i], ageIdx) : '')), ''],
+    [...[0, 1, 2, 3, 4].map((i) => getVal(`g-${i}`, wk.g?.[i] ? pickAgeValue(wk.g[i], ageIdx) : '')), ''],
+    [...[0, 1, 2, 3, 4].map((i) => getVal(`c-${i}`, wk.c?.[i] ? pickAgeValue(wk.c[i], ageIdx) : '')), ''],
+  ];
+
+  const wb = XLSX.utils.book_new();
+  const aoa = [['Tiết', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ 7']];
+  const merges = [];
+  rowsData.forEach((vals, rIdx) => {
+    aoa.push([rIdx + 1, ...vals]);
+    if (vals[0] && vals.slice(0, 5).every((v) => v === vals[0])) {
+      merges.push({ s: { r: rIdx + 1, c: 1 }, e: { r: rIdx + 1, c: 5 } });
+    }
+  });
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!merges'] = merges;
+  ws['!cols'] = [{ wch: 8 }, { wch: 30 }, { wch: 30 }, { wch: 30 }, { wch: 30 }, { wch: 30 }, { wch: 24 }];
+  XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+  XLSX.writeFile(wb, `ImportTKBMN-${ageInfo.code}.xlsx`);
+}

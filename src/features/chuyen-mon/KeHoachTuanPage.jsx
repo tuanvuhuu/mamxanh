@@ -11,6 +11,7 @@ import { MAM_XANH_CLASSES } from '../../data/classes';
 import { getKHN, getMonthData, pickAgeValue, getYCText } from '../../data/curriculumBridge';
 import { useLang } from '../../data/i18n';
 import {
+  download1SchoolTKBMN,
   downloadAllClassesWeekPlan,
   downloadWeekPlanTemplate,
   parseWeekPlanUpload,
@@ -367,6 +368,14 @@ export default function KeHoachTuanPage() {
           >
             <FileDown className="w-3.5 h-3.5" />
             {lang === 'en' ? 'Export 5 Classes (.xlsx)' : 'Export 5 lớp (.xlsx)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => download1SchoolTKBMN({ ageInfo, ageIdx, wk, getVal })}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-bold hover:bg-sky-800 cursor-pointer"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            {lang === 'en' ? 'Export 1School (.xlsx)' : 'Export 1School (ImportTKBMN)'}
           </button>
           <button
             type="button"

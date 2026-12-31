@@ -226,6 +226,53 @@ export default function KeHoachHoatDongPage() {
     XLSX.writeFile(wb, `Mau-KeHoachHoatDong-${target.className}.xlsx`);
   };
 
+  const handleExport1School = () => {
+    const target = activeSchedule || {
+      className: ageInfo.name,
+      rows: buildStarterRows(ageInfo.short, ageIdx),
+    };
+    const wb = XLSX.utils.book_new();
+    const header = ['Tiết', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ 7'];
+    const aoa = [header];
+    const merges = [];
+
+    target.rows.forEach((r, idx) => {
+      const vals = ACTIVITY_DAYS.map((d) => String(r.cells?.[d.key] || '').trim());
+      aoa.push([idx + 1, ...vals]);
+
+      // Gộp ngang các ô liên tiếp giống hệt nhau (giống chuẩn ImportTKBMN.xlsx)
+      let startCol = 0;
+      while (startCol < vals.length) {
+        let endCol = startCol;
+        while (
+          endCol + 1 < vals.length &&
+          vals[startCol] !== '' &&
+          vals[endCol + 1] === vals[startCol]
+        ) {
+          endCol += 1;
+        }
+        if (endCol > startCol) {
+          merges.push({
+            s: { r: idx + 1, c: startCol + 1 },
+            e: { r: idx + 1, c: endCol + 1 },
+          });
+        }
+        startCol = endCol + 1;
+      }
+    });
+
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!merges'] = merges;
+    ws['!cols'] = [{ wch: 8 }, ...ACTIVITY_DAYS.map(() => ({ wch: 30 }))];
+    XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+    XLSX.writeFile(wb, `ImportTKBMN-${target.className}.xlsx`);
+    setNotice({
+      type: 'ok',
+      text: isEn
+        ? `Exported 1School template "ImportTKBMN-${target.className}.xlsx".`
+        : `Đã xuất file chuẩn 1School "ImportTKBMN-${target.className}.xlsx" (Sheet1 · Tiết 1–${target.rows.length}).`,
+    });
+  };
   const handleExportAllClasses = () => {
     const wb = XLSX.utils.book_new();
     MAM_XANH_CLASSES.forEach((cls, idx) => {
@@ -271,25 +318,52 @@ export default function KeHoachHoatDongPage() {
       });
 
       const parsedRows = [];
-      let currentSession = 'morning';
-      aoa.forEach((r, idx) => {
-        const colA = String(r[0] || '').trim();
-        const colB = String(r[1] || '').trim();
-        if (/buổi sáng|morning/i.test(colA)) currentSession = 'morning';
-        if (/buổi chiều|afternoon/i.test(colA)) currentSession = 'afternoon';
-        if (!/\d{1,2}[:.]\d{2}/.test(colB)) return;
-        const cells = {};
-        ACTIVITY_DAYS.forEach((d, dIdx) => {
-          const val = String(r[dIdx + 2] || '').trim();
-          if (val) cells[d.key] = val;
+      const is1SchoolFormat = String(aoa[0]?.[0] || '').trim().toLowerCase() === 'tiết';
+      if (is1SchoolFormat) {
+        const merges = ws['!merges'] || [];
+        aoa.forEach((r, idx) => {
+          if (idx === 0) return;
+          const tiet = String(r[0] || '').trim();
+          if (!tiet) return;
+          const cells = {};
+          ACTIVITY_DAYS.forEach((d, dIdx) => {
+            let val = String(r[dIdx + 1] || '').trim();
+            if (!val) {
+              const merged = merges.find(
+                (m) => idx >= m.s.r && idx <= m.e.r && dIdx + 1 >= m.s.c && dIdx + 1 <= m.e.c
+              );
+              if (merged) val = String(aoa[merged.s.r]?.[merged.s.c] || '').trim();
+            }
+            if (val) cells[d.key] = val;
+          });
+          parsedRows.push({
+            id: `1s-${idx}`,
+            session: idx <= 7 ? 'morning' : 'afternoon',
+            time: `Tiết ${tiet}`,
+            cells,
+          });
         });
-        parsedRows.push({
-          id: `up-${idx}`,
-          session: currentSession,
-          time: colB,
-          cells,
+      } else {
+        let currentSession = 'morning';
+        aoa.forEach((r, idx) => {
+          const colA = String(r[0] || '').trim();
+          const colB = String(r[1] || '').trim();
+          if (/buổi sáng|morning/i.test(colA)) currentSession = 'morning';
+          if (/buổi chiều|afternoon/i.test(colA)) currentSession = 'afternoon';
+          if (!/\d{1,2}[:.]\d{2}/.test(colB)) return;
+          const cells = {};
+          ACTIVITY_DAYS.forEach((d, dIdx) => {
+            const val = String(r[dIdx + 2] || '').trim();
+            if (val) cells[d.key] = val;
+          });
+          parsedRows.push({
+            id: `up-${idx}`,
+            session: currentSession,
+            time: colB,
+            cells,
+          });
         });
-      });
+      }
 
       if (parsedRows.length === 0) {
         throw new Error(isEn ? 'No valid time-slot rows found.' : 'Không tìm thấy dòng khung giờ (cột B) hợp lệ trong file Excel.');
@@ -361,6 +435,14 @@ export default function KeHoachHoatDongPage() {
             >
               <FileDown className="w-4 h-4" />
               {isEn ? 'Export All 5 Classes (.xlsx)' : 'Export 5 lớp (.xlsx)'}
+            </button>
+            <button
+              type="button"
+              onClick={handleExport1School}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+            >
+              <FileDown className="w-4 h-4" />
+              {isEn ? 'Export 1School (.xlsx)' : 'Export 1School (ImportTKBMN)'}
             </button>
             <button
               type="button"
