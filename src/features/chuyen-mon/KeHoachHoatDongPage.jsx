@@ -265,12 +265,7 @@ export default function KeHoachHoatDongPage() {
     XLSX.writeFile(wb, `Mau-KeHoachHoatDong-${target.className}.xlsx`);
   };
 
-  const handleExport1School = () => {
-    const target = activeSchedule || {
-      className: ageInfo.name,
-      rows: buildStarterRows(ageInfo.short, ageIdx),
-    };
-    const wb = XLSX.utils.book_new();
+  const build1SchoolSheet = (target) => {
     const header = ['Tiết', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ 7'];
     const aoa = [header];
     const merges = [];
@@ -279,7 +274,6 @@ export default function KeHoachHoatDongPage() {
       const vals = ACTIVITY_DAYS.map((d) => String(r.cells?.[d.key] || '').trim());
       aoa.push([idx + 1, ...vals]);
 
-      // Gộp ngang các ô liên tiếp giống hệt nhau (giống chuẩn ImportTKBMN.xlsx)
       let startCol = 0;
       while (startCol < vals.length) {
         let endCol = startCol;
@@ -320,13 +314,42 @@ export default function KeHoachHoatDongPage() {
         }
       }
     }
-    XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+    return ws;
+  };
+
+  const handleExport1School = () => {
+    const target = activeSchedule || {
+      className: ageInfo.name,
+      rows: buildStarterRows(ageInfo.short, ageIdx),
+    };
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, build1SchoolSheet(target), 'Sheet1');
     XLSX.writeFile(wb, `ImportTKBMN-${target.className}.xlsx`);
     setNotice({
       type: 'ok',
       text: isEn
         ? `Exported 1School template "ImportTKBMN-${target.className}.xlsx".`
         : `Đã xuất file chuẩn 1School "ImportTKBMN-${target.className}.xlsx" (Sheet1 · Tiết 1–${target.rows.length}).`,
+    });
+  };
+
+  const handleExport1SchoolAll = () => {
+    const wb = XLSX.utils.book_new();
+    MAM_XANH_CLASSES.forEach((cls, idx) => {
+      const existing = schedules.find((s) => s.classIdx === idx);
+      const target = existing || {
+        className: cls.name,
+        rows: buildStarterRows(cls.short, idx),
+      };
+      const sheetName = cls.short.replace(/[,/\\?*[\]:]/g, '').slice(0, 31);
+      XLSX.utils.book_append_sheet(wb, build1SchoolSheet(target), sheetName);
+    });
+    XLSX.writeFile(wb, 'ImportTKBMN-5-Lop.xlsx');
+    setNotice({
+      type: 'ok',
+      text: isEn
+        ? 'Exported 1School ImportTKBMN workbook for all 5 classes (5 sheets).'
+        : 'Đã xuất file chuẩn 1School (ImportTKBMN) gồm 5 sheet cho đủ 5 nhóm lớp.',
     });
   };
   const handleExportAllClasses = () => {
@@ -498,7 +521,15 @@ export default function KeHoachHoatDongPage() {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
             >
               <FileDown className="w-4 h-4" />
-              {isEn ? 'Export 1School (.xlsx)' : 'Export 1School (ImportTKBMN)'}
+              {isEn ? 'Export 1S (1 Class)' : 'Export 1S (1 lớp)'}
+            </button>
+            <button
+              type="button"
+              onClick={handleExport1SchoolAll}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+            >
+              <FileDown className="w-4 h-4" />
+              {isEn ? 'Export 1S (All 5 Classes)' : 'Export 1S (5 lớp)'}
             </button>
             <button
               type="button"

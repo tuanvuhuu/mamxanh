@@ -12,6 +12,7 @@ import { getKHN, getMonthData, pickAgeValue, getYCText } from '../../data/curric
 import { useLang } from '../../data/i18n';
 import {
   download1SchoolTKBMN,
+  downloadAllClasses1SchoolTKBMN,
   downloadAllClassesWeekPlan,
   downloadWeekPlanTemplate,
   parseWeekPlanUpload,
@@ -375,7 +376,15 @@ export default function KeHoachTuanPage() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-bold hover:bg-sky-800 cursor-pointer"
           >
             <FileDown className="w-3.5 h-3.5" />
-            {lang === 'en' ? 'Export 1School (.xlsx)' : 'Export 1School (ImportTKBMN)'}
+            {lang === 'en' ? 'Export 1S (1 Class)' : 'Export 1S (1 lớp)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadAllClasses1SchoolTKBMN(MAM_XANH_CLASSES, getMonthData, month, safeW, edits)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-bold hover:bg-indigo-800 cursor-pointer"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            {lang === 'en' ? 'Export 1S (All 5 Classes)' : 'Export 1S (5 lớp)'}
           </button>
           <button
             type="button"
